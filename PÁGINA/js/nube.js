@@ -49,7 +49,7 @@
         if (!client || !user) return;
         var l = leerLocal();
         var datos = { history: l.history, wrong: l.wrong, config: l.config, updated: l.updated || Date.now() };
-        var r = await client.from('progreso').upsert({ user_id: user.id, datos: datos, updated_at: new Date().toISOString() });
+        var r = await client.from('progreso').upsert({ user_id: user.id, datos: datos, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
         if (r.error) console.warn('MCA: no se pudo guardar el progreso en la nube', r.error.message);
         else lsSetRaw(SYNCED, 1);
     }
@@ -58,8 +58,9 @@
         if (!client || !user || pulling) return;
         pulling = true;
         try {
-            var r = await client.from('progreso').select('datos').eq('user_id', user.id).maybeSingle();
-            if (r.error) { console.warn('MCA: no se pudo leer el progreso', r.error.message); return; }
+            var r = await client.from('progreso').select('datos').eq('user_id', user.id).limit(1);
+if (r.error) { console.warn('MCA: no se pudo leer el progreso', r.error.message); return; }
+r.data = r.data && r.data[0] ? r.data[0] : null;
             var local = leerLocal();
             if (!r.data) { await empujar(); return; }
             var nube = r.data.datos || {};
