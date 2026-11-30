@@ -1328,27 +1328,6 @@
             document.querySelectorAll('.harness-node').forEach(node => {
                 node.addEventListener('click', () => selectActor(node.dataset.actor, false));
                 node.addEventListener('keydown', e => {
-<script>
-function openLegalModal() {
-  const m = document.getElementById('legal-modal');
-  if (!m) return;
-  m.classList.remove('hidden');
-  m.classList.add('flex');
-  document.body.classList.add('legal-locked');
-}
-function closeLegalModal() {
-  const m = document.getElementById('legal-modal');
-  if (!m) return;
-  m.classList.add('hidden');
-  m.classList.remove('flex');
-  document.body.classList.remove('legal-locked');
-}
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') closeLegalModal();
-});
-document.getElementById('legal-modal')?.addEventListener('click', function(e) {
-  if (e.target === this) closeLegalModal();
-});
-</script>
+<button type="button" id="btn-aviso-legal" ...>
 </body>
 </html>
