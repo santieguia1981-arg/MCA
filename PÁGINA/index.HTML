@@ -1328,6 +1328,13 @@
             document.querySelectorAll('.harness-node').forEach(node => {
                 node.addEventListener('click', () => selectActor(node.dataset.actor, false));
                 node.addEventListener('keydown', e => {
-<button type="button" id="btn-aviso-legal" ...>
+<script>
+document.getElementById('btn-aviso-legal').addEventListener('click', function() {
+  document.getElementById('legal-modal').style.display = 'flex';
+});
+document.querySelector('[data-legal-accept="true"]').addEventListener('click', function() {
+  document.getElementById('legal-modal').style.display = 'none';
+});
+</script>
 </body>
 </html>
