@@ -1338,10 +1338,10 @@
 </script>
 
 <script>
-document.getElementById('btn-aviso-legal').addEventListener('click', function() {
+document.getElementById('btn-aviso-legal')?.addEventListener('click', function() {
   document.getElementById('legal-modal').style.display = 'flex';
 });
-document.querySelector('[data-legal-accept="true"]').addEventListener('click', function() {
+document.querySelector('[data-legal-accept="true"]')?.addEventListener('click', function() {
   document.getElementById('legal-modal').style.display = 'none';
 });
 </script>
@@ -1351,7 +1351,8 @@ document.querySelector('[data-legal-accept="true"]').addEventListener('click', f
 <script>
 function estaLogueado() {
   try {
-    if (window.MCA_CLOUD && window.MCA_CLOUD.getUser) return !!window.MCA_CLOUD.getUser();
+    if (window.currentUser) return true;
+    if (window.MCA_CLOUD && window.MCA_CLOUD.usuario) return !!window.MCA_CLOUD.usuario();
     if (window.MCA_CLOUD && window.MCA_CLOUD.currentUser) return !!window.MCA_CLOUD.currentUser;
     return !!(localStorage.getItem('sb-access-token') || localStorage.getItem('supabase.auth.token'));
   } catch(e) { return false; }
