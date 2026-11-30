@@ -1345,5 +1345,45 @@ document.querySelector('[data-legal-accept="true"]').addEventListener('click', f
   document.getElementById('legal-modal').style.display = 'none';
 });
 </script>
+<style>
+  .nav-locked { opacity: .45; pointer-events: none; position: relative; }
+  .nav-locked::after { content: " 🔒"; font-size: 12px; }
+</style>
+<script>
+function estaLogueado() {
+  // Busca sesión de Supabase / MCA_CLOUD
+  try {
+    if (window.MCA_CLOUD && window.MCA_CLOUD.getUser) return !!window.MCA_CLOUD.getUser();
+    if (window.MCA_CLOUD && window.MCA_CLOUD.currentUser) return !!window.MCA_CLOUD.currentUser;
+    // fallback: token en localStorage
+    return !!(localStorage.getItem('sb-access-token') || localStorage.getItem('supabase.auth.token'));
+  } catch(e) { return false; }
+}
+
+function aplicarBloqueo() {
+  const links = document.querySelectorAll('a, button');
+  const bloqueados = ['Normas CNV', 'Normativa', 'Extras', 'Cálculos', 'Quiz'];
+  links.forEach(el => {
+    const txt = el.textContent.trim();
+    if (bloqueados.some(b => txt.includes(b))) {
+      if (!estaLogueado()) {
+        el.classList.add('nav-locked');
+        el.onclick = (e) => {
+          e.preventDefault();
+          alert('Necesitás registrarte para ver esta sección');
+          // Abrir modal de login si existe
+          if (window.abrirLogin) window.abrirLogin();
+          else if (document.querySelector('[onclick*="login"], [data-login]')) document.querySelector('[onclick*="login"], [data-login]').click();
+        };
+      } else {
+        el.classList.remove('nav-locked');
+        el.onclick = null;
+      }
+    }
+  });
+}
+document.addEventListener('DOMContentLoaded', aplicarBloqueo);
+setInterval(aplicarBloqueo, 2000); // re-chequea al loguearse
+</script>
 </body>
 </html>
