@@ -110,22 +110,22 @@
   }
 
   async function pintar() {
-    try {
-      const session = await window.MCA_CLOUD.getSession();
-      const user = session?.user || window.MCA_CLOUD.usuario;
-      if (user) {
-        btn.textContent = user.email.split('@')[0];
-        btn.onclick = () => { renderLoggedIn(user); modal.style.display = 'flex'; };
-      } else {
-        btn.textContent = 'Ingresar';
-        btn.onclick = () => { renderLogin(); modal.style.display = 'flex'; };
-      }
-    } catch (e) {
+  try {
+    const res = await window.MCA_CLOUD.getSession();
+    const session = res?.data?.session;
+    const user = session?.user || window.MCA_CLOUD.usuario();
+    if (user) {
+      btn.textContent = user.email.split('@')[0];
+      btn.onclick = () => { renderLoggedIn(user); modal.style.display = 'flex'; };
+    } else {
       btn.textContent = 'Ingresar';
       btn.onclick = () => { renderLogin(); modal.style.display = 'flex'; };
     }
+  } catch (e) {
+    btn.textContent = 'Ingresar';
+    btn.onclick = () => { renderLogin(); modal.style.display = 'flex'; };
   }
-
+}
   if (window.MCA_CLOUD.onChange) {
     window.MCA_CLOUD.onChange(() => pintar());
   }
