@@ -101,13 +101,21 @@
             if (!configurado) return { error: { message: 'no-configurado' } };
             return client.auth.signUp({ email: email, password: password });
         },
-        recuperarPassword: async function (email) {
-            if (!configurado) return { error: { message: 'no-configurado' } };
-            return client.auth.resetPasswordForEmail(email, {
-                redirectTo: location.origin + '/reset-password.html'
-            });
-        },
-        getSession: async function () {
+       recuperarPassword: async function (email) {
+    if (!configurado) throw new Error('no-configurado');
+    const r = await client.auth.resetPasswordForEmail(email, {
+        redirectTo: location.origin + '/reset-password.html'
+    });
+    if (r.error) throw r.error;
+    return r;
+},
+actualizarPassword: async function (nueva) {
+    if (!configurado) throw new Error('no-configurado');
+    const r = await client.auth.updateUser({ password: nueva });
+    if (r.error) throw r.error;
+    return r;
+}, 
+       getSession: async function () {
             if (!configurado) return { data: { session: null } };
             return client.auth.getSession();
         }, enviarEnlace: async function (email) {
