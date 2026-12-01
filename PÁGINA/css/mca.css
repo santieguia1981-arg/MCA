@@ -253,10 +253,16 @@ img { max-width: 100%; }
 @media (max-width: 860px) {
     .m-nav-inner { flex-wrap: wrap; padding-top: 0.6rem; padding-bottom: 0.6rem; gap: 0.5rem; }
     .m-brand-text { display: none; }
-    .m-links { width: 100%; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+    .m-links { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+    .m-account { order: 2; margin-left: auto; } /* en celular el botón queda en la fila del logo y el menú pasa debajo */
     .m-links::-webkit-scrollbar { display: none; }
     .m-links a { padding: 0.5rem 0.7rem; font-size: 0.8rem; }
 }
+
+/* Botón de la cuenta (js/login.js): «Ingresar» sin sesión; con sesión, el nombre y, al tocarlo, «Cerrar sesión». Está en todas las secciones. */
+.m-account { flex: none; margin-left: 12px; max-width: 10rem; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--acc); background: rgba(16, 185, 129, 0.15); color: var(--acc-2); font-family: inherit; font-size: 0.85rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; transition: background 0.2s ease; }
+.m-account:hover { background: rgba(16, 185, 129, 0.26); }
+.m-account:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 
 /* ------------------------------------------------------------------
    Tarjetas

@@ -12,6 +12,20 @@
     header.appendChild(btn);
   }
 
+  // Fuera de la portada las secciones exigen sesión: al cerrarla se vuelve a la portada
+  const esPortada = /(^|\/)(index\.html)?$/i.test(location.pathname);
+
+  // Con la sesión ya iniciada, el botón muestra el nombre desde el primer momento, sin esperar a Supabase
+  function nombreLocal() {
+    try {
+      const id = new URL((window.MCA_CONFIG || {}).SUPABASE_URL).hostname.split('.')[0];
+      const s = JSON.parse(localStorage.getItem('sb-' + id + '-auth-token'));
+      return s && s.user && s.user.email ? s.user.email.split('@')[0] : '';
+    } catch (e) { return ''; }
+  }
+  const nombre0 = nombreLocal();
+  if (nombre0) btn.textContent = nombre0;
+
   let modal = document.getElementById('mca-login-modal');
   if (!modal) {
     modal = document.createElement('div');
@@ -131,8 +145,9 @@
     // textContent (no HTML): el correo nunca se interpreta como código
     content.querySelector('#mca-user-email').textContent = user.email || '';
     content.querySelector('#mca-logout').onclick = async () => {
-      await window.MCA_CLOUD.salir();
+      try { await window.MCA_CLOUD.salir(); } catch (e) {}
       modal.style.display = 'none';
+      if (!esPortada) location.href = 'index.HTML';
     };
   }
 

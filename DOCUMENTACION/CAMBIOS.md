@@ -33,6 +33,11 @@
 - `HERRAMIENTAS/supabase_setup.sql`: restricción `progreso_datos_tamano` (máximo 200 KB por usuario), ya ejecutada en Supabase.
 - Detalle y pendientes en `SEGURIDAD.md`.
 
+### Cuenta y cerrar sesión desde cualquier sección
+- El botón de la cuenta, que antes estaba solo en la portada, ahora está al final del menú de **todas las páginas**: con sesión muestra tu nombre y, al tocarlo, abre la ventana con tu correo y **«Cerrar sesión»**. Fuera de la portada, cerrar sesión te devuelve a la portada (las secciones exigen sesión).
+- `js/login.js` se carga en las siete páginas; `NORMAS`, `EXTRAS` y `CALCULOS`, que no se conectaban con la cuenta, ahora cargan la librería de Supabase y `nube.js`, y su política de seguridad permite `https://*.supabase.co`. Esto suma, en esas páginas, la sincronización del progreso al abrirlas (ya la hacían las demás).
+- El botón pasa de un estilo escrito en cada página a la clase `.m-account` de `css/mca.css` (respeta modo claro y oscuro). En celular queda en la fila del logo y el menú pasa debajo. Con sesión muestra el nombre desde el primer momento, tomándolo de la sesión guardada.
+
 ### Nueva sección: Glosario
 - **`GLOSARIO.HTML`**, después de Normativa en el menú, con el mismo formato que las demás secciones (cabecera y menú comunes, requiere sesión, modo diurno/nocturno, aviso legal, pie, etiquetas para compartir y política de seguridad). Está en el menú y el pie de las siete páginas y en la portada, que pasa de 5 a **6 tarjetas** (rejilla de 3 × 2; `m-grid--6` reemplaza a `m-grid--5`).
 - **198 términos oficiales:** los que la CNV define en el art. 2° del Título I de las Normas, con su definición textual. `data/glosario.js` lo genera `HERRAMIENTAS/generar_glosario.py`; el verificador falla si el artículo cambió y el glosario no se regeneró (compara una huella). Se separan los alias («V/N» o «VN»), se unen las listas numeradas a su definición y se corrigieron una comilla sobrante y dos errores de espaciado heredados del texto.

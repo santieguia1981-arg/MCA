@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Seguridad: CSP (solo recursos propios, sin conexiones externas), sin referrer, forzar HTTPS fuera de localhost -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' 'unsafe-inline' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: file:; font-src 'self' data: file:; media-src 'self' file:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' 'unsafe-inline' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: file:; font-src 'self' data: file:; media-src 'self' file:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="description" content="Normas CNV, Texto Ordenado 2013 completo: navegá por Título, Capítulo y Artículo, con buscador de texto.">
     <meta property="og:type" content="website">
@@ -27,6 +27,9 @@
     <script src="js/config.js"></script>
     <script src="js/acceso.js"></script>
     <script src="js/ui.js" defer></script>
+    <script src="vendor/supabase/supabase.js" defer></script>
+    <script src="js/nube.js" defer></script>
+    <script src="js/login.js" defer></script>
     <script>if (location.protocol === 'http:' && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) location.replace('https:' + location.href.substring(5));</script>
 <link rel="stylesheet" href="css/fonts.css">
     <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
@@ -295,6 +298,7 @@
         <a href="CALCULOS.HTML">Cálculos</a>
         <a href="QUIZ.HTML" target="_blank" rel="noopener">Quiz</a>
         </nav>
+        <button id="mca-login-btn" class="m-account" type="button" aria-haspopup="dialog">Mi cuenta</button>
     </div>
 </header>
 

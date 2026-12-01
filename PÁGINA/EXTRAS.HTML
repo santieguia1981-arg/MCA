@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Seguridad: CSP con soporte para recursos multimedia en Cloudinary, sin referrer, forzar HTTPS fuera de localhost -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: https://res.cloudinary.com; script-src 'self' 'unsafe-inline' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: file:; font-src 'self' data: file:; media-src 'self' file: https://res.cloudinary.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: https://res.cloudinary.com; script-src 'self' 'unsafe-inline' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: file:; font-src 'self' data: file:; media-src 'self' file: https://res.cloudinary.com; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="description" content="Podcasts, presentaciones y video para reforzar el estudio del Mercado de Capitales Argentino.">
     <meta property="og:type" content="website">
@@ -27,6 +27,9 @@
     <script src="js/config.js"></script>
     <script src="js/acceso.js"></script>
     <script src="js/ui.js" defer></script>
+    <script src="vendor/supabase/supabase.js" defer></script>
+    <script src="js/nube.js" defer></script>
+    <script src="js/login.js" defer></script>
     <script>if (location.protocol === 'http:' && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) location.replace('https:' + location.href.substring(5));</script>
     <title>Recursos y Contenido Extra | Mercado de Capitales</title>
     <link rel="stylesheet" href="css/fonts.css">
@@ -244,6 +247,7 @@
             <a href="CALCULOS.HTML">Cálculos</a>
             <a href="QUIZ.HTML" target="_blank" rel="noopener">Quiz</a>
             </nav>
+            <button id="mca-login-btn" class="m-account" type="button" aria-haspopup="dialog">Mi cuenta</button>
         </div>
     </header>
 

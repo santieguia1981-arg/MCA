@@ -28,7 +28,7 @@ Plataforma educativa interactiva sobre el mercado de capitales argentino y la ac
 - **Modo diurno / nocturno:** botón sol-luna al final del menú; recuerda la elección del lector y parte del modo de su sistema.
 - **AVISO LEGAL:** botón en el pie que abre un modal (en modo diurno, fondo blanco con texto negro).
 - **Menú común:** Inicio · Normas CNV T.O. · Normativa · Glosario · Extras · Cálculos · Quiz. **Todos los enlaces al Quiz se abren en una pestaña nueva** (salvo desde el propio Quiz), para que el lector conserve la pestaña en la que inició sesión.
-- **Ingresar:** botón con la ventana de ingreso y registro; solo está en `index.HTML`.
+- **Cuenta:** botón al final del menú de todas las páginas: «Ingresar» sin sesión y, con sesión, tu nombre. Al tocarlo se abre la ventana con tu correo y **«Cerrar sesión»**, disponible desde cualquier sección (te devuelve a la portada).
 
 ## Cuenta, acceso y progreso
 
