@@ -1364,7 +1364,10 @@ function aplicarBloqueo() {
     const txt = el.textContent.trim();
     // NO bloquear el logo / header
     if (txt.includes('MERCADO DE CAPITALES') || txt.includes('MCA •')) return;
-    if (bloqueados.some(b => txt.includes(b))) {
+    // También se detecta por destino del enlace: las tarjetas no siempre repiten el nombre (ej. "Simulador de examen" -> QUIZ.HTML)
+    const destino = (el.getAttribute('href') || '').toUpperCase();
+    const esProtegida = ['NORMAS', 'NORMATIVA', 'EXTRAS', 'CALCULOS', 'QUIZ'].some(r => destino.includes(r));
+    if (esProtegida || bloqueados.some(b => txt.includes(b))) {
       if (!estaLogueado()) {
         el.classList.add('nav-locked');
         el.onclick = (e) => {
@@ -1380,6 +1383,10 @@ function aplicarBloqueo() {
   });
 }
 document.addEventListener('DOMContentLoaded', aplicarBloqueo);
+// Llegada desde una sección protegida sin sesión (js/acceso.js): abrir el ingreso
+if (/[?&]acceso=1/.test(location.search)) {
+  window.addEventListener('load', () => setTimeout(() => document.getElementById('mca-login-btn')?.click(), 400));
+}
 setInterval(aplicarBloqueo, 3000);
 </script>
 </body>
