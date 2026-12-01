@@ -6,7 +6,7 @@ Procedimiento y criterios con los que se incorporan las resoluciones generales (
 
 ## Estado actual
 
-- Texto vigente al **07-11-2026**; última RG incorporada: **N.° 1178**.
+- Texto vigente al **01-12-2026** (fecha de la última verificación contra el listado de la CNV); última RG incorporada: **N.° 1178**.
 - 22 títulos · 87 capítulos · 458 secciones · 2.232 artículos · 61 anexos.
 - RG incorporadas con fuente al pie del artículo: 1103 a 1178 (las que modifican el Texto Ordenado). Sus textos están en `FUENTES/resoluciones-cnv/`.
 
@@ -48,7 +48,7 @@ RG no incorporadas por ser consultas públicas: 1171 (07-10-2026), 1176 (04-11-2
   - Si no se puede incorporar (formularios gráficos, archivos aparte), se coloca el **título del anexo** y la **fuente**: una `nota` en el artículo o el anexo («Anexo X: ver en RG ####/2026», con el enlace de descarga de la CNV cuando existe).
   - Si la RG sustituye el cuerpo pero no el anexo, se conserva el anexo del Texto Ordenado y se deja una `nota` que lo aclara.
 - **Vigencias especiales** (aplicación diferida, prórrogas): entrada en `NORMATIVA_META.vigencias` con el texto de la fecha («vigente desde el DD-MM-AAAA», «aplicable desde …»). La vigencia general es el día siguiente al de su publicación en el Boletín Oficial.
-- **Fecha de la cabecera** («Texto vigente al …»): se usa la fecha en que entra en vigencia la última RG incorporada. Para las RG 1174 a 1178 es el 07-11-2026 (publicación en el B.O. del 06-11-2026).
+- **Fecha de la cabecera** («Texto vigente al …»): es la fecha de la última verificación del listado de la CNV. Si hay RG nuevas, no puede ser anterior a la fecha en que entra en vigencia la última incorporada (para las RG 1174 a 1178, el 07-11-2026: publicación en el B.O. del 06-11-2026). Si la revisión no encuentra RG nuevas que modifiquen las Normas, igual se actualiza la fecha: el texto sigue vigente. El campo `actualizacion` indica la última RG incorporada y no se toca.
 - **No regenerar desde el Texto Ordenado original:** `normativa.js` se actualiza a mano, resolución por resolución.
 - Antes de cambios grandes, siempre copia de respaldo.
 

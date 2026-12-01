@@ -195,7 +195,7 @@ Las partículas: cian = **flujo de fondos**, ámbar = **flujo de valores** (la l
 | `#norm-tree` | Árbol desplegable |
 
 **Datos actuales** (`data/normativa.js`, objeto `window.NORMATIVA_META`)
-- **Texto vigente al 07-11-2026**, última actualización incorporada: **R.G. N.º 1178** (criterios de carga en `ACTUALIZACION_NORMAS.md`).
+- **Texto vigente al 01-12-2026**, última actualización incorporada: **R.G. N.º 1178** (criterios de carga en `ACTUALIZACION_NORMAS.md`).
 - Fuente: *Normas CNV – Texto Ordenado 2013 y modificatorias*.
 - Contenido: **22 títulos · 87 capítulos · 458 secciones · 2.232 artículos · 61 anexos**.
 - `NORMATIVA_META.vigencias` registra resoluciones con vigencia diferida (por ejemplo R.G. 1163/26 desde el 23-10-2026, R.G. 1158/26 desde el 10-08-2026, R.G. 1107/26, 1120/26 y 1156/26) y la fecha de vigencia de las R.G. 1174, 1175, 1177 y 1178.

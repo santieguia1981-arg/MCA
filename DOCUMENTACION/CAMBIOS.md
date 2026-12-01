@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 1 de diciembre de 2026 · Revisión de resoluciones de la CNV
+
+- Se revisó el listado oficial de la CNV: no hay R.G. nuevas que modifiquen las Normas desde la **1178**. La **1179** (25-11-2026, «Régimen Informativo de Tenencias», Título XII, Cap. I, Sec. VI) es una consulta pública y no se incorporó.
+- El encabezado de la página de Normas CNV T.O. pasa a «Texto vigente al 01-12-2026» (última actualización incorporada: R.G. N° 1178).
+- `ACTUALIZACION_NORMAS.md`: se anotó la R.G. 1179 entre las consultas no incorporadas y se aclaró el criterio de la fecha de la cabecera.
+
 ## 24 de noviembre de 2026 · Cálculos, aviso legal, modo nocturno y 560 preguntas
 
 ### Contenido y funciones
