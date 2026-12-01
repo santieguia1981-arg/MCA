@@ -66,7 +66,9 @@ MCA/
 │   ├── fonts/                     Inter (latin y latin-ext, .woff2)
 │   ├── vendor/fontawesome/        FontAwesome 6.4.0 (css + webfonts)
 │   ├── vendor/supabase/           supabase-js 2.45.4 (copia local)
-│   └── img/logo-mca.png           Logo transparente para marquesina, pie y portada
+│   ├── img/                       logo-mca.png (portada), logo-mca-sm.png (menú y pie), icon-192/512.png y apple-touch-icon.png (íconos), og-mca.png (vista previa al compartir)
+│   ├── manifest.webmanifest       Datos para instalar el sitio en el celular («Agregar a pantalla de inicio»)
+│   └── robots.txt, sitemap.xml    Para buscadores (solo la portada; las demás secciones piden sesión)
 ├── FUENTES/                       Material de origen (no se publica)
 │   ├── normativa/                 Leyes, decreto, Texto Ordenado y guía de estudio (PDF, .md y .docx)
 │   ├── resoluciones-cnv/          Texto de las resoluciones generales (RGCRGN…-26.md)

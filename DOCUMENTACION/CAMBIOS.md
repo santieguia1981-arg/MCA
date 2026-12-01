@@ -33,6 +33,16 @@
 - `HERRAMIENTAS/supabase_setup.sql`: restricción `progreso_datos_tamano` (máximo 200 KB por usuario), ya ejecutada en Supabase.
 - Detalle y pendientes en `SEGURIDAD.md`.
 
+### Compartir, instalación y velocidad
+- **Vista previa al compartir** (WhatsApp y redes): las seis páginas ahora llevan `og:image` (nueva `img/og-mca.png`, 1200×630), `og:url`, `og:site_name`, `twitter:card` y `theme-color`; la portada suma `canonical`. Antes se compartía el enlace sin imagen.
+- **Instalable en el celular:** `manifest.webmanifest` (nombre, colores e íconos), `img/icon-192.png`, `img/icon-512.png` e `img/apple-touch-icon.png`. El ícono de la pestaña pasa a ser `icon-192.png` (antes era el logo completo de 132 KB).
+- **Buscadores:** `robots.txt` y `sitemap.xml` (solo la portada, porque las demás secciones piden sesión).
+- **Logo liviano:** el menú y el pie de todas las páginas usan `img/logo-mca-sm.png` (32 KB) en lugar del logo completo (132 KB); la portada conserva el grande. Las imágenes se generan con `HERRAMIENTAS/generar_imagenes.py`.
+- **Extras:** los 19 audios pasan de `preload="metadata"` a `preload="none"`: la página ya no hace pedidos a Cloudinary al abrirse; el audio se pide al reproducir. Contrapartida: la duración aparece al empezar a reproducir.
+- **Normas CNV T.O.:** mientras llega `normativa.js` (3 MB, unos 720 KB comprimidos) se muestra «Cargando las Normas CNV…»; si los datos no llegan, un mensaje pide recargar en lugar de dejar la lista vacía. Se precarga la tipografía Inter en todas las páginas.
+- **Medido y descartado:** el caché largo de CSS y JS no se aplicó. La portada pesa 321 KB en 11 pedidos y los archivos grandes ya viajan comprimidos y se revalidan con respuestas mínimas; el beneficio era chico y traía el riesgo de que un cambio sin subir la versión quedara oculto por el caché.
+- **Mapa:** la voz lee las siglas como se dicen («CNV» → «ce ene ve», ALyC, FCI, YPF, BYMA, T.O., N°); el texto en pantalla no cambia.
+
 ### Publicación y documentación
 - El sitio quedó publicado en Vercel desde GitHub (`main` → despliegue automático; Root Directory `PÁGINA`; *Skip deployments* activado). Se comprobaron en producción las cabeceras, la portada, el ingreso, la sincronización y los audios de Extras (se revisaron casi todos).
 - Documentación actualizada: `README.md` (reescrito), `ESPECIFICACIONES_PROYECTO_MCA.md`, `SUPABASE.md`, `SEGURIDAD.md`, `PUBLICACION.md`, `ACTUALIZACION_NORMAS.md`, `BANCO_DE_PREGUNTAS.md`, `FUENTES.md` y `HERRAMIENTAS/README.md`.

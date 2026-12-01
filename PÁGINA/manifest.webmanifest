@@ -1,0 +1,15 @@
+{
+  "name": "MCA · Mercado de Capitales Argentino",
+  "short_name": "MCA",
+  "description": "Normas CNV, guía de idoneidad, calculadoras y Quiz para prepararte para el examen de idoneidad del mercado de capitales argentino.",
+  "lang": "es-AR",
+  "start_url": "index.HTML",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#060A12",
+  "theme_color": "#060A12",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

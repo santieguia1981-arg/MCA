@@ -6,6 +6,11 @@
     var META = window.NORMATIVA_META || {};
     var root = document.getElementById('norm-tree');
     if (!root) return;
+    // si los datos no llegaron (descarga cortada o bloqueada), avisar en lugar de dejar la lista vacía
+    if (!D.length) {
+        root.innerHTML = '<p class="norm-loading">No se pudieron cargar las Normas. Recargá la página (Ctrl+F5).</p>';
+        return;
+    }
 
     var LABEL = { title: 'TÍTULO', chapter: 'CAPÍTULO', section: 'SECCIÓN', anexo: 'ANEXO' };
 
@@ -85,6 +90,7 @@
     // ---- árbol raíz ----
     var frag = document.createDocumentFragment();
     D.forEach(function (t, i) { frag.appendChild(make(t, String(i))); });
+    root.textContent = ''; // quita el aviso «Cargando…»
     root.appendChild(frag);
 
     // carga diferida al abrir (el evento toggle no burbujea: se escucha en captura)

@@ -6,6 +6,7 @@ Scripts y accesos directos del proyecto. Todos se ejecutan desde la carpeta `MCA
 |---|---|
 | `abrir_sitio.bat` | Abre `PÁGINA/index.HTML` en el navegador predeterminado (doble clic) |
 | `verificar_sitio.py` | Revisa enlaces, recursos, banco de preguntas y etiquetas de seguridad |
+| `generar_imagenes.py` | Regenera las imágenes derivadas del logo (logo liviano del menú, íconos del celular e imagen para compartir en redes) sin instalar nada; usar si cambia `PÁGINA/img/logo-mca.png` |
 | `banco_preguntas/construir_banco.py` | Valida y agrega preguntas nuevas al quiz a partir de candidatas con cita textual |
 | `banco_preguntas/candidatas/MOD1.json … MOD6.json` | Las 330 preguntas candidatas redactadas el 13-11-2026, cada una con su cita y archivo fuente |
 

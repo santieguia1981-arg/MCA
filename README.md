@@ -98,6 +98,7 @@ Detalle y advertencias en [`DOCUMENTACION/PUBLICACION.md`](DOCUMENTACION/PUBLICA
 7. Los plazos, montos y porcentajes de las normas cambian con frecuencia: contrastar siempre con el texto oficial vigente.
 8. **Requisitos de contraseña:** están repetidos en `js/login.js`, `reset-password.html` y en el panel de Supabase (*Authentication → Providers → Email*). Si se cambian en uno, cambiarlos en los tres.
 9. **Claves de Supabase:** en el sitio solo va la clave `anon` (pública por diseño); **nunca** la `service_role`. La protección real de los datos es la seguridad por fila: toda tabla nueva debe tener RLS activada y probarse con la clave pública y sin sesión.
+10. **Dominio en las etiquetas:** `og:url`, `og:image` y `canonical` (las seis páginas), `robots.txt` y `sitemap.xml` llevan escrita la dirección del sitio; si cambia el dominio hay que actualizarlas (ver `DOCUMENTACION/PUBLICACION.md`). Si cambia el logo, regenerar las imágenes con `HERRAMIENTAS/generar_imagenes.py`.
 
 ## Pendientes conocidos
 
