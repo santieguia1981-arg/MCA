@@ -44,7 +44,7 @@
         '<div class="n-prog-txt" aria-live="polite">' +
             '<strong>Tu avance de estudio</strong>' +
             '<span class="n-prog-count"></span>' +
-            '<span class="n-prog-fin" hidden>¡Completaste los módulos! Ponete a prueba en el <a href="QUIZ.HTML">Quiz</a>.</span>' +
+            '<span class="n-prog-fin" hidden>¡Completaste los módulos! Ponete a prueba en el <a href="QUIZ.HTML" target="_blank" rel="noopener">Quiz</a>.</span>' +
             '<button type="button" class="n-reset" hidden>Reiniciar avance</button>' +
         '</div>';
     var indice = hero.querySelector('.n-index');
@@ -75,7 +75,7 @@
             var num = ROMANOS.indexOf(m.id.replace('modulo-', '')) + 1;
             barra.innerHTML = '<span>¿Ya estudiaste este módulo?</span>' +
                 '<span class="n-done-actions">' +
-                (num > 0 ? '<a class="n-practice" href="QUIZ.HTML?modulo=MOD' + num + '">Practicar con el Quiz →</a>' : '') +
+                (num > 0 ? '<a class="n-practice" href="QUIZ.HTML?modulo=MOD' + num + '" target="_blank" rel="noopener">Practicar con el Quiz →</a>' : '') +
                 '<button type="button" class="n-done-btn" aria-pressed="false">Marcar como estudiado</button>' +
                 '</span>';
             cuerpo.appendChild(barra);
