@@ -46,8 +46,17 @@ Antes de publicar:
 2. Probar primero **sin** `Strict-Transport-Security`: una vez que un navegador lo recibe, queda obligado a usar HTTPS durante un año.
 3. Después de publicar, revisar las cabeceras en securityheaders.com.
 
+## Revisión del 01-12-2026 (base de datos y código)
+
+- **Tabla `perfiles` cerrada.** La página vieja `registro.html` guardaba nombre y correo en una tabla `perfiles` que cualquier visitante podía leer con la clave pública (había 6 filas). Se ejecutó en Supabase `alter table public.perfiles enable row level security; revoke all on public.perfiles from anon;` y se comprobó desde afuera que leer y escribir devuelven 401. La página se retiró del sitio. La tabla ya no la usa nada: se puede exportar y borrar.
+- **Verificación:** un visitante sin sesión ve 0 filas de `progreso` y no puede listar las tablas. El historial de Git no tiene archivos sensibles ni claves `service_role`; la única clave del sitio es de rol `anon` (pública por diseño).
+- **`js/login.js`:** el correo del usuario se muestra con `textContent`, no como HTML.
+- **`supabase_setup.sql`:** nueva restricción `progreso_datos_tamano` (máximo 200 KB por usuario). Hay que ejecutarla una vez en el *SQL Editor* de Supabase.
+- **Para repetir la revisión:** probar con la clave pública y sin sesión (`curl` con los encabezados `apikey` y `Authorization: Bearer <clave anon>`) que ninguna tabla devuelva datos, y pedir solo el conteo (`Prefer: count=exact`, `limit=0`) para no leer datos de personas.
+- **Sin resolver:** la CSP sigue permitiendo scripts incrustados y `supabase-js` (2.45.4) no se actualizó; ambos requieren pruebas amplias.
+
 ## Limitaciones
 
-- La CSP permite scripts inline. Se puede quitar moviendo el JavaScript de `MCA.HTML` y `QUIZ.HTML` a archivos `.js` aparte, pero es un cambio grande.
+- La CSP permite scripts inline. Se puede quitar moviendo el JavaScript de `index.HTML` y `QUIZ.HTML` a archivos `.js` aparte, pero es un cambio grande.
 - La política se probó abriendo las páginas con doble clic en Edge sin interfaz (sin bloqueos). No se probó en un hosting real.
 - Font Awesome 6.4.0 es la única dependencia de terceros (incluida en `vendor/`); no hay gestor de paquetes que la escanee. Conviene revisar si hay una versión más nueva.

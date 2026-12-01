@@ -23,7 +23,7 @@ Las secciones del sitio requieren **iniciar sesión** (ver «Control de acceso»
 - La portada (`index.HTML`) bloquea visualmente los accesos a esas secciones (menú, tarjetas y pie) detectándolas por el destino del enlace.
 - La sesión se lee de `localStorage` (clave `sb-<id-del-proyecto>-auth-token`, la que guarda `supabase-js`). Sin Supabase configurado, o abriendo los archivos directamente (`file://`), no se bloquea.
 - **Límite:** es un control del lado del navegador. Frena el acceso normal, pero no es seguridad real: los archivos del sitio son públicos y quien sepa leerlos puede saltarlo. Para proteger contenido de verdad hay que servirlo solo a usuarios autenticados (por ejemplo, desde Supabase). Hoy el contenido son normas públicas, por lo que el control sirve para captar registros.
-- `registro.html` y `reset-password.html` no están bloqueadas, para poder registrarse y recuperar la contraseña.
+- `reset-password.html` no está bloqueada, para poder recuperar la contraseña. El alta de usuarios se hace desde la ventana «Ingresá» (botón «Registrate»); la página vieja `registro.html` se retiró el 01-12-2026.
 
 ## Seguridad
 - La clave `anon` es pública por diseño; la protección real son las políticas de fila de `supabase_setup.sql`. No desactivar RLS.

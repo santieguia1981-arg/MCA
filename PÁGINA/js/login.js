@@ -124,10 +124,12 @@
   function renderLoggedIn(user) {
     content.innerHTML = `
       <h2 style="text-align:center; margin:0 0 8px; color:var(--ink-strong,#111);">Hola 👋</h2>
-      <p style="text-align:center; color:var(--muted,#666); margin:0 0 16px;">${user.email}</p>
+      <p id="mca-user-email" style="text-align:center; color:var(--muted,#666); margin:0 0 16px;"></p>
       <button id="mca-logout" style="width:100%; padding:12px; border-radius:12px; border:none; background:#e11; color:white; font-weight:600; cursor:pointer;">Cerrar sesión</button>
       <p id="mca-msg" style="text-align:center; margin-top:12px; font-size:14px;"></p>
     `;
+    // textContent (no HTML): el correo nunca se interpreta como código
+    content.querySelector('#mca-user-email').textContent = user.email || '';
     content.querySelector('#mca-logout').onclick = async () => {
       await window.MCA_CLOUD.salir();
       modal.style.display = 'none';
