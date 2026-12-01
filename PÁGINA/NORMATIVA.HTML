@@ -16,6 +16,7 @@
     <script src="js/config.js"></script>
     <script src="js/acceso.js"></script>
     <script src="js/ui.js" defer></script>
+    <script src="js/normativa-estudio.js" defer></script>
     <script>if (location.protocol === 'http:' && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) location.replace('https:' + location.href.substring(5));</script>
     <title>Marco Normativo - Mercado de Capitales</title>
     <link rel="stylesheet" href="css/fonts.css">
@@ -26,6 +27,30 @@
         .n-index { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 1.5rem; }
         .n-chip { padding: 0.4rem 0.9rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c) 40%, transparent); background: color-mix(in srgb, var(--c) 10%, transparent); color: var(--c); font-size: 0.76rem; font-weight: 700; text-decoration: none; transition: transform 0.2s ease, background 0.2s ease; }
         .n-chip:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--c) 20%, transparent); }
+        /* Seguimiento de estudio (js/normativa-estudio.js) */
+        .n-progress { display: flex; align-items: center; gap: 1.25rem; margin: 1.75rem auto 0; padding: 1.1rem 1.4rem; max-width: 520px; text-align: left; border-radius: var(--r-lg); border: 1px solid var(--line); background: linear-gradient(180deg, var(--card-a), var(--card-b)); }
+        .n-ring { flex: none; position: relative; width: 84px; height: 84px; }
+        .n-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+        .n-ring circle { fill: none; stroke-width: 9; }
+        .n-ring .bg { stroke: var(--line-2); }
+        .n-ring .fg { stroke: var(--acc); stroke-linecap: round; transition: stroke-dashoffset 0.6s ease; }
+        .n-ring b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: 800; color: var(--ink-strong); }
+        .n-prog-txt { display: grid; gap: 0.25rem; justify-items: start; }
+        .n-prog-txt strong { font-size: 1rem; color: var(--ink-strong); }
+        .n-prog-txt span { font-size: 0.85rem; color: var(--muted); line-height: 1.45; }
+        .n-prog-txt a { color: var(--acc-2); font-weight: 700; }
+        .n-reset { margin-top: 0.2rem; padding: 0; border: 0; background: none; color: var(--muted); font-size: 0.75rem; text-decoration: underline; cursor: pointer; }
+        .n-reset:hover { color: var(--ink-strong); }
+        .n-chip.is-done { background: color-mix(in srgb, var(--c) 30%, transparent); }
+        .n-chip.is-done::before { content: "\2713\00a0"; }
+        .n-badge { display: none; flex: none; align-items: center; gap: 0.35rem; padding: 0.25rem 0.65rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--c); font-size: 0.72rem; font-weight: 800; }
+        .n-badge i { font-style: normal; }
+        .n-mod.is-done .n-badge { display: inline-flex; }
+        .n-done-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; padding: 0.9rem 1.25rem; border-radius: var(--r-md); border: 1px dashed color-mix(in srgb, var(--c) 45%, transparent); color: var(--ink-2); font-size: 0.88rem; }
+        .n-done-btn { padding: 0.55rem 1.1rem; border-radius: 999px; border: 1px solid var(--c); background: transparent; color: var(--c); font: inherit; font-size: 0.82rem; font-weight: 800; cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
+        .n-done-btn:hover { background: color-mix(in srgb, var(--c) 18%, transparent); }
+        .n-done-btn[aria-pressed="true"] { background: var(--c); color: #04130D; }
+        @media (max-width: 640px) { .n-badge-t { display: none; } .n-progress { gap: 1rem; padding: 1rem; } .n-done-bar { flex-direction: column; align-items: stretch; text-align: center; } }
 
         .n-list { display: grid; gap: 0.9rem; }
         .n-mod { position: relative; border-radius: var(--r-lg); border: 1px solid var(--line); background: linear-gradient(180deg, var(--card-a), var(--card-b)); box-shadow: var(--shadow); overflow: hidden; transition: border-color 0.25s ease, box-shadow 0.25s ease; scroll-margin-top: 90px; }

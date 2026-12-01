@@ -753,7 +753,7 @@
                         <h2>Todo el material, en un solo lugar</h2>
                     </div>
                 </div>
-                <div class="m-grid m-grid--4">
+                <div class="m-grid m-grid--5">
                     <a class="m-card mca-cta m-reveal" style="--i:0" href="NORMAS%20CNV%20T.O..HTML">
                         <span class="m-icon-tile"><i class="fa-solid fa-scale-balanced"></i></span>
                         <div>
@@ -778,10 +778,18 @@
                         </div>
                         <span class="go">Abrir recursos <i class="fa-solid fa-arrow-right"></i></span>
                     </a>
-                    <a class="m-card mca-cta m-reveal" style="--i:3" href="QUIZ.HTML">
+                    <a class="m-card mca-cta m-reveal" style="--i:3" href="CALCULOS.HTML">
+                        <span class="m-icon-tile"><i class="fa-solid fa-calculator"></i></span>
+                        <div>
+                            <h3>Cálculos</h3>
+                            <p>Calculadoras de tasas, dólar MEP y CCL, bonos, caución y CEDEARs.</p>
+                        </div>
+                        <span class="go">Abrir calculadoras <i class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+                    <a class="m-card mca-cta m-reveal" style="--i:4" href="QUIZ.HTML">
                         <span class="m-icon-tile"><i class="fa-solid fa-graduation-cap"></i></span>
                         <div>
-                            <h3>Simulador de examen</h3>
+                            <h3>Quiz</h3>
                             <p>Practicá con preguntas basadas en la normativa y revisá cada error con su fuente.</p>
                         </div>
                         <span class="go">Practicar ahora <i class="fa-solid fa-arrow-right"></i></span>
@@ -1364,7 +1372,7 @@ function aplicarBloqueo() {
     const txt = el.textContent.trim();
     // NO bloquear el logo / header
     if (txt.includes('MERCADO DE CAPITALES') || txt.includes('MCA •')) return;
-    // También se detecta por destino del enlace: las tarjetas no siempre repiten el nombre (ej. "Simulador de examen" -> QUIZ.HTML)
+    // También se detecta por destino del enlace: las tarjetas no siempre repiten el nombre (ej. la tarjeta "Quiz" -> QUIZ.HTML)
     const destino = (el.getAttribute('href') || '').toUpperCase();
     const esProtegida = ['NORMAS', 'NORMATIVA', 'EXTRAS', 'CALCULOS', 'QUIZ'].some(r => destino.includes(r));
     if (esProtegida || bloqueados.some(b => txt.includes(b))) {

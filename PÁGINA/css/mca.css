@@ -307,6 +307,7 @@ a.m-card:hover::before, .m-card--hover:hover::before { opacity: 1; }
 .m-grid { display: grid; gap: 1.1rem; }
 .m-grid--cards { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .m-grid--4 { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.m-grid--5 { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); } /* 5 accesos: entran en una fila en escritorio */
 
 /* ------------------------------------------------------------------
    Botones y campos
