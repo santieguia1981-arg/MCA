@@ -2,12 +2,15 @@
    - Botón "Marcar como estudiado" al final de cada módulo (<details class="n-mod">).
    - Panel de avance con anillo de porcentaje; los chips "Módulo I…VI" y el encabezado de cada módulo
      reflejan cuáles están estudiados.
-   - Se guarda en este navegador (localStorage). No se sincroniza con la cuenta. */
+   - Cada módulo ofrece "Practicar con el Quiz" (QUIZ.HTML?modulo=MODn).
+   - Se guarda en este navegador (localStorage) y, con sesión iniciada, se sincroniza con la cuenta:
+     la clave está en la lista de js/nube.js, que avisa con el evento "mca:cloud-pulled" al traer los datos. */
 (function () {
     'use strict';
 
     var KEY = 'mca.normativa.estudiados.v1';
     var RADIO = 42, CIRCUNF = 2 * Math.PI * RADIO; // anillo SVG de 100x100
+    var ROMANOS = ['I', 'II', 'III', 'IV', 'V', 'VI']; // modulo-I … modulo-VI -> MOD1 … MOD6 del Quiz
 
     var mods = [].slice.call(document.querySelectorAll('details.n-mod'));
     var hero = document.querySelector('.m-hero');
@@ -20,7 +23,11 @@
             return Array.isArray(a) ? a.filter(function (id) { return ids().indexOf(id) !== -1; }) : [];
         } catch (e) { return []; }
     }
-    function guardar(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
+    function guardar(a) {
+        try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {}
+        // avisa a js/nube.js para subir el cambio a la cuenta (si hay sesión)
+        try { if (window.MCA_CLOUD && window.MCA_CLOUD.marcarCambio) window.MCA_CLOUD.marcarCambio(KEY); } catch (e) {}
+    }
 
     var hechos = leer();
 
@@ -65,8 +72,12 @@
         if (cuerpo) {
             var barra = document.createElement('div');
             barra.className = 'n-done-bar';
+            var num = ROMANOS.indexOf(m.id.replace('modulo-', '')) + 1;
             barra.innerHTML = '<span>¿Ya estudiaste este módulo?</span>' +
-                '<button type="button" class="n-done-btn" aria-pressed="false">Marcar como estudiado</button>';
+                '<span class="n-done-actions">' +
+                (num > 0 ? '<a class="n-practice" href="QUIZ.HTML?modulo=MOD' + num + '">Practicar con el Quiz →</a>' : '') +
+                '<button type="button" class="n-done-btn" aria-pressed="false">Marcar como estudiado</button>' +
+                '</span>';
             cuerpo.appendChild(barra);
             barra.querySelector('button').addEventListener('click', function () {
                 var i = hechos.indexOf(m.id);
@@ -108,6 +119,9 @@
             if (chip) chip.classList.toggle('is-done', hecho);
         });
     }
+
+    // Cuando js/nube.js trae el avance de la cuenta, se vuelve a leer y a pintar
+    document.addEventListener('mca:cloud-pulled', function () { hechos = leer(); pintar(); });
 
     // Si se marca en otra pestaña, esta se actualiza sola
     window.addEventListener('storage', function (e) {

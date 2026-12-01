@@ -1,11 +1,11 @@
 # Login y progreso en la nube (Supabase)
 
-Las secciones del sitio requieren **iniciar sesión** (ver «Control de acceso»). Quien inicia sesión guarda en su cuenta el historial de intentos, los errores a repasar y la última configuración, y los recupera desde cualquier dispositivo.
+Las secciones del sitio requieren **iniciar sesión** (ver «Control de acceso»). Quien inicia sesión guarda en su cuenta el historial de intentos, los errores a repasar, la última configuración y el avance de estudio de Normativa, y los recupera desde cualquier dispositivo.
 
 ## Cómo funciona
 - Acceso por **enlace mágico** al correo (sin contraseñas). Google y Apple figuran como "Próximamente".
 - `js/config.js`: URL y clave pública (`anon`) del proyecto. **Vacío = modo solo local**; el botón "Ingresar" avisa que el acceso aún no está configurado.
-- `js/nube.js`: sesión y sincronización. Une el progreso local con el de la nube (historial por fecha; errores a repasar: lo más reciente gana).
+- `js/nube.js`: sesión y sincronización. Une el progreso local con el de la nube (historial por fecha; errores a repasar: lo más reciente gana). También sincroniza el avance de estudio de `NORMATIVA.HTML` (clave `mca.normativa.estudiados.v1`, mismo criterio que los errores a repasar). Todo viaja en la columna `datos` de la tabla `progreso`, sin cambios en la base.
 - `js/login.js`: botón y ventana de acceso. **Desde el 24-11-2026 solo se carga en `index.HTML`**: se quitó el botón «Ingresar» de `QUIZ.HTML` (que sigue cargando `config.js`, `nube.js` y la librería). Para volver a mostrarlo en el quiz, agregar `<script src="js/login.js" defer></script>` en su `<head>`.
 - `vendor/supabase/supabase.js`: librería oficial `supabase-js` 2.45.4, copiada localmente (la política de seguridad no permite cargar scripts externos).
 - `HERRAMIENTAS/supabase_setup.sql`: crea la tabla `progreso` con seguridad por fila (cada usuario solo accede a lo suyo).

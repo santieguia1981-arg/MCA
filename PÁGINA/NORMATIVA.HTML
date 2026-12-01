@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Seguridad: CSP (solo recursos propios, sin conexiones externas), sin referrer, forzar HTTPS fuera de localhost -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' 'unsafe-inline' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: file:; font-src 'self' data: file:; media-src 'self' file:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' 'unsafe-inline' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: file:; font-src 'self' data: file:; media-src 'self' file:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="description" content="Marco normativo del Mercado de Capitales: los 6 módulos de la guía de idoneidad CNV con temarios y bibliografía oficial.">
     <meta property="og:type" content="website">
@@ -17,6 +17,8 @@
     <script src="js/acceso.js"></script>
     <script src="js/ui.js" defer></script>
     <script src="js/normativa-estudio.js" defer></script>
+    <script src="vendor/supabase/supabase.js" defer></script>
+    <script src="js/nube.js" defer></script>
     <script>if (location.protocol === 'http:' && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) location.replace('https:' + location.href.substring(5));</script>
     <title>Marco Normativo - Mercado de Capitales</title>
     <link rel="stylesheet" href="css/fonts.css">
@@ -50,7 +52,10 @@
         .n-done-btn { padding: 0.55rem 1.1rem; border-radius: 999px; border: 1px solid var(--c); background: transparent; color: var(--c); font: inherit; font-size: 0.82rem; font-weight: 800; cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
         .n-done-btn:hover { background: color-mix(in srgb, var(--c) 18%, transparent); }
         .n-done-btn[aria-pressed="true"] { background: var(--c); color: #04130D; }
-        @media (max-width: 640px) { .n-badge-t { display: none; } .n-progress { gap: 1rem; padding: 1rem; } .n-done-bar { flex-direction: column; align-items: stretch; text-align: center; } }
+        .n-done-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+        .n-practice { padding: 0.55rem 1.1rem; border-radius: 999px; border: 1px solid var(--line-2); color: var(--ink-2); font-size: 0.82rem; font-weight: 700; text-decoration: none; transition: border-color 0.2s ease, color 0.2s ease; }
+        .n-practice:hover { border-color: var(--c); color: var(--ink-strong); }
+        @media (max-width: 640px) { .n-badge-t { display: none; } .n-progress { gap: 1rem; padding: 1rem; } .n-done-bar { flex-direction: column; align-items: stretch; text-align: center; } .n-done-actions { justify-content: center; } }
 
         .n-list { display: grid; gap: 0.9rem; }
         .n-mod { position: relative; border-radius: var(--r-lg); border: 1px solid var(--line); background: linear-gradient(180deg, var(--card-a), var(--card-b)); box-shadow: var(--shadow); overflow: hidden; transition: border-color 0.25s ease, box-shadow 0.25s ease; scroll-margin-top: 90px; }
@@ -458,7 +463,7 @@
         <div class="m-footer-grid">
             <div class="m-footer-brand">
                 <img src="img/logo-mca.png?v=2" alt="MCA – Mercado de Capitales Argentino" draggable="false">
-                <p>Plataforma educativa interactiva sobre el mercado de capitales argentino: normativa de la CNV, guía de idoneidad y práctica con simulador.</p>
+                <p>Plataforma educativa interactiva sobre el mercado de capitales argentino: normativa de la CNV, guía de idoneidad y práctica con el Quiz.</p>
             
                 <div class="mt-6">
                     <button type="button" onclick="openLegalModal()" class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl text-sm font-bold tracking-wider uppercase bg-slate-900/90 hover:bg-emerald-500/15 text-emerald-400 hover:text-emerald-300 border border-emerald-500/35 transition shadow-lg cursor-pointer">

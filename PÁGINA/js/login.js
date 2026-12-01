@@ -18,8 +18,8 @@
     modal.id = 'mca-login-modal';
     modal.style.cssText = 'display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:9999; align-items:center; justify-content:center;';
     modal.innerHTML = `
-      <div style="background:white; border-radius:20px; padding:24px; width:90%; max-width:400px; position:relative;">
-        <button id="mca-close" style="position:absolute; top:12px; right:12px; background:none; border:none; font-size:20px; cursor:pointer;">×</button>
+      <div style="background:var(--bg,#fff); color:var(--ink,#111); border:1px solid var(--line-2,#ddd); border-radius:20px; padding:24px; width:90%; max-width:400px; position:relative;">
+        <button id="mca-close" aria-label="Cerrar" style="position:absolute; top:12px; right:12px; background:none; border:none; color:var(--ink,#111); font-size:20px; cursor:pointer;">×</button>
         <div id="mca-modal-content"></div>
       </div>
     `;
@@ -32,18 +32,18 @@
 
   function renderLogin() {
     content.innerHTML = `
-      <h2 style="text-align:center; margin:0 0 8px;">Ingresá a MCA</h2>
-      <p style="text-align:center; color:#666; margin:0 0 16px;">Ingresá con tu email y contraseña.</p>
-      <input id="mca-email" type="email" placeholder="Email" style="width:100%; padding:12px; border-radius:12px; border:1px solid #ddd; margin-bottom:12px; box-sizing:border-box;">
-      <input id="mca-pass" type="password" placeholder="Contraseña" style="width:100%; padding:12px; border-radius:12px; border:1px solid #ddd; margin-bottom:12px; box-sizing:border-box;">
-      <p id="mca-pass-hint" style="display:none; margin:-4px 0 12px; padding:8px 12px; border-radius:10px; background:#f4f4f5; color:#444; font-size:13px; text-align:left;">La contraseña debe tener <strong>al menos 8 caracteres</strong>, con <strong>mayúsculas, minúsculas y números</strong>.</p>
-      <button id="mca-submit" style="width:100%; padding:12px; border-radius:12px; border:none; background:#111; color:white; font-weight:600; cursor:pointer;">Ingresar</button>
+      <h2 style="text-align:center; margin:0 0 8px; color:var(--ink-strong,#111);">Ingresá a MCA</h2>
+      <p style="text-align:center; color:var(--muted,#666); margin:0 0 16px;">Ingresá con tu email y contraseña.</p>
+      <input id="mca-email" type="email" placeholder="Email" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--line-2,#ddd); background:var(--input-bg,#fff); color:var(--ink,#111); margin-bottom:12px; box-sizing:border-box;">
+      <input id="mca-pass" type="password" placeholder="Contraseña" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--line-2,#ddd); background:var(--input-bg,#fff); color:var(--ink,#111); margin-bottom:12px; box-sizing:border-box;">
+      <p id="mca-pass-hint" style="display:none; margin:-4px 0 12px; padding:8px 12px; border-radius:10px; background:var(--block-bg,#f4f4f5); color:var(--ink-2,#444); border:1px solid var(--line,#e4e4e7); font-size:13px; text-align:left;">La contraseña debe tener <strong>al menos 8 caracteres</strong>, con <strong>mayúsculas, minúsculas y números</strong>.</p>
+      <button id="mca-submit" style="width:100%; padding:12px; border-radius:12px; border:none; background:var(--ink-strong,#111); color:var(--bg,#fff); font-weight:600; cursor:pointer;">Ingresar</button>
       <div style="text-align:center; margin-top:12px;">
-        <a href="#" id="mca-forgot" style="color:#666; font-size:14px;">Olvidé mi contraseña</a>
+        <a href="#" id="mca-forgot" style="color:var(--muted,#666); font-size:14px;">Olvidé mi contraseña</a>
       </div>
       <div style="text-align:center; margin-top:8px;">
-        <span style="color:#666; font-size:14px;">¿No tenés cuenta? </span>
-        <a href="#" id="mca-register" style="font-weight:600;">Registrate</a>
+        <span style="color:var(--muted,#666); font-size:14px;">¿No tenés cuenta? </span>
+        <a href="#" id="mca-register" style="font-weight:600; color:var(--acc-2,#047857);">Registrate</a>
       </div>
       <p id="mca-msg" style="text-align:center; margin-top:12px; font-size:14px;"></p>
     `;
@@ -84,7 +84,7 @@
     forgot.onclick = async (e) => {
       e.preventDefault();
       if (!email.value) { msg.textContent = 'Poné tu email primero'; msg.style.color = 'red'; return; }
-      msg.textContent = 'Enviando...'; msg.style.color = '#666';
+      msg.textContent = 'Enviando...'; msg.style.color = 'var(--muted,#666)';
       try {
         await window.MCA_CLOUD.recuperarPassword(email.value);
         msg.textContent = 'Te mandamos un email para recuperar la contraseña';
@@ -100,7 +100,7 @@
         msg.textContent = MSG_PASS; msg.style.color = 'red';
         return;
       }
-      msg.textContent = 'Cargando...'; msg.style.color = '#666';
+      msg.textContent = 'Cargando...'; msg.style.color = 'var(--muted,#666)';
       try {
         if (modo === 'login') {
           const r = await window.MCA_CLOUD.ingresarConPassword(email.value, pass.value);
@@ -123,8 +123,8 @@
 
   function renderLoggedIn(user) {
     content.innerHTML = `
-      <h2 style="text-align:center; margin:0 0 8px;">Hola 👋</h2>
-      <p style="text-align:center; color:#666; margin:0 0 16px;">${user.email}</p>
+      <h2 style="text-align:center; margin:0 0 8px; color:var(--ink-strong,#111);">Hola 👋</h2>
+      <p style="text-align:center; color:var(--muted,#666); margin:0 0 16px;">${user.email}</p>
       <button id="mca-logout" style="width:100%; padding:12px; border-radius:12px; border:none; background:#e11; color:white; font-weight:600; cursor:pointer;">Cerrar sesión</button>
       <p id="mca-msg" style="text-align:center; margin-top:12px; font-size:14px;"></p>
     `;

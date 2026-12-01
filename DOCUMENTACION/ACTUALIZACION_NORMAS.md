@@ -19,7 +19,9 @@ Procedimiento y criterios con los que se incorporan las resoluciones generales (
 
 En la página de la CNV, las consultas públicas aparecen con la sección **«Consultas Públicas»**. Para confirmar una resolución dudosa se abre su texto en Infoleg: el título de las consultas dice «Elaboración Participativa de Normas. Aplicación»; las que modifican las Normas dicen «Normas (N.T. 2013 y mod.). Modificación».
 
-RG no incorporadas por ser consultas públicas: 1171 (07-10-2026) y 1176 (04-11-2026).
+RG no incorporadas por ser consultas públicas: 1171 (07-10-2026), 1176 (04-11-2026) y 1179 (25-11-2026, «Modificación del Capítulo I, Sección VI del Título XII de las Normas - Régimen Informativo de Tenencias»: proyecto en consulta, todavía no modifica el Texto Ordenado; si se aprueba, llegará como una RG nueva).
+
+Última revisión del listado de la CNV: **01-12-2026**. La RG 1179 era la más nueva publicada; no había RG posteriores. Las de noviembre son la 1176 y la 1179 (consultas públicas) y la 1177 y 1178 (ya incorporadas).
 
 ## Pasos
 
