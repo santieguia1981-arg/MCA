@@ -33,6 +33,13 @@
 - `HERRAMIENTAS/supabase_setup.sql`: restricción `progreso_datos_tamano` (máximo 200 KB por usuario), ya ejecutada en Supabase.
 - Detalle y pendientes en `SEGURIDAD.md`.
 
+### Normativa: «Siguiente paso» y Quiz sincronizado
+- **Panel «Siguiente paso»** bajo el anillo de avance (`js/normativa-estudio.js`): intentos del Quiz, mejor y último resultado, errores por repasar y una sugerencia (empezar por el Módulo I, seguir con el primer módulo sin estudiar, hacer el primer Quiz, reforzar el módulo con menos de 70 % de aciertos —con al menos 5 preguntas—, repasar errores o mantener el nivel).
+- **Resultado del Quiz por módulo:** cada módulo muestra bajo su subtítulo el porcentaje de aciertos (verde desde 70 %, rojo por debajo). No cuentan los repasos de errores ni los intentos anteriores a este cambio, que no guardan el detalle por módulo.
+- **Corrección importante: el historial del Quiz no se sincronizaba.** El Quiz guardaba en `mca_quiz_history_v1` y `nube.js` sincroniza `mca.quiz.history.v1`; nunca coincidieron, aunque la documentación decía lo contrario. Ahora el Quiz usa la clave sincronizada (migra solo los intentos que ya había guardados), guarda en cada intento `t`, `porModulo` y `repaso`, avisa a `nube.js` y vuelve a pintar el historial cuando llegan datos de la cuenta. El tope pasa de 8 a 15 intentos.
+- La «última configuración» y los «errores a repasar» no eran datos aparte: la primera nunca se guardó y los segundos salen del historial. Se corrigió la documentación (`README`, `SUPABASE`, `ESPECIFICACIONES`, `BANCO_DE_PREGUNTAS`).
+- Límite conocido: borrar el historial en un dispositivo no lo borra de la cuenta, porque al sincronizar se suman los intentos de todos los dispositivos.
+
 ### Compartir, instalación y velocidad
 - **Vista previa al compartir** (WhatsApp y redes): las seis páginas ahora llevan `og:image` (nueva `img/og-mca.png`, 1200×630), `og:url`, `og:site_name`, `twitter:card` y `theme-color`; la portada suma `canonical`. Antes se compartía el enlace sin imagen.
 - **Instalable en el celular:** `manifest.webmanifest` (nombre, colores e íconos), `img/icon-192.png`, `img/icon-512.png` e `img/apple-touch-icon.png`. El ícono de la pestaña pasa a ser `icon-192.png` (antes era el logo completo de 132 KB).

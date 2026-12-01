@@ -154,7 +154,7 @@ Botón **AVISO LEGAL** en el pie (columna del logo) de las seis páginas. Abre u
 - **Control de acceso** (`js/acceso.js`): se carga sincrónico en el `<head>` de `CALCULOS`, `EXTRAS`, `NORMAS CNV T.O.`, `NORMATIVA` y `QUIZ`, después de `js/config.js`. Oculta la página hasta leer la sesión de `localStorage` (clave `sb-<id del proyecto>-auth-token`, la que guarda `supabase-js`); sin sesión redirige a `index.HTML?acceso=1`, y la portada abre el ingreso. No actúa abriendo los archivos directamente (`file://`) ni sin Supabase configurado.
 - **Portada:** el script de bloqueo de `index.HTML` marca como bloqueados el menú, las tarjetas y el pie que llevan a las secciones, detectándolas por el destino del enlace.
 - **Límite:** es un control del navegador. Frena el uso normal pero no protege el contenido, porque los archivos del sitio son públicos; la protección real de los datos de cada usuario es la seguridad por fila de Supabase (ver `SEGURIDAD.md`).
-- **Progreso en la nube** (`js/nube.js`): con sesión iniciada se sincronizan el historial del Quiz, los errores a repasar, la última configuración y el avance de estudio de Normativa, en la tabla `progreso` (ver `SUPABASE.md`).
+- **Progreso en la nube** (`js/nube.js`): con sesión iniciada se sincronizan el historial del Quiz (de donde salen los errores a repasar) y el avance de estudio de Normativa, en la tabla `progreso` (ver `SUPABASE.md`).
 
 ---
 
@@ -241,6 +241,7 @@ Las partículas: cian = **flujo de fondos**, ámbar = **flujo de valores** (la l
 - Arriba, un panel con un **anillo de porcentaje** y «N de 6 módulos estudiados». Los chips «Módulo I…VI» se rellenan con un ✓ y cada encabezado muestra la insignia «✓ Estudiado». Al completar los seis aparece un mensaje con el enlace al Quiz. «Reiniciar avance» desmarca todo, con confirmación.
 - El avance se guarda en `localStorage` (clave `mca.normativa.estudiados.v1`, lista de ids de módulo) y, con sesión, se sincroniza con la cuenta mediante `js/nube.js`. Si dos dispositivos lo cambian a la vez, gana el cambio más reciente.
 - Las insignias, el panel y el botón usan las variables de `css/mca.css` y las reglas están en el `<style>` de la página.
+- **Siguiente paso y resultado del Quiz:** debajo del anillo, un panel con los intentos del Quiz, el mejor y el último resultado, los errores por repasar y una sugerencia: empezar por el Módulo I, seguir con el primero sin estudiar, hacer el primer Quiz, reforzar el módulo con menos de 70 % de aciertos (con al menos 5 preguntas), repasar errores o mantener el nivel. Cada módulo muestra bajo su subtítulo su porcentaje de aciertos en el Quiz (verde desde 70 %, rojo por debajo). Los datos salen del historial del Quiz (`mca.quiz.history.v1`); no cuentan para el nivel los repasos de errores ni los intentos anteriores al 01-12-2026, que no guardan el detalle por módulo.
 
 ---
 
@@ -296,7 +297,7 @@ Todo el cálculo ocurre en el navegador (sin servidor). La sección carga `js/ui
 - **Reloj regresivo:** con el 20 % del tiempo o menos el contador se pone rojo y parpadea; al llegar a cero el examen termina y se corrige lo respondido.
 - **Aprobación:** 70 % o más sobre el total de preguntas del examen; las no respondidas cuentan como no acertadas.
 - **Progreso guardado** (solo en este navegador, `localStorage`): el examen en curso se guarda al responder, cada 5 s y al cerrar la pestaña; al volver aparece «Tienes un examen en curso» con *Continuar* o *Descartar*. El tiempo no corre mientras el alumno está fuera.
-- **Historial** de los últimos 15 intentos (fecha, aciertos, tiempo, porcentaje) y botón **Repasar mis errores**, que arma un examen solo con las preguntas falladas (una sale de la lista cuando se acierta). Se recuerda además la última configuración (módulos, cantidad, tiempo).
+- **Historial** de los últimos 15 intentos (fecha, aciertos, tiempo, porcentaje) y botón **Repasar mis errores**, que arma un examen solo con las preguntas falladas (la lista reúne los errores de los últimos 15 intentos y se renueva a medida que esos intentos salen del historial).
 - **Barra de progreso** superior y **gráfico de velas japonesas** (vela verde = respuesta correcta, roja = incorrecta; su tamaño es aleatorio y es solo una visualización).
 
 **Resultados:** indicador circular con el porcentaje, aciertos sobre total, tiempo usado, mensaje de aprobado/no aprobado (con variante por tiempo agotado) y **revisión de cada error** con la respuesta elegida, la correcta y la **fuente o marco legal**. Botón para realizar un nuevo examen.
@@ -314,7 +315,7 @@ Todo el cálculo ocurre en el navegador (sin servidor). La sección carga `js/ui
 
 Las primeras 221 son el banco original. Otras 279 se agregaron el 13-11-2026 desde el material del proyecto, cada una con su cita textual verificada por programa (ver `BANCO_DE_PREGUNTAS.md`). Las **61 últimas (24-11-2026) son preguntas de cálculo** basadas en la sección Cálculos: 24 en el módulo IV, 26 en el V y 11 en el VI; cada una cita el panel y la fórmula (por ejemplo «Cálculos – Ratios de Liquidez, Solvencia y Endeudamiento (Liquidez Corriente = AC / PC)»). Sus resultados se calcularon con un programa y los distractores son errores típicos (inversión del cociente, base 360, término omitido). Cada pregunta muestra su fuente (ley y artículo, Título de las Normas CNV o «Guía de Idoneidad CNV – Módulo X»).
 
-**Ids principales:** `#config-screen`, `#quiz-screen`, `#results-screen`, `#question-count`, `#time-limit`, `#availability-note`, `#candlestick-canvas`, `#digital-timer`, `#options-container`, `#next-btn`, `#q-progress-bar`, `#result-ring-fg`, `#incorrect-list`. **Funciones:** `startQuiz(reviewKeys?)`, `nextQuestion`, `resetQuiz`, `updateAvailability`, `saveSession`/`loadSession`/`resumeQuiz`, `recordResult`, `renderHome`. Claves de `localStorage`: `mca.quiz.session.v1`, `mca.quiz.history.v1`, `mca.quiz.wrong.v1`, `mca.quiz.config.v1`.
+**Ids principales:** `#config-screen`, `#quiz-screen`, `#results-screen`, `#question-count`, `#time-limit`, `#availability-note`, `#candlestick-canvas`, `#digital-timer`, `#options-container`, `#next-btn`, `#q-progress-bar`, `#result-ring-fg`, `#incorrect-list`. **Funciones:** `startQuiz(reviewKeys?)`, `nextQuestion`, `resetQuiz`, `updateAvailability`, `saveSession`/`loadSession`/`resumeQuiz`, `recordResult`, `renderHome`. Claves de `localStorage`: `mca_quiz_active_v1` (examen en curso) y `mca.quiz.history.v1` (historial; es la clave que se sincroniza con la cuenta). Cada intento guarda `t` (marca de tiempo), `date`, `score`, `total`, `pct`, `wrongIds`, `porModulo` (aciertos y total por módulo) y `repaso` (si fue un repaso de errores); se conservan 15. Hasta el 01-12-2026 el historial se guardaba como `mca_quiz_history_v1`, sin sincronizarse y sin detalle por módulo: se migra solo al abrir el Quiz.
 
 ---
 

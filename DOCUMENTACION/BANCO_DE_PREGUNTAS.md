@@ -64,7 +64,7 @@ Las 38 candidatas válidas que sobraron siguen en los `.json` y pueden reutiliza
 
 ## Datos que guarda el navegador del alumno
 
-`localStorage`, solo en su equipo: examen en curso (`mca.quiz.session.v1`), últimos 15 intentos (`mca.quiz.history.v1`), errores a repasar (`mca.quiz.wrong.v1`) y última configuración (`mca.quiz.config.v1`). Las preguntas se identifican por un hash de su enunciado, así que agregar preguntas no desordena lo guardado; **cambiar el texto de una pregunta sí la desvincula** del historial de errores.
+`localStorage`: examen en curso (`mca_quiz_active_v1`, solo en su equipo) y los últimos 15 intentos (`mca.quiz.history.v1`, que con sesión iniciada también se sincronizan con su cuenta). Cada intento guarda fecha, aciertos, errores y el resultado por módulo; los errores a repasar se calculan a partir de ese historial. Las preguntas se identifican por un hash de su enunciado, así que agregar preguntas no desordena lo guardado; **cambiar el texto de una pregunta sí la desvincula** del historial de errores.
 
 ## Preguntas de cálculo (24-11-2026)
 

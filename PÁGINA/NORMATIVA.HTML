@@ -66,6 +66,19 @@
         .n-done-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
         .n-practice { padding: 0.55rem 1.1rem; border-radius: 999px; border: 1px solid var(--line-2); color: var(--ink-2); font-size: 0.82rem; font-weight: 700; text-decoration: none; transition: border-color 0.2s ease, color 0.2s ease; }
         .n-practice:hover { border-color: var(--c); color: var(--ink-strong); }
+        /* Siguiente paso y resultado del Quiz por módulo */
+        .n-next { display: grid; gap: 0.6rem; margin: 0.75rem auto 0; padding: 0.9rem 1.4rem; max-width: 520px; text-align: left; border-radius: var(--r-lg); border: 1px solid var(--line); background: linear-gradient(180deg, var(--card-a), var(--card-b)); }
+        .n-next-stats { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; font-size: 0.82rem; color: var(--muted); }
+        .n-next-stats b { color: var(--ink-strong); font-weight: 800; }
+        .n-next-step { margin: 0; font-size: 0.88rem; line-height: 1.5; color: var(--ink-2); text-align: left; }
+        .n-next-step strong { color: var(--ink-strong); }
+        .n-next-step a { color: var(--acc-2); font-weight: 700; white-space: nowrap; text-decoration: none; }
+        .n-next-step a:hover { text-decoration: underline; }
+        .n-qbadge { display: none; align-self: flex-start; margin-top: 0.4rem; align-items: center; gap: 0.3rem; padding: 0.25rem 0.65rem; border-radius: 999px; border: 1px solid var(--line-2); color: var(--ink-2); font-size: 0.72rem; font-weight: 800; }
+        .n-mod.has-quiz .n-qbadge { display: inline-flex; }
+        .n-qbadge.q-ok { color: var(--ok-text); border-color: color-mix(in srgb, var(--ok-text) 45%, transparent); }
+        .n-qbadge.q-bad { color: var(--bad-text); border-color: color-mix(in srgb, var(--bad-text) 45%, transparent); }
+        @media (max-width: 640px) { .n-next { padding: 0.9rem 1rem; } }
         @media (max-width: 640px) { .n-badge-t { display: none; } .n-progress { gap: 1rem; padding: 1rem; } .n-done-bar { flex-direction: column; align-items: stretch; text-align: center; } .n-done-actions { justify-content: center; } }
 
         .n-list { display: grid; gap: 0.9rem; }

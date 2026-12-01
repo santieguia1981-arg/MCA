@@ -17,7 +17,7 @@ Plataforma educativa interactiva sobre el mercado de capitales argentino y la ac
 |---|---|---|
 | Inicio | `PÁGINA/index.HTML` | Mapa interactivo de actores con voz, simulador de operación en vivo, ingreso de usuarios y accesos a las cinco secciones |
 | Normas CNV T.O. | `PÁGINA/NORMAS CNV T.O..HTML` | Texto Ordenado completo (22 títulos, 2.232 artículos; vigente al 01-12-2026, última R.G. incorporada: 1178) con buscador |
-| Normativa | `PÁGINA/NORMATIVA.HTML` | Los 6 módulos de la guía de idoneidad, con temarios y bibliografía, **seguimiento de estudio** (marcar módulos como estudiados y ver el avance) y acceso al Quiz por módulo |
+| Normativa | `PÁGINA/NORMATIVA.HTML` | Los 6 módulos de la guía de idoneidad, con temarios y bibliografía, **seguimiento de estudio** (marcar módulos como estudiados y ver el avance) y acceso al Quiz por módulo, con tu resultado en el Quiz y un «siguiente paso» sugerido |
 | Extras | `PÁGINA/EXTRAS.HTML` | 19 podcasts y 1 video (alojados en Cloudinary) y enlaces institucionales |
 | Cálculos | `PÁGINA/CALCULOS.HTML` | 33 calculadoras de matemática financiera (tasas, bonos, acciones, derivados, cartera y balances), con menú lateral |
 | Quiz | `PÁGINA/QUIZ.HTML` | Simulador de examen: 560 preguntas (61 de cálculo), progreso guardado y repaso de errores |
@@ -33,7 +33,7 @@ Plataforma educativa interactiva sobre el mercado de capitales argentino y la ac
 
 - **Las cinco secciones (Normas CNV T.O., Normativa, Extras, Cálculos y Quiz) requieren iniciar sesión.** Sin sesión, `js/acceso.js` lleva a la portada y abre el ingreso; en la portada, los accesos aparecen bloqueados. Es un control del navegador: frena el uso normal pero **no es seguridad real**, porque los archivos de un sitio estático son públicos (detalle en [`DOCUMENTACION/SEGURIDAD.md`](DOCUMENTACION/SEGURIDAD.md)).
 - **Ingreso y registro con correo y contraseña.** La contraseña debe tener **al menos 8 caracteres, con mayúsculas, minúsculas y números** (los mismos requisitos que configuró Supabase). La recuperación llega por correo a `reset-password.html`.
-- **Progreso en la nube:** quien inicia sesión sincroniza con su cuenta el historial del Quiz, los errores a repasar, la última configuración y el **avance de estudio de Normativa**, y los recupera desde cualquier dispositivo (tabla `progreso`, con seguridad por fila: cada usuario solo accede a lo suyo). Si dos dispositivos cambian el avance a la vez, gana el cambio más reciente.
+- **Progreso en la nube:** quien inicia sesión sincroniza con su cuenta el historial del Quiz (de ahí salen los errores a repasar) y el **avance de estudio de Normativa**, y los recupera desde cualquier dispositivo (tabla `progreso`, con seguridad por fila: cada usuario solo accede a lo suyo). Si dos dispositivos cambian el avance a la vez, gana el cambio más reciente.
 - **Quiz por módulo:** en cada módulo de Normativa, «Practicar con el Quiz» abre el Quiz con solo ese módulo marcado (`QUIZ.HTML?modulo=MOD1` … `MOD6`).
 
 ## Mapa de carpetas
@@ -108,5 +108,5 @@ Detalle y advertencias en [`DOCUMENTACION/PUBLICACION.md`](DOCUMENTACION/PUBLICA
 - **Normas CNV:** la R.G. 1179 (25-11-2026, régimen informativo de tenencias) es una consulta pública y no se incorporó; si se aprueba, cargarla siguiendo `ACTUALIZACION_NORMAS.md`. No se revisaron las resoluciones de la UIF que cita Normativa.
 - **Revisión de preguntas:** las preguntas del quiz que provienen de la guía de estudio y las 61 de cálculo no fueron validadas por un especialista (ver `DOCUMENTACION/BANCO_DE_PREGUNTAS.md`).
 - **Revisión visual manual:** las pruebas de modo claro y de las páginas nuevas se hicieron con capturas y mediciones automáticas, no con una revisión a mano de cada calculadora y de cada título de las Normas.
-- **Ideas:** mostrar en cada módulo de Normativa el último puntaje del Quiz de ese módulo; una CAPTCHA en el registro (se activa en Supabase y requiere sumar su dominio a la política de seguridad).
+- **Ideas:** una CAPTCHA en el registro (se activa en Supabase y requiere sumar su dominio a la política de seguridad).
 - **Presentaciones PowerPoint:** ya no se usan (se convirtieron a audio); se conservan en `RECURSOS/EXTRAS/`.

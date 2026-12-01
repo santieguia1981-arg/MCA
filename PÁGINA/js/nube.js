@@ -1,6 +1,7 @@
 /* Sesión de usuario y sincronización del progreso del quiz con Supabase.
    - Sin configurar (js/config.js vacío) o sin conexión: todo sigue funcionando en local.
-   - Se sincronizan historial, errores a repasar, última configuración y avance de estudio de Normativa (no el examen en curso). */
+   - Se sincronizan el historial del Quiz (de ahí salen los errores a repasar) y el avance de estudio de Normativa (no el examen en curso).
+     Las claves «wrong» y «config» están previstas, pero hoy ninguna página las escribe. */
 (function () {
     'use strict';
     var cfg = window.MCA_CONFIG || {};

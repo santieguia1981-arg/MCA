@@ -2150,6 +2150,7 @@
 
         // Estado de la sesión
         let quizQuestions = [];
+        let esRepaso = false; // true cuando el examen se arma con «Repasar mis errores»
         let currentIndex = 0;
         let score = 0;
         let incorrectAnswers = [];
@@ -2177,7 +2178,8 @@
 
         // Persistir y restaurar progreso del examen en localStorage (nunca en sesión/estado si no se guarda)
         const STORAGE_ACTIVE = "mca_quiz_active_v1";
-        const STORAGE_HISTORY = "mca_quiz_history_v1";
+        const STORAGE_HISTORY = "mca.quiz.history.v1";      // la misma clave que js/nube.js sincroniza con la cuenta
+        const STORAGE_HISTORY_VIEJA = "mca_quiz_history_v1"; // nombre anterior: se migra una vez al cargar
 
         function saveActiveState() {
             try {
@@ -2190,7 +2192,8 @@
                     candleHistory,
                     timeLeftSeconds,
                     totalTimeSeconds,
-                    answeredCurrent
+                    answeredCurrent,
+                    esRepaso
                 }));
             } catch (e) {}
         }
@@ -2203,19 +2206,51 @@
             try { return JSON.parse(localStorage.getItem(STORAGE_HISTORY) || "[]"); } catch (e) { return []; }
         }
 
+        // Avisa a js/nube.js que el historial cambió, para subirlo a la cuenta (si hay sesión)
+        function notificarCambio() {
+            try { if (window.MCA_CLOUD && window.MCA_CLOUD.marcarCambio) window.MCA_CLOUD.marcarCambio(STORAGE_HISTORY); } catch (e) {}
+        }
+
+        // Migración única: los intentos guardados con el nombre anterior pasan a la clave que se sincroniza
+        (function migrarHistorial() {
+            try {
+                const viejo = JSON.parse(localStorage.getItem(STORAGE_HISTORY_VIEJA) || "null");
+                if (!Array.isArray(viejo) || !viejo.length) { localStorage.removeItem(STORAGE_HISTORY_VIEJA); return; }
+                const actual = JSON.parse(localStorage.getItem(STORAGE_HISTORY) || "[]");
+                const base = Date.now();
+                // el más nuevo está primero: se le da una marca de tiempo mayor para conservar el orden
+                const migrados = viejo.map((h, i) => ({ ...h, t: h.t || (base - (i + 1) * 60000) }));
+                localStorage.setItem(STORAGE_HISTORY, JSON.stringify(actual.concat(migrados).slice(0, 15)));
+                localStorage.removeItem(STORAGE_HISTORY_VIEJA);
+            } catch (e) {}
+        })();
+
         function recordAttempt(total, correctCount, wrongItems) {
             try {
                 const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
                 const hist = loadHistory();
                 const wrongIds = wrongItems.map(w => w.id).filter(Boolean);
+                // Resultado por módulo (lo usa «Siguiente paso» en Normativa): la pregunta i es acierto si la vela i es «win»;
+                // las que no se llegaron a responder cuentan como no acertadas
+                const porModulo = {};
+                quizQuestions.forEach((qi, i) => {
+                    if (!qi.module) return;
+                    const e = porModulo[qi.module] || (porModulo[qi.module] = { ok: 0, total: 0 });
+                    e.total++;
+                    if (candleHistory[i] && candleHistory[i].type === "win") e.ok++;
+                });
                 hist.unshift({
+                    t: Date.now(),
                     date: new Date().toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit", year: "2-digit" }),
                     score: correctCount,
                     total,
                     pct,
-                    wrongIds
+                    wrongIds,
+                    porModulo,
+                    repaso: esRepaso
                 });
-                localStorage.setItem(STORAGE_HISTORY, JSON.stringify(hist.slice(0, 8)));
+                localStorage.setItem(STORAGE_HISTORY, JSON.stringify(hist.slice(0, 15)));
+                notificarCambio();
             } catch (e) {}
         }
 
@@ -2270,6 +2305,7 @@
 
         function clearHistory() {
             try { localStorage.removeItem(STORAGE_HISTORY); } catch (e) {}
+            notificarCambio();
             renderConfigExtras();
         }
 
@@ -2285,6 +2321,7 @@
             timeLeftSeconds = active.timeLeftSeconds || 60;
             totalTimeSeconds = active.totalTimeSeconds || timeLeftSeconds;
             answeredCurrent = !!active.answeredCurrent;
+            esRepaso = !!active.esRepaso;
 
             configScreen.classList.add("hidden");
             resultsScreen.classList.add("hidden");
@@ -2327,6 +2364,9 @@
         updateAvailabilityNote();
         renderConfigExtras();
 
+        // Cuando js/nube.js trae el historial de la cuenta (otro dispositivo), se vuelve a pintar
+        document.addEventListener("mca:cloud-pulled", renderConfigExtras);
+
         // Llegada desde Normativa ("Practicar con el Quiz"): queda marcado solo ese módulo
         (function () {
             const mod = new URLSearchParams(location.search).get("modulo");
@@ -2336,6 +2376,7 @@
         })();
 
         function startQuiz(specificIds) {
+            esRepaso = Array.isArray(specificIds) && specificIds.length > 0;
             let pool;
             if (Array.isArray(specificIds) && specificIds.length > 0) {
                 const idSet = new Set(specificIds);
