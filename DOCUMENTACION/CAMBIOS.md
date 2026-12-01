@@ -33,6 +33,11 @@
 - `HERRAMIENTAS/supabase_setup.sql`: restricción `progreso_datos_tamano` (máximo 200 KB por usuario), ya ejecutada en Supabase.
 - Detalle y pendientes en `SEGURIDAD.md`.
 
+### Normas CNV T.O.: «Novedades normativas»
+- **Panel nuevo** sobre el buscador con las 61 resoluciones generales de la CNV incorporadas en 2026, de la más nueva a la más antigua: número, fecha, tema, descripción, vigencia y enlaces al texto oficial (CNV e InfoLeg). El panel está **cerrado por defecto** (una línea, para no empujar el buscador: pasó de 851 px a 54 px) y al abrirlo muestra solo las resoluciones desde el 1.º del último mes cerrado, contado desde la fecha de vigencia del texto (hoy, noviembre de 2026: 2 resoluciones); el resto queda detrás de «Ver las N resoluciones anteriores». En celular, el título queda arriba y la línea de la última resolución debajo. Las del Registro de Idóneos (por ejemplo, la RG 1173, «Modernización del examen de idoneidad») llevan la etiqueta resaltada.
+- **«Ver artículos afectados»:** muestra, agrupados por Título, los artículos y anexos que cita cada resolución; tocar uno abre el árbol hasta ese artículo y lo resalta. Se comprobó que la RG 1178 enlaza exactamente lo que dice su texto (arts. 58 y 159 del Título II, el Capítulo I del Título XVII y el art. 4 del Título XVIII).
+- **Datos:** `data/novedades.js`, generado por el nuevo `HERRAMIENTAS/generar_novedades.py` desde las cabeceras de `FUENTES/resoluciones-cnv/`. El verificador comprueba que cubra todas las RG citadas en `normativa.js`. La guía `ACTUALIZACION_NORMAS.md` suma el paso de regenerarlo.
+
 ### Normativa: «Siguiente paso» y Quiz sincronizado
 - **Panel «Siguiente paso»** bajo el anillo de avance (`js/normativa-estudio.js`): intentos del Quiz, mejor y último resultado, errores por repasar y una sugerencia (empezar por el Módulo I, seguir con el primer módulo sin estudiar, hacer el primer Quiz, reforzar el módulo con menos de 70 % de aciertos —con al menos 5 preguntas—, repasar errores o mantener el nivel).
 - **Resultado del Quiz por módulo:** cada módulo muestra bajo su subtítulo el porcentaje de aciertos (verde desde 70 %, rojo por debajo). No cuentan los repasos de errores ni los intentos anteriores a este cambio, que no guardan el detalle por módulo.

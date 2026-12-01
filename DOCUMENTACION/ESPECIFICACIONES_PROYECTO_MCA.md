@@ -63,6 +63,7 @@ MCA/
 │   │   ├── acceso.js              Control de acceso: sin sesión redirige a la portada (ver 3.8)
 │   │   └── normativa-estudio.js   Seguimiento de estudio por módulo en Normativa
 │   ├── data/normativa.js          Texto Ordenado completo (~3 MB)
+│   ├── data/novedades.js          Lista de resoluciones de la CNV para «Novedades normativas» (generado; ~35 KB)
 │   ├── fonts/                     Inter (latin y latin-ext, .woff2)
 │   ├── vendor/fontawesome/        FontAwesome 6.4.0 (css + webfonts)
 │   ├── vendor/supabase/           supabase-js 2.45.4 (copia local)
@@ -219,6 +220,11 @@ Las partículas: cian = **flujo de fondos**, ámbar = **flujo de valores** (la l
 - Cada nivel muestra una etiqueta (TÍTULO, CAPÍTULO, SECCIÓN, ANEXO o «Art. N°»), el nombre y la cantidad de artículos.
 - El buscador ignora tildes y mayúsculas, muestra el recorrido (título › capítulo › sección) y al hacer clic en un resultado **abre y resalta** el artículo.
 - La barra de búsqueda queda **fija** al desplazarse.
+
+**Novedades normativas (`#norm-news`, en `js/normativa-view.js` con `data/novedades.js`)**
+- Panel sobre el buscador con las resoluciones generales de la CNV ya incorporadas, de la más nueva a la más antigua: número y año, fecha, tema, descripción, vigencia (de `NORMATIVA_META.vigencias`) y enlaces al texto oficial (PDF de la CNV e InfoLeg). El panel está **cerrado por defecto** y ocupa una sola línea («Desde noviembre de 2026: 2 resoluciones · la última, RG 1178/2026»). Al abrirlo se ven las resoluciones **desde el día 1 del último mes cerrado**, contado desde la fecha de vigencia del texto (`NORMATIVA_META.fecha`) y no desde el reloj del visitante, más las del mes en curso si las hay; «Ver las N resoluciones anteriores» muestra el resto. Con el texto al 01-12-2026 son las de noviembre; si en la ventana no hay ninguna, el panel lo dice. Al actualizar la fecha del texto, la ventana avanza sola. Las de la sección «Registro de Idóneos» (examen de idoneidad) llevan la etiqueta resaltada.
+- «Ver artículos afectados (N)» abre, agrupados por Título, los artículos y anexos que citan esa resolución como fuente (la `fuente` que cada nodo lleva en `data/normativa.js`); tocar uno abre el árbol hasta ese artículo, lo lleva a la vista y lo resalta. La lista se arma la primera vez que se abre.
+- `data/novedades.js` lo genera `HERRAMIENTAS/generar_novedades.py` desde las cabeceras de `FUENTES/resoluciones-cnv/` (las descripciones, que vienen en mayúsculas, se pasan a oración conservando las siglas). `verificar_sitio.py` falla si falta una RG citada en `normativa.js`. Si el archivo no existe, el panel simplemente no se muestra.
 
 ---
 

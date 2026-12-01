@@ -30,9 +30,10 @@ RG no incorporadas por ser consultas públicas: 1171 (07-10-2026), 1176 (04-11-2
 3. **Guardar el texto** en `FUENTES/resoluciones-cnv/RGCRGN####-26.md`, con la cabecera de las demás (número, fecha, sección, descripción, expediente, qué modifica, enlaces).
 4. **Hacer una copia** de `normativa.js` en `ARCHIVO/respaldos-normativa/` con el nombre «AAAA-MM-DD antes de RG … .js».
 5. **Reescribir los artículos modificados** en `normativa.js` (ver criterios).
-6. **Actualizar `NORMATIVA_META`**: `fecha`, `actualizacion` y `vigencias`.
-7. **Revisar las cifras** de portada y de documentación (títulos, capítulos, artículos) y ejecutar `python -X utf8 HERRAMIENTAS/verificar_sitio.py`.
-8. **Abrir la página** de Normas CNV y comprobar que cada título se despliega hasta la lectura del artículo.
+6. **Actualizar `NORMATIVA_META`**: `fecha`, `actualizacion` y `vigencias`. La `fecha` también fija qué muestra el panel «Novedades normativas»: desde el día 1 del último mes cerrado antes de esa fecha (por ejemplo, con la fecha al 05-01-2027 muestra desde el 1 de diciembre de 2026).
+7. **Regenerar las novedades:** `python -X utf8 HERRAMIENTAS/generar_novedades.py`. Lee la cabecera de cada `.md` de `FUENTES/resoluciones-cnv/` y reescribe `PÁGINA/data/novedades.js` (el panel «Novedades normativas» de la página). No se edita a mano. La cabecera del `.md` (número, fecha, sección, descripción, qué modifica y enlaces) es lo que se muestra, así que conviene que esté bien escrita.
+8. **Revisar las cifras** de portada y de documentación (títulos, capítulos, artículos) y ejecutar `python -X utf8 HERRAMIENTAS/verificar_sitio.py`, que también comprueba que `novedades.js` incluya todas las RG citadas en `normativa.js`.
+9. **Abrir la página** de Normas CNV y comprobar que cada título se despliega hasta la lectura del artículo y que la nueva resolución aparece primera en «Novedades normativas», con sus artículos afectados.
 
 ## Criterios de carga
 

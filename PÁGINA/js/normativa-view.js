@@ -129,6 +129,16 @@
         return container.parentElement;
     }
 
+    // abrir un nodo, llevar la vista hasta él y resaltarlo un instante (buscador y novedades)
+    function goTo(path) {
+        var el = openPath(path);
+        if (el) setTimeout(function () {
+            window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 110, behavior: 'smooth' });
+            el.classList.add('norm-flash');
+            setTimeout(function () { el.classList.remove('norm-flash'); }, 1800);
+        }, 60);
+    }
+
     // ---- botones ----
     var collapse = document.getElementById('norm-collapse');
     if (collapse) collapse.addEventListener('click', function () {
@@ -203,12 +213,129 @@
         results.addEventListener('click', function (e) {
             var b = e.target.closest('.norm-res');
             if (!b) return;
-            var el = openPath(b.getAttribute('data-path'));
-            if (el) setTimeout(function () {
-                window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 110, behavior: 'smooth' });
-                el.classList.add('norm-flash');
-                setTimeout(function () { el.classList.remove('norm-flash'); }, 1800);
-            }, 60);
+            goTo(b.getAttribute('data-path'));
         });
     }
+
+    // ---- Novedades normativas: resoluciones incorporadas, de la más nueva a la más antigua ----
+    // Datos: data/novedades.js (lo genera HERRAMIENTAS/generar_novedades.py desde FUENTES/resoluciones-cnv/).
+    // Los artículos afectados salen de la «fuente» que cada artículo lleva en data/normativa.js.
+    (function novedades() {
+        var N = window.NORMATIVA_NOVEDADES || [];
+        var sec = document.getElementById('norm-news');
+        if (!sec || !N.length) return;
+        var VIG = META.vigencias || {};
+        // Qué se muestra por defecto: las resoluciones desde el día 1 del último mes cerrado, contado desde la fecha de
+        // vigencia del texto (no desde el reloj del visitante). Con el texto al 01-12-2026: desde el 1 de noviembre de 2026.
+        // Si ya hay resoluciones del mes en curso, también se ven. El resto queda detrás de «Ver las N resoluciones anteriores».
+        var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+        var corte = '0000-00-00', nombreCorte = '';
+        (function () {
+            var f = /^(\d\d)-(\d\d)-(\d{4})$/.exec(META.fecha || '');
+            if (!f) { corte = N[Math.min(4, N.length - 1)].fecha; return; } // sin fecha de vigencia: las 5 más nuevas
+            var m = Number(f[2]) - 1, a = Number(f[3]);
+            if (m < 1) { m = 12; a--; }
+            corte = a + '-' + (m < 10 ? '0' : '') + m + '-01';
+            nombreCorte = MESES[m - 1] + ' de ' + a;
+        })();
+        var recientes = N.filter(function (r) { return r.fecha >= corte; });
+        var resto = N.length - recientes.length;
+        var refs = null; // id de la RG -> nodos del texto que la citan (se arma la primera vez que hace falta)
+
+        function indexar() {
+            refs = {};
+            (function walk(list, base) {
+                list.forEach(function (n, i) {
+                    var path = base ? base + '.' + i : String(i);
+                    (n.fuente || []).forEach(function (id) { (refs[id] = refs[id] || []).push({ path: path, n: n }); });
+                    walk(n.children || [], path);
+                });
+            })(D, '');
+        }
+        function fecha(iso) {
+            var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso || '');
+            return m ? m[3] + '-' + m[2] + '-' + m[1] : (iso || '');
+        }
+        function mayus1(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
+        function segura(u) { return /^https:\/\//.test(u || '') ? u : ''; }
+        function etiqueta(n) {
+            if (n.kind === 'article') return artLabel(n);
+            if (n.kind === 'anexo') return 'Anexo ' + n.num;
+            return LABEL[n.kind] + ' ' + n.num;
+        }
+        function chips(id) {
+            var grupos = {}, orden = [];
+            (refs[id] || []).forEach(function (x) {
+                var t = x.path.split('.')[0];
+                if (!grupos[t]) { grupos[t] = []; orden.push(t); }
+                grupos[t].push(x);
+            });
+            return orden.map(function (t) {
+                return '<div class="nm-grupo"><span>Título ' + esc(D[Number(t)].num) + '</span>' +
+                    grupos[t].map(function (x) {
+                        return '<button type="button" class="nm-chip" data-path="' + esc(x.path) + '" title="' + esc(x.n.name || '') + '">' + esc(etiqueta(x.n)) + '</button>';
+                    }).join('') + '</div>';
+            }).join('');
+        }
+        function tarjeta(r, i) {
+            var total = (refs[r.id] || []).length;
+            var pdf = segura(r.pdf), leg = segura(r.infoleg);
+            var enlaces = (pdf ? '<a href="' + esc(pdf) + '" target="_blank" rel="noopener noreferrer">Texto oficial (CNV)</a>' : '') +
+                          (leg ? '<a href="' + esc(leg) + '" target="_blank" rel="noopener noreferrer">InfoLeg</a>' : '');
+            return '<article class="nm-rg"' + (r.fecha < corte ? ' data-extra hidden' : '') + ' data-id="' + esc(r.id) + '">' +
+                '<div class="nm-rg-head"><strong>RG ' + r.numero + '/' + r.anio + '</strong>' +
+                    '<time datetime="' + esc(r.fecha) + '">' + esc(fecha(r.fecha)) + '</time>' +
+                    '<span class="nm-tag' + (/id[oó]neos/i.test(r.tema) ? ' nm-tag--idon' : '') + '">' + esc(r.tema) + '</span></div>' +
+                '<p class="nm-rg-desc">' + esc(r.resumen) + '</p>' +
+                (VIG[r.id] ? '<p class="nm-vig">' + esc(mayus1(VIG[r.id])) + '</p>' : '') +
+                '<div class="nm-rg-actions">' +
+                    (total ? '<button type="button" class="nm-toggle" aria-expanded="false">Ver artículos afectados (' + total + ')</button>' : '') +
+                    enlaces + '</div>' +
+                (total ? '<div class="nm-arts" hidden></div>' : '') +
+            '</article>';
+        }
+
+        indexar();
+        // Cerrado por defecto: una sola línea, para no empujar hacia abajo el buscador ni el texto
+        var ult = N[0], hay = recientes.length;
+        var desde = nombreCorte ? 'desde ' + nombreCorte : 'más recientes';
+        var resumen = (hay
+            ? (nombreCorte ? 'Desde ' + nombreCorte : 'Las más recientes') + ': ' + hay + (hay === 1 ? ' resolución' : ' resoluciones') + ' · la última, RG '
+            : 'Sin resoluciones nuevas ' + desde + ' · Última: RG ') + ult.numero + '/' + ult.anio + ' (' + fecha(ult.fecha) + ')';
+        sec.innerHTML =
+            '<details class="nm-news-d">' +
+                '<summary><span id="norm-news-title" class="nm-news-title">Novedades normativas</span>' +
+                    '<span class="nm-news-last">' + esc(resumen) + '</span>' +
+                    '<span class="nm-chev" aria-hidden="true">▾</span></summary>' +
+                '<div class="nm-news-body">' +
+                    '<p class="nm-news-sub">' + (hay
+                        ? 'Resoluciones generales de la CNV ' + desde + ', ya reflejadas en el texto de abajo. Tocá «Ver artículos afectados» para ir directo a lo que cambió.'
+                        : 'No hubo resoluciones nuevas ' + desde + '. Las anteriores están detrás del botón de abajo.') + '</p>' +
+                    '<div class="nm-rgs">' + N.map(tarjeta).join('') + '</div>' +
+                    (resto > 0 ? '<button type="button" class="nm-more" aria-expanded="false">Ver las ' + resto + ' resoluciones anteriores</button>' : '') +
+                '</div>' +
+            '</details>';
+        sec.hidden = false;
+
+        sec.addEventListener('click', function (e) {
+            var t = e.target.closest('.nm-toggle');
+            if (t) {
+                var card = t.closest('.nm-rg'), panel = card.querySelector('.nm-arts');
+                var abrir = panel.hidden;
+                if (abrir && !panel.firstChild) panel.innerHTML = chips(card.getAttribute('data-id')); // carga diferida
+                panel.hidden = !abrir;
+                t.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+                return;
+            }
+            var c = e.target.closest('.nm-chip');
+            if (c) { goTo(c.getAttribute('data-path')); return; }
+            var m = e.target.closest('.nm-more');
+            if (m) {
+                var mostrar = m.getAttribute('aria-expanded') !== 'true';
+                sec.querySelectorAll('.nm-rg[data-extra]').forEach(function (a) { a.hidden = !mostrar; });
+                m.setAttribute('aria-expanded', mostrar ? 'true' : 'false');
+                m.textContent = mostrar ? 'Mostrar solo las recientes' : 'Ver las ' + resto + ' resoluciones anteriores';
+            }
+        });
+    })();
 })();

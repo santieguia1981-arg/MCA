@@ -16,7 +16,7 @@ Plataforma educativa interactiva sobre el mercado de capitales argentino y la ac
 | Página | Archivo | Contenido |
 |---|---|---|
 | Inicio | `PÁGINA/index.HTML` | Mapa interactivo de actores con voz, simulador de operación en vivo, ingreso de usuarios y accesos a las cinco secciones |
-| Normas CNV T.O. | `PÁGINA/NORMAS CNV T.O..HTML` | Texto Ordenado completo (22 títulos, 2.232 artículos; vigente al 01-12-2026, última R.G. incorporada: 1178) con buscador |
+| Normas CNV T.O. | `PÁGINA/NORMAS CNV T.O..HTML` | Texto Ordenado completo (22 títulos, 2.232 artículos; vigente al 01-12-2026, última R.G. incorporada: 1178) con buscador y un panel de **novedades normativas** (las últimas resoluciones de la CNV y los artículos que cambiaron) |
 | Normativa | `PÁGINA/NORMATIVA.HTML` | Los 6 módulos de la guía de idoneidad, con temarios y bibliografía, **seguimiento de estudio** (marcar módulos como estudiados y ver el avance) y acceso al Quiz por módulo, con tu resultado en el Quiz y un «siguiente paso» sugerido |
 | Extras | `PÁGINA/EXTRAS.HTML` | 19 podcasts y 1 video (alojados en Cloudinary) y enlaces institucionales |
 | Cálculos | `PÁGINA/CALCULOS.HTML` | 33 calculadoras de matemática financiera (tasas, bonos, acciones, derivados, cartera y balances), con menú lateral |

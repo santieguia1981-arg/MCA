@@ -53,6 +53,44 @@
   .norm-res-snip { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
   .norm-res-count, .norm-res-empty { font-size: 12px; color: var(--muted); margin: 4px 2px 8px; }
   .norm-loading { color: var(--muted); text-align: center; padding: 2rem 0; margin: 0; }
+  /* Novedades normativas (js/normativa-view.js + data/novedades.js) */
+  .nm-news { margin: 1.25rem 0 0; border-radius: var(--r-lg); border: 1px solid var(--line); background: linear-gradient(180deg, var(--card-a), var(--card-b)); }
+  .nm-news [hidden] { display: none !important; }
+  .nm-news-d > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.9rem; padding: 0.8rem 1.25rem; }
+  .nm-news-d > summary::-webkit-details-marker { display: none; }
+  .nm-news-last { flex: 1; min-width: 0; font-size: 0.8rem; color: var(--muted); }
+  .nm-chev { margin-left: auto; color: var(--ink-2); transition: transform 0.2s ease; }
+  .nm-news-d[open] .nm-chev { transform: rotate(180deg); }
+  .nm-news-body { padding: 0 1.25rem 1rem; }
+  .nm-news-title { margin: 0; font-size: 1.05rem; font-weight: 800; color: var(--ink-strong); }
+  .nm-news-sub { margin: 0.25rem 0 0.6rem; font-size: 0.85rem; line-height: 1.5; color: var(--muted); }
+  .nm-rg { padding: 0.85rem 0; border-top: 1px solid var(--line); }
+  .nm-rg-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.7rem; }
+  .nm-rg-head strong { color: var(--ink-strong); font-size: 0.95rem; }
+  .nm-rg-head time { color: var(--muted); font-size: 0.8rem; }
+  .nm-tag { padding: 0.15rem 0.6rem; border-radius: 999px; border: 1px solid var(--line-2); color: var(--ink-2); font-size: 0.7rem; font-weight: 700; }
+  .nm-tag--idon { color: var(--acc-2); border-color: color-mix(in srgb, var(--acc) 55%, transparent); background: color-mix(in srgb, var(--acc) 12%, transparent); }
+  .nm-rg-desc { margin: 0.35rem 0 0; font-size: 0.9rem; line-height: 1.5; color: var(--ink-2); }
+  .nm-vig { margin: 0.25rem 0 0; font-size: 0.78rem; line-height: 1.45; color: var(--muted); }
+  .nm-rg-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin-top: 0.55rem; }
+  .nm-rg-actions a { font-size: 0.8rem; font-weight: 700; color: var(--acc-2); text-decoration: none; }
+  .nm-rg-actions a:hover { text-decoration: underline; }
+  .nm-toggle, .nm-more { padding: 0.35rem 0.9rem; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--ink-2); font: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+  .nm-toggle:hover, .nm-more:hover { border-color: var(--acc); color: var(--ink-strong); }
+  .nm-toggle[aria-expanded="true"] { border-color: var(--acc); color: var(--ink-strong); }
+  .nm-more { margin-top: 0.4rem; }
+  .nm-arts { display: grid; gap: 0.5rem; margin-top: 0.65rem; }
+  .nm-grupo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+  .nm-grupo > span { margin-right: 0.3rem; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .nm-chip { padding: 0.22rem 0.65rem; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--ink-2); font: inherit; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+  .nm-chip:hover { border-color: var(--acc); color: var(--ink-strong); }
+  @media (max-width: 640px) {
+    .nm-news-d > summary { padding: 0.8rem 1rem; }
+    .nm-news-title { order: 1; flex: 1; }
+    .nm-chev { order: 2; }
+    .nm-news-last { order: 3; flex: 1 1 100%; }
+    .nm-news-body { padding: 0 1rem 1rem; }
+  }
 
   /* desplegable de 4 niveles (Título > Capítulo > Sección > Artículo) */
   #norm-tree details.norm { margin: 0.45rem 0; border-radius: 14px; border: 1px solid var(--line); background: var(--card-b); transition: border-color .2s ease; }
@@ -269,6 +307,8 @@
       <p id="norm-stats"></p>
     </section>
 
+    <section id="norm-news" class="nm-news" aria-labelledby="norm-news-title" hidden></section>
+
     <div class="nm-tools-wrap">
       <div class="tools">
         <input id="norm-search" class="m-input" type="search" autocomplete="off" placeholder="Buscar por palabra o texto (ej.: idoneidad, fondo de garantía, ALyC)…" aria-label="Buscar en la normativa">
@@ -393,6 +433,7 @@
     </div>
 
 <script src="data/normativa.js"></script>
+<script src="data/novedades.js"></script>
 <script src="js/normativa-view.js"></script>
 <script>
         let isLegalModalOpen = false;

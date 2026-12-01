@@ -113,6 +113,22 @@ def revisar_banco():
         print(f"   {mod}: {por_modulo[mod]}")
 
 
+def revisar_novedades():
+    """data/novedades.js (panel «Novedades normativas») debe cubrir todas las RG que cita data/normativa.js."""
+    ruta_nov = os.path.join(SITIO, "data", "novedades.js")
+    ruta_norm = os.path.join(SITIO, "data", "normativa.js")
+    if not os.path.isfile(ruta_nov):
+        problemas.append("falta data/novedades.js (generarlo con HERRAMIENTAS/generar_novedades.py)")
+        return
+    nov = set(re.findall(r'"id":"(RGCRGN\d+-\d\d)"', open(ruta_nov, encoding="utf-8").read()))
+    cit = set(re.findall(r'"(RGCRGN\d+-\d\d)"', open(ruta_norm, encoding="utf-8").read()))
+    faltan = sorted(cit - nov)
+    if faltan:
+        problemas.append("data/novedades.js no incluye RG citadas en normativa.js: " + ", ".join(faltan)
+                         + " (volver a ejecutar HERRAMIENTAS/generar_novedades.py)")
+    print(f"Novedades normativas: {len(nov)} resoluciones")
+
+
 def main():
     if not os.path.isdir(SITIO):
         print("No se encontró la carpeta PÁGINA junto a HERRAMIENTAS.")
@@ -125,6 +141,7 @@ def main():
     revisar_banco()
     if not os.path.isfile(os.path.join(SITIO, "data", "normativa.js")):
         problemas.append("falta data/normativa.js")
+    revisar_novedades()
     print()
     for a in avisos:
         print("AVISO   ", a)
