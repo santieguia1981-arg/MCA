@@ -8,7 +8,7 @@ Todo el contenido normativo del sitio sale del material guardado en `FUENTES/`. 
 |---|---|---|
 | `NORMATIVA md/guia_de_estudio_v2.md` (y `guia_de_estudio_v2.pdf`) | Guía de Estudio del Examen de Idoneidad en el Mercado de Capitales, con los módulos I a VI, su temario, bibliografía y cuestionarios | `NORMATIVA.HTML` (temarios y bibliografía); base de las preguntas del quiz |
 | `NORMATIVA md/TOC 2013 ACTUALIZADO (16-04-26).md` (y `.pdf` en `NORMATIVA PDF/`) | Normas CNV, Texto Ordenado 2013 actualizado al 16-04-2026 | Origen de `data/normativa.js` (Normas CNV T.O.); preguntas del quiz |
-| `NORMATIVA md/Ley 26831 - MERCADO DE CAPITALES.md` | Ley 26.831 de Mercado de Capitales | Quiz; marco legal de `MCA.HTML` |
+| `NORMATIVA md/Ley 26831 - MERCADO DE CAPITALES.md` | Ley 26.831 de Mercado de Capitales | Quiz; marco legal de `index.HTML` |
 | `NORMATIVA md/TEXTO ORIGINAL - Decreto Reglamentario 1023_2013 …md` | Decreto Reglamentario 1023/2013 | Quiz (módulo I) |
 | `NORMATIVA md/LEY 27.440 FINANCIAMIENTO PRODUCTIVO.md` | Ley 27.440 de Financiamiento Productivo | Quiz (módulos V y VI) |
 | `NORMATIVA md/Ley 19.550 ACTUALIZADA.md` | Ley 19.550 de Sociedades Comerciales | Quiz (módulos I y III) |

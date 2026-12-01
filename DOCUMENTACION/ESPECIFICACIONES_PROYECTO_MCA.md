@@ -2,7 +2,7 @@
 
 Documento técnico y funcional de todo el sitio: las seis páginas HTML, el sistema de diseño compartido (con modo diurno y nocturno), los datos, los scripts y los recursos.
 
-> Estado documentado: 24 de noviembre de 2026 (incluye Cálculos, aviso legal en todas las páginas, modo diurno/nocturno y el banco de 560 preguntas; ver `../README.md` y `CAMBIOS.md`). El sitio es estático (HTML + CSS + JavaScript sin servidor ni base de datos) y funciona abriendo los archivos o sirviéndolos desde cualquier hosting estático.
+> Estado documentado: 1 de diciembre de 2026 (incluye el acceso con sesión, el seguimiento de estudio en Normativa y la revisión de seguridad; ver `../README.md` y `CAMBIOS.md`). El sitio es estático (HTML + CSS + JavaScript) y está publicado en Vercel desde GitHub; las cuentas y el progreso en la nube usan **Supabase** como servicio externo (ver `SUPABASE.md`). Sin Supabase configurado, o abriendo los archivos directamente, funciona en modo solo local.
 
 ---
 
@@ -15,19 +15,21 @@ Documento técnico y funcional de todo el sitio: las seis páginas HTML, el sist
 - la **guía de idoneidad de la CNV** (6 módulos, temarios y bibliografía),
 - **recursos extra** (podcasts, presentaciones y un video) y enlaces institucionales,
 - una sección de **Cálculos** con 33 calculadoras de matemática financiera (tasas, bonos, acciones, derivados, cartera y análisis de balances),
-- un **simulador de examen de idoneidad** con 560 preguntas (61 de ellas de cálculo), con progreso guardado y repaso de errores,
+- un **Quiz** (simulador de examen de idoneidad) con 560 preguntas (61 de ellas de cálculo), con progreso guardado y repaso de errores,
+- **acceso con cuenta** (las cinco secciones requieren iniciar sesión) y **seguimiento de estudio** por módulo en Normativa, con progreso sincronizado en la nube,
 - un selector de **modo diurno / nocturno** y un **aviso legal** accesibles desde todas las páginas.
 
 Es contenido con fines educativos e informativos; no reemplaza los textos oficiales ni constituye asesoramiento profesional.
 
 | Página | Archivo | Rol |
 |---|---|---|
-| Inicio | `MCA.HTML` | Portada, accesos, mapa interactivo, simulador de operación, marco legal |
+| Inicio | `index.HTML` | Portada, accesos, mapa interactivo, simulador de operación, marco legal |
 | Normas CNV T.O. | `NORMAS CNV T.O..HTML` | Texto Ordenado completo con buscador |
-| Normativa | `NORMATIVA.HTML` | Los 6 módulos de la guía de idoneidad |
+| Normativa | `NORMATIVA.HTML` | Los 6 módulos de la guía de idoneidad, con seguimiento de estudio |
 | Extras | `EXTRAS.HTML` | Biblioteca de podcasts, presentaciones y video |
 | Cálculos | `CALCULOS.HTML` | 33 calculadoras de matemática financiera con su fórmula |
 | Quiz | `QUIZ.HTML` | Simulador de examen de idoneidad |
+| Nueva contraseña | `reset-password.html` | Pantalla del enlace de recuperación (sin menú ni bloqueo) |
 
 ---
 
@@ -39,24 +41,27 @@ La carpeta `MCA/` separa el **sitio publicable** (`PÁGINA/`) de las fuentes, he
 MCA/
 ├── README.md                      Punto de entrada: qué es el proyecto y cómo usarlo
 ├── PÁGINA/                        SITIO PUBLICABLE (no contiene nada que no se use)
-│   ├── MCA.HTML                   Inicio
+│   ├── index.HTML                 Inicio
 │   ├── NORMAS CNV T.O..HTML       Normas CNV (Texto Ordenado)
 │   ├── NORMATIVA.HTML             Guía de idoneidad (6 módulos)
 │   ├── EXTRAS.HTML                Recursos extra
 │   ├── CALCULOS.HTML              Calculadoras de matemática financiera
-│   ├── QUIZ.HTML                  Simulador de examen (banco de 560 preguntas)
+│   ├── QUIZ.HTML                  Quiz (banco de 560 preguntas)
+│   ├── reset-password.html        Nueva contraseña (enlace del correo de recuperación)
 │   ├── vercel.json                Cabeceras de seguridad para Vercel (hosting elegido)
 │   ├── _headers                   Las mismas cabeceras para Netlify / Cloudflare Pages
 │   ├── css/
 │   │   ├── mca.css                Sistema de diseño compartido (todas las páginas) y variables del modo claro
 │   │   ├── fonts.css              Tipografía Inter alojada localmente
-│   │   └── tailwind-mca.css       Utilidades Tailwind usadas por MCA.HTML (generado una vez)
+│   │   └── tailwind-mca.css       Utilidades Tailwind usadas por index.HTML (generado una vez)
 │   ├── js/
 │   │   ├── normativa-view.js      Árbol y buscador de las Normas CNV
 │   │   ├── tema.js                Modo diurno / nocturno (botón sol-luna y recuerdo de la elección)
 │   │   ├── ui.js                  Saltar al contenido, volver arriba, atajo «/»
 │   │   ├── config.js, nube.js     Conexión con Supabase (vacía = solo modo local; ver SUPABASE.md)
-│   │   └── login.js               Botón «Ingresar» (solo se carga en MCA.HTML)
+│   │   ├── login.js               Botón y ventana de ingreso/registro (solo en `index.HTML`)
+│   │   ├── acceso.js              Control de acceso: sin sesión redirige a la portada (ver 3.8)
+│   │   └── normativa-estudio.js   Seguimiento de estudio por módulo en Normativa
 │   ├── data/normativa.js          Texto Ordenado completo (~3 MB)
 │   ├── fonts/                     Inter (latin y latin-ext, .woff2)
 │   ├── vendor/fontawesome/        FontAwesome 6.4.0 (css + webfonts)
@@ -80,7 +85,7 @@ MCA/
 
 **Convenciones**
 - Los enlaces son **relativos**: el sitio debe conservar la carpeta `PÁGINA` completa (con `css`, `fonts`, `vendor`, `img`, `js` y `data` dentro). Ninguna página enlaza a archivos fuera de `PÁGINA/`.
-- Los nombres de los `.HTML` van en mayúsculas (incluido `EXTRAS.HTML`, que antes estaba como `EXTRAS.html` y se corrigió el 24-11-2026) y el de Normas CNV tiene espacios y doble punto; en los enlaces se escribe `NORMAS%20CNV%20T.O..HTML`. En hosting con distinción de mayúsculas hay que respetar exactamente estos nombres.
+- Los nombres de los `.HTML` van en mayúsculas (incluido `EXTRAS.HTML`, que antes estaba como `EXTRAS.html` y se corrigió el 24-11-2026) y el de Normas CNV tiene espacios y doble punto; en los enlaces se escribe `NORMAS%20CNV%20T.O..HTML`. En hosting con distinción de mayúsculas hay que respetar exactamente estos nombres. La portada se llama `index.HTML` (antes `MCA.HTML`); `vercel.json` redirige la dirección vieja.
 - En `PÁGINA/` no debe quedar nada que no sea parte del sitio (documentos de trabajo, listas de pendientes, copias): todo lo que está ahí se publica.
 - El logo se referencia como `img/logo-mca.png?v=2` (el `?v=2` evita que el navegador use una versión anterior guardada).
 
@@ -129,31 +134,38 @@ Tema **oscuro con verde esmeralda** por defecto y **modo claro** opcional (ver 3
 - **Responsive:** en pantallas de hasta 860 px el menú pasa a una fila deslizable bajo el logo y se oculta el texto de marca.
 
 ### 3.5 Menú y pie comunes
-Todas las páginas incluyen el mismo menú: **Inicio · Normas CNV T.O. · Normativa · Extras · Cálculos · Quiz** (la página actual lleva `aria-current="page"`), seguido del **botón sol/luna** del modo diurno/nocturno. Los enlaces navegan en la misma pestaña, salvo **Quiz**: desde cualquier página que no sea el propio Quiz se abre en una **pestaña nueva** (`target="_blank"`); dentro de `QUIZ.HTML` abre en la misma. El botón **Ingresar** aparece solo en `MCA.HTML` (se quitó de `QUIZ.HTML`). El pie repite el logo, el botón **AVISO LEGAL**, los enlaces a las seis secciones y las referencias oficiales (CNV, UIF, BYMA, BCRA) y agrega la nota legal propia de cada página.
+Todas las páginas incluyen el mismo menú: **Inicio · Normas CNV T.O. · Normativa · Extras · Cálculos · Quiz** (la página actual lleva `aria-current="page"`), seguido del **botón sol/luna** del modo diurno/nocturno. Los enlaces navegan en la misma pestaña, salvo **Quiz**: desde cualquier página que no sea el propio Quiz (menú, pie, tarjeta de la portada y enlaces de Normativa) se abre en una **pestaña nueva** (`target="_blank"`, para que el lector conserve la pestaña en la que inició sesión); dentro de `QUIZ.HTML` abre en la misma. El botón **Ingresar** aparece solo en `index.HTML` (se quitó de `QUIZ.HTML`); las cinco secciones requieren sesión (ver 3.8). El pie repite el logo, el botón **AVISO LEGAL**, los enlaces a las seis secciones y las referencias oficiales (CNV, UIF, BYMA, BCRA) y agrega la nota legal propia de cada página.
 
 ### 3.6 Modo diurno / nocturno
 - **Botón sol/luna** al final del menú, creado por `js/tema.js` (se carga en el `<head>` de las seis páginas, sin `defer`, para aplicar el tema antes de pintar y evitar el destello).
 - Parte del modo del sistema del lector (`prefers-color-scheme`); al elegir uno, queda guardado en `localStorage` con la clave `mca-tema` (`light` o `dark`) y se aplica en todas las páginas. Si el navegador bloquea el almacenamiento, funciona igual sin recordar.
 - El modo claro se activa con `<html data-theme="light">`. `css/mca.css` define las variables del modo claro en `:root[data-theme="light"]`; las páginas usan esas variables en lugar de colores fijos. El logo se oscurece con un filtro en modo claro.
-- `MCA.HTML` usa utilidades Tailwind pensadas para fondo oscuro: su `<style>` incluye un bloque de reglas `:root[data-theme="light"] main …` que las adapta.
+- `index.HTML` usa utilidades Tailwind pensadas para fondo oscuro: su `<style>` incluye un bloque de reglas `:root[data-theme="light"] main …` que las adapta.
 - **Quedan oscuros a propósito en ambos modos:** los nodos del mapa interactivo. (El aviso legal sí cambia: en modo diurno es blanco con texto negro; ver 3.7.)
 - Para sumar el selector a una página nueva: cargar `js/tema.js` en el `<head>`, usar las variables de `mca.css` (`--ink-strong`, `--card-a`, `--card-b`, `--block-bg`…) en vez de colores fijos y tener un `.m-links` en el menú.
 
 ### 3.7 Aviso legal
-Botón **AVISO LEGAL** en el pie (columna del logo) de las seis páginas. Abre un modal con cuatro bloques: carácter exclusivamente educativo; origen y fuentes públicas de la normativa; ausencia de opinión profesional y juicios de valor; vigencia normativa y responsabilidad del usuario. Se cierra solo con el botón «Entendido». **En modo diurno** el modal cambia a fondo blanco con **todo el texto en negro** (reglas `:root[data-theme="light"] #legal-modal …` al final de `css/mca.css`, comunes a las seis páginas); en modo nocturno sigue oscuro. El texto, el botón y las funciones `openLegalModal()` / `closeLegalModal(true)` son iguales en todas las páginas y se tomaron de `MCA.HTML` (referencia). Todas las páginas llevan el bloque de estilos `#legal-modal` en su `<style>` (desde el 24-11-2026 también `MCA.HTML`, cuyo modal usaba clases de Tailwind que nunca se generaron: no tenía espaciado y la tarjeta quedaba transparente).
+Botón **AVISO LEGAL** en el pie (columna del logo) de las seis páginas. Abre un modal con cuatro bloques: carácter exclusivamente educativo; origen y fuentes públicas de la normativa; ausencia de opinión profesional y juicios de valor; vigencia normativa y responsabilidad del usuario. Se cierra solo con el botón «Entendido». **En modo diurno** el modal cambia a fondo blanco con **todo el texto en negro** (reglas `:root[data-theme="light"] #legal-modal …` al final de `css/mca.css`, comunes a las seis páginas); en modo nocturno sigue oscuro. El texto, el botón y las funciones `openLegalModal()` / `closeLegalModal(true)` son iguales en todas las páginas y se tomaron de `index.HTML` (referencia). Todas las páginas llevan el bloque de estilos `#legal-modal` en su `<style>` (desde el 24-11-2026 también `index.HTML`, cuyo modal usaba clases de Tailwind que nunca se generaron: no tenía espaciado y la tarjeta quedaba transparente).
+
+### 3.8 Acceso con sesión y cuentas
+- **Ingreso y registro** (`js/login.js`, solo en `index.HTML`): ventana con correo y contraseña. La contraseña debe tener **al menos 8 caracteres, con mayúsculas, minúsculas y números** (requisitos configurados en Supabase; el cartel y la validación están en `login.js` y `reset-password.html`). Los errores de Supabase se traducen al español. La recuperación llega por correo a `reset-password.html`. Los colores de la ventana vienen de las variables del sitio, por lo que se lee en modo claro y oscuro.
+- **Control de acceso** (`js/acceso.js`): se carga sincrónico en el `<head>` de `CALCULOS`, `EXTRAS`, `NORMAS CNV T.O.`, `NORMATIVA` y `QUIZ`, después de `js/config.js`. Oculta la página hasta leer la sesión de `localStorage` (clave `sb-<id del proyecto>-auth-token`, la que guarda `supabase-js`); sin sesión redirige a `index.HTML?acceso=1`, y la portada abre el ingreso. No actúa abriendo los archivos directamente (`file://`) ni sin Supabase configurado.
+- **Portada:** el script de bloqueo de `index.HTML` marca como bloqueados el menú, las tarjetas y el pie que llevan a las secciones, detectándolas por el destino del enlace.
+- **Límite:** es un control del navegador. Frena el uso normal pero no protege el contenido, porque los archivos del sitio son públicos; la protección real de los datos de cada usuario es la seguridad por fila de Supabase (ver `SEGURIDAD.md`).
+- **Progreso en la nube** (`js/nube.js`): con sesión iniciada se sincronizan el historial del Quiz, los errores a repasar, la última configuración y el avance de estudio de Normativa, en la tabla `progreso` (ver `SUPABASE.md`).
 
 ---
 
 ## 4. Páginas
 
-### 4.1 Inicio — `MCA.HTML`
+### 4.1 Inicio — `index.HTML`
 **Propósito:** puerta de entrada y mapa interactivo del mercado.
 
 **Secciones (en este orden)**
 1. **Portada:** logo grande, etiqueta «República Argentina • CNV», título «Ecosistema del Mercado de Capitales» y bajada «Descubrí cómo se conectan…» (sin botones).
 2. **Mapa interactivo («Red Interconectada de Participantes»):** `canvas#networkCanvas` con seis nodos y partículas que representan flujos.
 3. **Simulador de operación en vivo:** cinco pasos animados y narrados.
-4. **Accesos («Explorá · Todo el material, en un solo lugar»):** cuatro tarjetas (Normas CNV T.O., Normativa, Extras, Simulador de examen).
+4. **Accesos («Explorá · Todo el material, en un solo lugar»):** cinco tarjetas (Normas CNV T.O., Normativa, Extras, Cálculos y Quiz), en el mismo orden que el menú y en una fila de cinco columnas (`m-grid--5`; una columna en celular). Sin sesión aparecen bloqueadas; la del Quiz se abre en pestaña nueva.
 5. **Marco legal y respaldo institucional:** Ley 26.831, transparencia y control, protección del inversor.
 6. **Indicadores (al final):** 6 módulos de idoneidad · 22 títulos de las Normas CNV · más de 2.200 artículos · 560 preguntas de práctica (cifras escritas a mano en el HTML).
 
@@ -195,7 +207,7 @@ Las partículas: cian = **flujo de fondos**, ámbar = **flujo de valores** (la l
 | `#norm-tree` | Árbol desplegable |
 
 **Datos actuales** (`data/normativa.js`, objeto `window.NORMATIVA_META`)
-- **Texto vigente al 01-12-2026**, última actualización incorporada: **R.G. N.º 1178** (criterios de carga en `ACTUALIZACION_NORMAS.md`).
+- **Texto vigente al 01-12-2026**, última actualización incorporada: **R.G. N.º 1178** (criterios de carga en `ACTUALIZACION_NORMAS.md`). La fecha es la de la última verificación contra el listado de la CNV.
 - Fuente: *Normas CNV – Texto Ordenado 2013 y modificatorias*.
 - Contenido: **22 títulos · 87 capítulos · 458 secciones · 2.232 artículos · 61 anexos**.
 - `NORMATIVA_META.vigencias` registra resoluciones con vigencia diferida (por ejemplo R.G. 1163/26 desde el 23-10-2026, R.G. 1158/26 desde el 10-08-2026, R.G. 1107/26, 1120/26 y 1156/26) y la fecha de vigencia de las R.G. 1174, 1175, 1177 y 1178.
@@ -221,6 +233,12 @@ Las partículas: cian = **flujo de fondos**, ámbar = **flujo de valores** (la l
 | IV | Análisis de Inversiones, Contabilidad y NIIF | 11 |
 | V | Agentes, Instrumentos, Liquidación y Compensación | 7 |
 | VI | Productos de Inversión Colectiva (FCI y Fideicomisos) | 5 |
+
+**Seguimiento de estudio** (`js/normativa-estudio.js`, cargado por `NORMATIVA.HTML` junto con `nube.js`):
+- Al final de cada módulo, el botón **«Marcar como estudiado»** (con el color del módulo) y el enlace **«Practicar con el Quiz»**, que abre `QUIZ.HTML?modulo=MODn` en una pestaña nueva.
+- Arriba, un panel con un **anillo de porcentaje** y «N de 6 módulos estudiados». Los chips «Módulo I…VI» se rellenan con un ✓ y cada encabezado muestra la insignia «✓ Estudiado». Al completar los seis aparece un mensaje con el enlace al Quiz. «Reiniciar avance» desmarca todo, con confirmación.
+- El avance se guarda en `localStorage` (clave `mca.normativa.estudiados.v1`, lista de ids de módulo) y, con sesión, se sincroniza con la cuenta mediante `js/nube.js`. Si dos dispositivos lo cambian a la vez, gana el cambio más reciente.
+- Las insignias, el panel y el botón usan las variables de `css/mca.css` y las reglas están en el `<style>` de la página.
 
 ---
 
@@ -265,8 +283,9 @@ Todo el cálculo ocurre en el navegador (sin servidor). La sección carga `js/ui
 - **Módulos:** seis casillas (todas marcadas por defecto, mínimo una).
 - **Cantidad de preguntas:** 10 (por defecto), 20, 30, 40, 50 y 60.
 - **Tiempo límite:** 10, 20, 30 (por defecto), 45 y 60 minutos (se quitaron 90 y 120).
-- Botón de inicio: **«Simulador de Examen»**. El pie ya no tiene el botón «Rendir el examen de idoneidad»; queda el enlace «Examen Idoneidad» en las referencias oficiales.
+- Botón de inicio: **«Comenzar Quiz»** (antes «Simulador de Examen»). El pie ya no tiene el botón «Rendir el examen de idoneidad»; queda el enlace «Examen Idoneidad» en las referencias oficiales.
 - Muestra cuántas preguntas hay disponibles en los módulos elegidos.
+- **Desde Normativa:** `QUIZ.HTML?modulo=MOD1` … `MOD6` abre la configuración con solo ese módulo marcado; cualquier otro valor se ignora y quedan los seis marcados.
 
 **Reglas del examen**
 - **Sin repeticiones:** cada pregunta aparece una sola vez; nunca se piden más de las disponibles.
@@ -318,7 +337,7 @@ q("MOD1",
 - `data/normativa.js` se actualiza **a mano, resolución por resolución**; no se debe regenerar desde el Texto Ordenado original. El procedimiento y los criterios (fuente al pie, anexos, consultas públicas que no se incorporan) están en `ACTUALIZACION_NORMAS.md`.
 - Antes de cambios grandes conviene guardar una copia en `ARCHIVO/respaldos-normativa/` (con fecha y motivo en el nombre).
 - Actualizar `NORMATIVA_META` (`fecha`, `actualizacion`, `vigencias`) para que la portada muestre la fecha correcta.
-- Las cifras de la portada de `MCA.HTML` (22 títulos, 2.200+ artículos, 560 preguntas; hoy son 2.232 artículos) y la bajada de las normas son texto fijo: revisarlas si cambia la estructura o el banco.
+- Las cifras de la portada de `index.HTML` (22 títulos, 2.200+ artículos, 560 preguntas; hoy son 2.232 artículos) y la bajada de las normas son texto fijo: revisarlas si cambia la estructura o el banco.
 - Las resoluciones generales fuente están en `FUENTES/resoluciones-cnv/`.
 
 ### 5.3 Agregar o cambiar un recurso en Extras
@@ -331,18 +350,18 @@ Modificar los tokens o componentes en `css/mca.css`; el cambio se aplica a las s
 En `CALCULOS.HTML`: agregar el botón (`.calc-tab`, con `data-cat` y `data-target`) en el menú lateral, el `<section id="calc-…" class="calc-panel hidden">` dentro de `.calc-main` y su función de cálculo en el script; actualizar los contadores del filtro («Todas (33)» y los rangos por categoría). Si se quiere usar en el quiz, agregar la pregunta con su fuente (ver 5.1).
 
 ### 5.6 Regenerar `css/tailwind-mca.css`
-Solo `MCA.HTML` usa clases de Tailwind (modal, simulador, marco legal). El archivo se generó una sola vez a partir de las clases presentes en la página. Si se agregan clases de Tailwind nuevas en `MCA.HTML` hay que regenerarlo con Tailwind CSS 3.4 (por ejemplo con su CLI, usando `MCA.HTML` como contenido).
+Solo `index.HTML` usa clases de Tailwind (modal, simulador, marco legal). El archivo se generó una sola vez a partir de las clases presentes en la página. Si se agregan clases de Tailwind nuevas en `index.HTML` hay que regenerarlo con Tailwind CSS 3.4 (por ejemplo con su CLI, usando `index.HTML` como contenido).
 
 ---
 
 ## 6. Dependencias y compatibilidad
 
-- **Recursos externos:** tipografía, íconos y estilos se cargan desde carpetas locales; el código no incluye scripts, estilos ni fuentes de internet. La **única excepción** son los audios y el video de `EXTRAS.HTML`, que se sirven desde Cloudinary (autorizado en `media-src`). Además hay enlaces a sitios oficiales: los hipervínculos a sitios oficiales (CNV, UIF, BYMA, BCRA, InfoLeg, Argentina.gob.ar).
+- **Recursos externos:** tipografía, íconos y estilos se cargan desde carpetas locales; el código no incluye scripts, estilos ni fuentes de internet. Las **excepciones** son los audios y el video de `EXTRAS.HTML`, que se sirven desde Cloudinary (autorizado en `media-src`), y la conexión a Supabase para las cuentas y el progreso (autorizada en `connect-src`). Además hay enlaces a sitios oficiales: los hipervínculos a sitios oficiales (CNV, UIF, BYMA, BCRA, InfoLeg, Argentina.gob.ar).
 - **Navegadores:** modernos (Chrome, Edge, Firefox, Safari). Se usan `backdrop-filter`, `color-mix()`, `:has()` y `<details>`.
 - **Voz del mapa:** depende de las voces en español instaladas en el sistema (Web Speech API).
 - **Rendimiento:** `data/normativa.js` pesa unos 3 MB; la página de Normas puede tardar un instante en cargar y, desde un servidor sencillo de pruebas, a veces corta la descarga: ante una página vacía, recargar.
-- **Almacenamiento:** el sitio guarda en el navegador del lector (`localStorage`) el modo diurno/nocturno (`mca-tema`) y, en el quiz, el examen en curso, el historial y los errores; no se envía nada a ningún servidor. Si el navegador bloquea el almacenamiento, el sitio funciona igual sin esas funciones.
-- **Seguridad:** cada página declara una política CSP y de referrer por `<meta>`, y fuerza HTTPS fuera de localhost. Las cabeceras de servidor están en `PÁGINA/vercel.json` (Vercel) y `PÁGINA/_headers` (Netlify / Cloudflare); ver `SEGURIDAD.md`.
+- **Almacenamiento:** el sitio guarda en el navegador del lector (`localStorage`) el modo diurno/nocturno (`mca-tema`) y, en el quiz, el examen en curso, el historial y los errores, y en Normativa el avance de estudio (`mca.normativa.estudiados.v1`). Quien inicia sesión sincroniza historial, errores, última configuración y avance de estudio con su cuenta de Supabase (tabla `progreso`, protegida por seguridad por fila); el examen en curso y el resto no se envían a ningún servidor. Si el navegador bloquea el almacenamiento, el sitio funciona igual sin esas funciones.
+- **Seguridad:** cada página declara una política CSP y de referrer por `<meta>`, y fuerza HTTPS fuera de localhost. Las cabeceras de servidor están en `PÁGINA/vercel.json` (Vercel) y `PÁGINA/_headers` (Netlify / Cloudflare); ver `SEGURIDAD.md`, que incluye la revisión del 01-12-2026 (base de datos y código).
 
 ---
 
@@ -350,5 +369,5 @@ Solo `MCA.HTML` usa clases de Tailwind (modal, simulador, marco legal). El archi
 
 - El contenido normativo es informativo. Los plazos, montos y porcentajes de las Normas CNV cambian con frecuencia: contrastar siempre con el texto oficial vigente.
 - Las 560 preguntas del quiz no fueron validadas por un especialista en normativa (las 61 de cálculo se verificaron contra las fórmulas de la sección Cálculos, no contra un docente); se recomienda una revisión antes de usarlas como material de estudio definitivo.
-- Las cifras de portada en `MCA.HTML` son estáticas y pueden quedar desactualizadas si el banco de preguntas o las normas crecen.
+- Las cifras de portada en `index.HTML` son estáticas y pueden quedar desactualizadas si el banco de preguntas o las normas crecen.
 - Todo lo que está en `ARCHIVO/` es histórico y no forma parte del sitio activo.

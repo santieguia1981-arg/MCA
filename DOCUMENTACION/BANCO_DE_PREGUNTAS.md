@@ -1,4 +1,4 @@
-# Banco de preguntas del Simulador de examen
+# Banco de preguntas del Quiz
 
 El quiz (`PÁGINA/QUIZ.HTML`) tiene **560 preguntas** de 4 opciones (500 de contenido normativo y 61 de cálculo; ver el último apartado), repartidas en los 6 módulos de la guía de idoneidad:
 
@@ -52,7 +52,7 @@ q("MOD1",
 - Evitar comillas dobles dentro de los textos y mantener las cuatro opciones de largo parecido.
 - La fuente debe poder verificarse en `FUENTES/`.
 - Después de editar: `python -X utf8 HERRAMIENTAS/verificar_sitio.py` (detecta repetidas, opciones duplicadas y preguntas sin fuente).
-- Si cambia la cantidad, actualizar las cifras a mano: indicador «560» en `MCA.HTML` y las tablas de este documento y de `ESPECIFICACIONES_PROYECTO_MCA.md`.
+- Si cambia la cantidad, actualizar las cifras a mano: indicador «560» en `index.HTML` y las tablas de este documento y de `ESPECIFICACIONES_PROYECTO_MCA.md`.
 
 ## Cómo agregar muchas preguntas con cita verificada
 

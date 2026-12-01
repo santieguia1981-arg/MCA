@@ -1,10 +1,41 @@
 # Historial de cambios
 
-## 1 de diciembre de 2026 · Revisión de resoluciones de la CNV
+## 1 de diciembre de 2026 · Acceso con sesión, seguimiento de estudio, seguridad y revisión de la CNV
 
+### Portada y navegación
+- **La portada se llama `index.HTML`** (antes `MCA.HTML`). El logo y «Inicio» de las otras cinco páginas seguían apuntando a `MCA.HTML` y funcionaban solo por el redirect de `vercel.json`; ahora apuntan a `index.HTML`. `abrir_sitio.bat` también. El redirect de `/MCA.HTML` se mantiene para enlaces viejos.
+- **Accesos de la portada:** nueva tarjeta **Cálculos** y «Simulador de examen» pasa a llamarse **Quiz**. Las cinco tarjetas van en el mismo orden que el menú y entran en una fila (nueva variante `m-grid--5` en `css/mca.css`; una columna en celular).
+- **Quiz en pestaña nueva:** todos los enlaces al Quiz (menú, pie de las páginas, tarjeta de la portada y los de Normativa) se abren en una pestaña nueva, para que el lector conserve la pestaña en la que inició sesión.
+- **Nombre «Quiz» unificado** en `QUIZ.HTML` (título, metadatos, etiqueta superior y botón «Comenzar Quiz») y en el pie de todas las páginas («práctica con el Quiz»).
+
+### Acceso y cuentas
+- **Las cinco secciones requieren sesión.** Nuevo `js/acceso.js` (se carga en el `<head>` de `CALCULOS`, `EXTRAS`, `NORMAS CNV T.O.`, `NORMATIVA` y `QUIZ`, después de `js/config.js`): sin sesión de Supabase redirige a `index.HTML?acceso=1`, que abre el ingreso. Es un control del navegador, no seguridad real; no actúa abriendo los archivos con doble clic ni sin Supabase configurado. `registro.html` y `reset-password.html` quedan sin bloqueo.
+- **Bloqueo en la portada:** ahora detecta las secciones por el destino del enlace y no por su texto. Antes la tarjeta «Simulador de examen» quedaba libre porque no contenía la palabra «Quiz».
+- **Requisitos de contraseña:** cartel «al menos 8 caracteres, con mayúsculas, minúsculas y números» al registrarse (los mismos de Supabase) y validación antes de enviar, también en `reset-password.html`.
+- **Errores del ingreso:** `js/login.js` ignoraba el error que devuelve Supabase y mostraba «¡Cuenta creada!» o «¡Listo!» aunque la operación hubiera fallado. Ahora lo revisa y traduce los errores más comunes.
+- **Ventana de ingreso legible en modo claro y oscuro** (usa las variables de color del sitio).
+- **`registro.html` se retiró.** Era una página vieja, sin enlaces, que guardaba nombre y correo en la tabla `perfiles` con la clave pública.
+
+### Normativa
+- **Seguimiento de estudio** (`js/normativa-estudio.js`): botón «Marcar como estudiado» al final de cada módulo, anillo de avance con el porcentaje, chips «Módulo I…VI» con tilde, insignia «✓ Estudiado» en cada encabezado, mensaje al completar los seis (con enlace al Quiz) y «Reiniciar avance». Respeta el modo claro y el oscuro y el diseño de tarjetas del sitio.
+- **«Practicar con el Quiz»** en cada módulo: abre `QUIZ.HTML?modulo=MODn` con solo ese módulo marcado.
+- **Sincronización con la cuenta:** `js/nube.js` suma el avance de estudio (clave `mca.normativa.estudiados.v1`) a los datos que ya sincroniza el Quiz, en la misma tabla `progreso`, sin cambios en la base. Primer ingreso: se unen el avance local y el de la nube; después gana el cambio más reciente. `NORMATIVA.HTML` ahora carga Supabase y su política de seguridad permite `*.supabase.co`.
+
+### Normas CNV T.O.
 - Se revisó el listado oficial de la CNV: no hay R.G. nuevas que modifiquen las Normas desde la **1178**. La **1179** (25-11-2026, «Régimen Informativo de Tenencias», Título XII, Cap. I, Sec. VI) es una consulta pública y no se incorporó.
-- El encabezado de la página de Normas CNV T.O. pasa a «Texto vigente al 01-12-2026» (última actualización incorporada: R.G. N° 1178).
-- `ACTUALIZACION_NORMAS.md`: se anotó la R.G. 1179 entre las consultas no incorporadas y se aclaró el criterio de la fecha de la cabecera.
+- El encabezado pasa a «Texto vigente al 01-12-2026» (última actualización incorporada: R.G. N° 1178). La fecha de la cabecera es ahora la de la última verificación contra el listado de la CNV.
+- `ACTUALIZACION_NORMAS.md`: se anotó la R.G. 1179 entre las consultas no incorporadas y se aclaró el criterio de la fecha.
+
+### Seguridad
+- **Tabla `perfiles` cerrada.** Cualquier visitante podía leerla con la clave pública (había 6 filas con nombres y correos). Se ejecutó en Supabase `alter table public.perfiles enable row level security; revoke all on public.perfiles from anon;` y se comprobó desde afuera que leer y escribir devuelven 401. La tabla ya no la usa nada.
+- **Revisión:** un visitante sin sesión ve 0 filas de `progreso` y no puede listar las tablas; el historial de Git no tiene archivos sensibles ni claves `service_role`; las cabeceras de seguridad llegan en producción.
+- `js/login.js` muestra el correo del usuario con `textContent`, no como HTML.
+- `HERRAMIENTAS/supabase_setup.sql`: restricción `progreso_datos_tamano` (máximo 200 KB por usuario), ya ejecutada en Supabase.
+- Detalle y pendientes en `SEGURIDAD.md`.
+
+### Publicación y documentación
+- El sitio quedó publicado en Vercel desde GitHub (`main` → despliegue automático; Root Directory `PÁGINA`; *Skip deployments* activado). Se comprobaron en producción las cabeceras, la portada, el ingreso, la sincronización y los audios de Extras (se revisaron casi todos).
+- Documentación actualizada: `README.md` (reescrito), `ESPECIFICACIONES_PROYECTO_MCA.md`, `SUPABASE.md`, `SEGURIDAD.md`, `PUBLICACION.md`, `ACTUALIZACION_NORMAS.md`, `BANCO_DE_PREGUNTAS.md`, `FUENTES.md` y `HERRAMIENTAS/README.md`.
 
 ## 24 de noviembre de 2026 · Cálculos, aviso legal, modo nocturno y 560 preguntas
 

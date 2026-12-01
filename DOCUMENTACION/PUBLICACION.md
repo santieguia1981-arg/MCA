@@ -12,7 +12,7 @@
 2. Abrir cada página en el navegador y revisar a simple vista, **en modo diurno y nocturno**: portada, mapa y voz, simulador de operación, normas y buscador, módulos de normativa, enlaces de extras, calculadoras, botón AVISO LEGAL y un examen completo del quiz.
 3. Revisar que el hosting **distinga mayúsculas** (la mayoría en Linux lo hace): los nombres de los `.HTML` deben coincidir exactamente con los enlaces.
 4. Cabeceras de seguridad (ver `SEGURIDAD.md`): para **Vercel** ya está `PÁGINA/vercel.json` (HTTPS lo da Vercel). `PÁGINA/_headers` sirve para Netlify y Cloudflare Pages.
-5. Confirmar que las cifras de portada de `MCA.HTML` (22 títulos, 2.200+ artículos, 560 preguntas) coinciden con el contenido.
+5. Confirmar que las cifras de portada de `index.HTML` (22 títulos, 2.200+ artículos, 560 preguntas) coinciden con el contenido.
 
 ## Publicar en Vercel
 
@@ -28,8 +28,8 @@
 - `data/normativa.js` pesa ~3 MB: la página de Normas puede tardar un instante. Si el hosting comprime (gzip/brotli) los `.js`, mejora mucho.
 - Desde un servidor de pruebas sencillo la descarga de `normativa.js` puede cortarse; ante una página de normas vacía, recargar.
 - La voz del mapa y del simulador depende de las voces en español instaladas en el equipo de cada visitante (en Edge sobre Windows 11 suele estar «Microsoft Elena Online (Natural) – Español (Argentina)»).
-- Para pruebas locales no hace falta servidor: `HERRAMIENTAS/abrir_sitio.bat` abre el sitio directamente.
+- Para pruebas locales no hace falta servidor: `HERRAMIENTAS/abrir_sitio.bat` abre el sitio directamente. Abriendo los archivos así no se pide iniciar sesión (el control de acceso solo actúa en el sitio publicado).
 
 ## Actualizar el sitio publicado
 
-Cuando cambie algo en `PÁGINA/`, volver a subir los archivos modificados. Si cambió `css/mca.css` o `img/logo-mca.png`, tener en cuenta que el navegador puede conservar la versión anterior: el logo se referencia con `?v=2`; subir ese número si se reemplaza la imagen.
+El repositorio de GitHub está conectado a Vercel: **cada `git push` a `main` despliega solo** en uno o dos minutos (se sigue en *Deployments*). Un commit que solo toca archivos fuera de `PÁGINA/` (documentación, herramientas) no genera despliegue, porque está activada la opción *Skip deployments* del proyecto. Después de un cambio, abrir el sitio publicado con Ctrl+F5 y comprobar la sección tocada. Con cambios en `PÁGINA/`, no hace falta volver a subir archivos a mano. Si cambió `css/mca.css` o `img/logo-mca.png`, tener en cuenta que el navegador puede conservar la versión anterior: el logo se referencia con `?v=2`; subir ese número si se reemplaza la imagen.
