@@ -36,6 +36,7 @@
       <p style="text-align:center; color:#666; margin:0 0 16px;">Ingresá con tu email y contraseña.</p>
       <input id="mca-email" type="email" placeholder="Email" style="width:100%; padding:12px; border-radius:12px; border:1px solid #ddd; margin-bottom:12px; box-sizing:border-box;">
       <input id="mca-pass" type="password" placeholder="Contraseña" style="width:100%; padding:12px; border-radius:12px; border:1px solid #ddd; margin-bottom:12px; box-sizing:border-box;">
+      <p id="mca-pass-hint" style="display:none; margin:-4px 0 12px; padding:8px 12px; border-radius:10px; background:#f4f4f5; color:#444; font-size:13px; text-align:left;">La contraseña debe tener <strong>al menos 8 caracteres</strong>, con <strong>mayúsculas, minúsculas y números</strong>.</p>
       <button id="mca-submit" style="width:100%; padding:12px; border-radius:12px; border:none; background:#111; color:white; font-weight:600; cursor:pointer;">Ingresar</button>
       <div style="text-align:center; margin-top:12px;">
         <a href="#" id="mca-forgot" style="color:#666; font-size:14px;">Olvidé mi contraseña</a>
@@ -53,13 +54,30 @@
     const msg = content.querySelector('#mca-msg');
     const reg = content.querySelector('#mca-register');
     const forgot = content.querySelector('#mca-forgot');
+    const hint = content.querySelector('#mca-pass-hint');
+    // Mismos requisitos que Supabase (Authentication > Providers > Email): 8 caracteres, minúsculas, mayúsculas y números.
+    // Si se cambian allá, cambiarlos también acá, en el cartel y en reset-password.html.
+    const MIN_PASS = 8;
+    const MSG_PASS = 'La contraseña debe tener al menos ' + MIN_PASS + ' caracteres, con mayúsculas, minúsculas y números';
+    function passValida(p) { return p.length >= MIN_PASS && /[a-z]/.test(p) && /[A-Z]/.test(p) && /[0-9]/.test(p); }
     let modo = 'login';
+
+    // Supabase devuelve los errores en inglés: se traducen los más comunes
+    function traducir(m) {
+      m = String(m || '');
+      if (/invalid login credentials/i.test(m)) return 'Email o contraseña incorrectos';
+      if (/already registered|already been registered/i.test(m)) return 'Ese email ya tiene una cuenta. Probá ingresar';
+      if (/email not confirmed/i.test(m)) return 'Confirmá tu email antes de ingresar (revisá tu correo)';
+      if (/at least \d+ characters|weak password|at least one character of each/i.test(m)) return MSG_PASS;
+      return m || 'Error';
+    }
 
     reg.onclick = (e) => {
       e.preventDefault();
       modo = modo === 'login' ? 'register' : 'login';
       submit.textContent = modo === 'login' ? 'Ingresar' : 'Crear cuenta';
       reg.textContent = modo === 'login' ? 'Registrate' : 'Ingresá';
+      hint.style.display = modo === 'register' ? 'block' : 'none';
       msg.textContent = '';
     };
 
@@ -78,19 +96,26 @@
     };
 
     submit.onclick = async () => {
+      if (modo === 'register' && !passValida(pass.value)) {
+        msg.textContent = MSG_PASS; msg.style.color = 'red';
+        return;
+      }
       msg.textContent = 'Cargando...'; msg.style.color = '#666';
       try {
         if (modo === 'login') {
-          await window.MCA_CLOUD.ingresarConPassword(email.value, pass.value);
+          const r = await window.MCA_CLOUD.ingresarConPassword(email.value, pass.value);
+          if (r && r.error) throw r.error;
           msg.textContent = '¡Listo!'; msg.style.color = 'green';
           setTimeout(() => modal.style.display = 'none', 800);
         } else {
-          await window.MCA_CLOUD.registrarConPassword(email.value, pass.value);
+          const r = await window.MCA_CLOUD.registrarConPassword(email.value, pass.value);
+          if (r && r.error) throw r.error;
           msg.textContent = '¡Cuenta creada! Ya podés ingresar'; msg.style.color = 'green';
-          modo = 'login'; submit.textContent = 'Ingresar';
+          modo = 'login'; submit.textContent = 'Ingresar'; reg.textContent = 'Registrate';
+          hint.style.display = 'none';
         }
       } catch (err) {
-        msg.textContent = err.message || 'Error';
+        msg.textContent = traducir(err.message);
         msg.style.color = 'red';
       }
     };
