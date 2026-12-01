@@ -1280,6 +1280,24 @@
             }
         }
 
+        // Pronunciación: los motores de voz leen mal las siglas. Antes de hablar se reemplazan por cómo se dicen
+        // (solo para la voz: el texto en pantalla no cambia). Para sumar una sigla, agregar una línea a la lista.
+        const PRONUNCIACION = [
+            [/\bCNV\b/g, 'ce ene ve'],
+            [/\bALyCs\b/g, 'alics'],
+            [/\bALyC\b/g, 'alic'],
+            [/\bFCI\b/g, 'efe ce i'],
+            [/\bYPF\b/g, 'i pe efe'],
+            [/\bBYMA\b/g, 'bima'],
+            [/\bUIF\b/g, 'u i efe'],
+            [/\bCVSA\b/g, 'ce ve ese a'],
+            [/\bT\.O\./g, 'texto ordenado'],
+            [/\bN°\s*/g, 'número ']
+        ];
+        function hablado(texto) {
+            return PRONUNCIACION.reduce((s, [patron, dicho]) => s.replace(patron, dicho), String(texto));
+        }
+
         function speakText(text) {
             stopSpeech();
             if (!('speechSynthesis' in window)) return;
@@ -1287,7 +1305,7 @@
 
             const parts = Array.isArray(text) ? text : [text];
             parts.forEach(part => {
-                const utterance = new SpeechSynthesisUtterance(part);
+                const utterance = new SpeechSynthesisUtterance(hablado(part));
                 utterance.rate = 0.95;
                 utterance.pitch = 1.05;
                 utterance.lang = 'es-AR';
