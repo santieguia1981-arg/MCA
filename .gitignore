@@ -1,0 +1,14 @@
+# Credenciales (nunca subir)
+client_secret*.json
+CLOUD GOOGLE.txt
+.env
+.env.*
+
+# Material pesado local (audios, videos, presentaciones, logos fuente)
+RECURSOS/
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+.vercel
