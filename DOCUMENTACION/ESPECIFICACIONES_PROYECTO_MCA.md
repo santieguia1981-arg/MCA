@@ -1,6 +1,6 @@
 # MCA · Mercado de Capitales Argentino — Especificaciones del proyecto
 
-Documento técnico y funcional de todo el sitio: las seis páginas HTML, el sistema de diseño compartido (con modo diurno y nocturno), los datos, los scripts y los recursos.
+Documento técnico y funcional de todo el sitio: las siete páginas HTML, el sistema de diseño compartido (con modo diurno y nocturno), los datos, los scripts y los recursos.
 
 > Estado documentado: 1 de diciembre de 2026 (incluye el acceso con sesión, el seguimiento de estudio en Normativa y la revisión de seguridad; ver `../README.md` y `CAMBIOS.md`). El sitio es estático (HTML + CSS + JavaScript) y está publicado en Vercel desde GitHub; las cuentas y el progreso en la nube usan **Supabase** como servicio externo (ver `SUPABASE.md`). Sin Supabase configurado, o abriendo los archivos directamente, funciona en modo solo local.
 
@@ -16,7 +16,8 @@ Documento técnico y funcional de todo el sitio: las seis páginas HTML, el sist
 - **recursos extra** (podcasts, presentaciones y un video) y enlaces institucionales,
 - una sección de **Cálculos** con 33 calculadoras de matemática financiera (tasas, bonos, acciones, derivados, cartera y análisis de balances),
 - un **Quiz** (simulador de examen de idoneidad) con 560 preguntas (61 de ellas de cálculo), con progreso guardado y repaso de errores,
-- **acceso con cuenta** (las cinco secciones requieren iniciar sesión) y **seguimiento de estudio** por módulo en Normativa, con progreso sincronizado en la nube,
+- un **glosario** con los 198 términos que la CNV define en sus Normas, con repaso con tarjetas,
+- **acceso con cuenta** (las seis secciones requieren iniciar sesión) y **seguimiento de estudio** por módulo en Normativa, con progreso sincronizado en la nube,
 - un selector de **modo diurno / nocturno** y un **aviso legal** accesibles desde todas las páginas.
 
 Es contenido con fines educativos e informativos; no reemplaza los textos oficiales ni constituye asesoramiento profesional.
@@ -26,6 +27,7 @@ Es contenido con fines educativos e informativos; no reemplaza los textos oficia
 | Inicio | `index.HTML` | Portada, accesos, mapa interactivo, simulador de operación, marco legal |
 | Normas CNV T.O. | `NORMAS CNV T.O..HTML` | Texto Ordenado completo con buscador |
 | Normativa | `NORMATIVA.HTML` | Los 6 módulos de la guía de idoneidad, con seguimiento de estudio |
+| Glosario | `GLOSARIO.HTML` | Términos y siglas definidos por la CNV, con repaso con tarjetas |
 | Extras | `EXTRAS.HTML` | Biblioteca de podcasts, presentaciones y video |
 | Cálculos | `CALCULOS.HTML` | 33 calculadoras de matemática financiera con su fórmula |
 | Quiz | `QUIZ.HTML` | Simulador de examen de idoneidad |
@@ -44,6 +46,7 @@ MCA/
 │   ├── index.HTML                 Inicio
 │   ├── NORMAS CNV T.O..HTML       Normas CNV (Texto Ordenado)
 │   ├── NORMATIVA.HTML             Guía de idoneidad (6 módulos)
+│   ├── GLOSARIO.HTML              Glosario de términos de la CNV (198, con repaso con tarjetas)
 │   ├── EXTRAS.HTML                Recursos extra
 │   ├── CALCULOS.HTML              Calculadoras de matemática financiera
 │   ├── QUIZ.HTML                  Quiz (banco de 560 preguntas)
@@ -57,13 +60,15 @@ MCA/
 │   ├── js/
 │   │   ├── normativa-view.js      Árbol y buscador de las Normas CNV
 │   │   ├── tema.js                Modo diurno / nocturno (botón sol-luna y recuerdo de la elección)
-│   │   ├── ui.js                  Saltar al contenido, volver arriba, atajo «/»
+│   │   ├── ui.js                  Saltar al contenido, volver arriba, atajo «/» (buscador de Normas o de Glosario) y menú centrado en la sección actual
 │   │   ├── config.js, nube.js     Conexión con Supabase (vacía = solo modo local; ver SUPABASE.md)
 │   │   ├── login.js               Botón y ventana de ingreso/registro (solo en `index.HTML`)
 │   │   ├── acceso.js              Control de acceso: sin sesión redirige a la portada (ver 3.8)
-│   │   └── normativa-estudio.js   Seguimiento de estudio por módulo en Normativa
+│   │   ├── normativa-estudio.js   Seguimiento de estudio por módulo en Normativa
+│   │   └── glosario.js            Glosario: búsqueda, filtros, repaso con tarjetas y progreso
 │   ├── data/normativa.js          Texto Ordenado completo (~3 MB)
 │   ├── data/novedades.js          Lista de resoluciones de la CNV para «Novedades normativas» (generado; ~35 KB)
+│   ├── data/glosario.js           Términos y definiciones del Glosario (generado desde el art. 2° del Título I; ~43 KB)
 │   ├── fonts/                     Inter (latin y latin-ext, .woff2)
 │   ├── vendor/fontawesome/        FontAwesome 6.4.0 (css + webfonts)
 │   ├── vendor/supabase/           supabase-js 2.45.4 (copia local)
@@ -137,10 +142,10 @@ Tema **oscuro con verde esmeralda** por defecto y **modo claro** opcional (ver 3
 - **Responsive:** en pantallas de hasta 860 px el menú pasa a una fila deslizable bajo el logo y se oculta el texto de marca.
 
 ### 3.5 Menú y pie comunes
-Todas las páginas incluyen el mismo menú: **Inicio · Normas CNV T.O. · Normativa · Extras · Cálculos · Quiz** (la página actual lleva `aria-current="page"`), seguido del **botón sol/luna** del modo diurno/nocturno. Los enlaces navegan en la misma pestaña, salvo **Quiz**: desde cualquier página que no sea el propio Quiz (menú, pie, tarjeta de la portada y enlaces de Normativa) se abre en una **pestaña nueva** (`target="_blank"`, para que el lector conserve la pestaña en la que inició sesión); dentro de `QUIZ.HTML` abre en la misma. El botón **Ingresar** aparece solo en `index.HTML` (se quitó de `QUIZ.HTML`); las cinco secciones requieren sesión (ver 3.8). El pie repite el logo, el botón **AVISO LEGAL**, los enlaces a las seis secciones y las referencias oficiales (CNV, UIF, BYMA, BCRA) y agrega la nota legal propia de cada página.
+Todas las páginas incluyen el mismo menú: **Inicio · Normas CNV T.O. · Normativa · Glosario · Extras · Cálculos · Quiz** (la página actual lleva `aria-current="page"`), seguido del **botón sol/luna** del modo diurno/nocturno. Los enlaces navegan en la misma pestaña, salvo **Quiz**: desde cualquier página que no sea el propio Quiz (menú, pie, tarjeta de la portada y enlaces de Normativa) se abre en una **pestaña nueva** (`target="_blank"`, para que el lector conserve la pestaña en la que inició sesión); dentro de `QUIZ.HTML` abre en la misma. El botón **Ingresar** aparece solo en `index.HTML` (se quitó de `QUIZ.HTML`); las cinco secciones requieren sesión (ver 3.8). El pie repite el logo, el botón **AVISO LEGAL**, los enlaces a las seis secciones y las referencias oficiales (CNV, UIF, BYMA, BCRA) y agrega la nota legal propia de cada página.
 
 ### 3.6 Modo diurno / nocturno
-- **Botón sol/luna** al final del menú, creado por `js/tema.js` (se carga en el `<head>` de las seis páginas, sin `defer`, para aplicar el tema antes de pintar y evitar el destello).
+- **Botón sol/luna** al final del menú, creado por `js/tema.js` (se carga en el `<head>` de las siete páginas, sin `defer`, para aplicar el tema antes de pintar y evitar el destello).
 - Parte del modo del sistema del lector (`prefers-color-scheme`); al elegir uno, queda guardado en `localStorage` con la clave `mca-tema` (`light` o `dark`) y se aplica en todas las páginas. Si el navegador bloquea el almacenamiento, funciona igual sin recordar.
 - El modo claro se activa con `<html data-theme="light">`. `css/mca.css` define las variables del modo claro en `:root[data-theme="light"]`; las páginas usan esas variables en lugar de colores fijos. El logo se oscurece con un filtro en modo claro.
 - `index.HTML` usa utilidades Tailwind pensadas para fondo oscuro: su `<style>` incluye un bloque de reglas `:root[data-theme="light"] main …` que las adapta.
@@ -148,14 +153,14 @@ Todas las páginas incluyen el mismo menú: **Inicio · Normas CNV T.O. · Norma
 - Para sumar el selector a una página nueva: cargar `js/tema.js` en el `<head>`, usar las variables de `mca.css` (`--ink-strong`, `--card-a`, `--card-b`, `--block-bg`…) en vez de colores fijos y tener un `.m-links` en el menú.
 
 ### 3.7 Aviso legal
-Botón **AVISO LEGAL** en el pie (columna del logo) de las seis páginas. Abre un modal con cuatro bloques: carácter exclusivamente educativo; origen y fuentes públicas de la normativa; ausencia de opinión profesional y juicios de valor; vigencia normativa y responsabilidad del usuario. Se cierra solo con el botón «Entendido». **En modo diurno** el modal cambia a fondo blanco con **todo el texto en negro** (reglas `:root[data-theme="light"] #legal-modal …` al final de `css/mca.css`, comunes a las seis páginas); en modo nocturno sigue oscuro. El texto, el botón y las funciones `openLegalModal()` / `closeLegalModal(true)` son iguales en todas las páginas y se tomaron de `index.HTML` (referencia). Todas las páginas llevan el bloque de estilos `#legal-modal` en su `<style>` (desde el 24-11-2026 también `index.HTML`, cuyo modal usaba clases de Tailwind que nunca se generaron: no tenía espaciado y la tarjeta quedaba transparente).
+Botón **AVISO LEGAL** en el pie (columna del logo) de las siete páginas. Abre un modal con cuatro bloques: carácter exclusivamente educativo; origen y fuentes públicas de la normativa; ausencia de opinión profesional y juicios de valor; vigencia normativa y responsabilidad del usuario. Se cierra solo con el botón «Entendido». **En modo diurno** el modal cambia a fondo blanco con **todo el texto en negro** (reglas `:root[data-theme="light"] #legal-modal …` al final de `css/mca.css`, comunes a las siete páginas); en modo nocturno sigue oscuro. El texto, el botón y las funciones `openLegalModal()` / `closeLegalModal(true)` son iguales en todas las páginas y se tomaron de `index.HTML` (referencia). Todas las páginas llevan el bloque de estilos `#legal-modal` en su `<style>` (desde el 24-11-2026 también `index.HTML`, cuyo modal usaba clases de Tailwind que nunca se generaron: no tenía espaciado y la tarjeta quedaba transparente).
 
 ### 3.8 Acceso con sesión y cuentas
 - **Ingreso y registro** (`js/login.js`, solo en `index.HTML`): ventana con correo y contraseña. La contraseña debe tener **al menos 8 caracteres, con mayúsculas, minúsculas y números** (requisitos configurados en Supabase; el cartel y la validación están en `login.js` y `reset-password.html`). Los errores de Supabase se traducen al español. La recuperación llega por correo a `reset-password.html`. Los colores de la ventana vienen de las variables del sitio, por lo que se lee en modo claro y oscuro.
-- **Control de acceso** (`js/acceso.js`): se carga sincrónico en el `<head>` de `CALCULOS`, `EXTRAS`, `NORMAS CNV T.O.`, `NORMATIVA` y `QUIZ`, después de `js/config.js`. Oculta la página hasta leer la sesión de `localStorage` (clave `sb-<id del proyecto>-auth-token`, la que guarda `supabase-js`); sin sesión redirige a `index.HTML?acceso=1`, y la portada abre el ingreso. No actúa abriendo los archivos directamente (`file://`) ni sin Supabase configurado.
+- **Control de acceso** (`js/acceso.js`): se carga sincrónico en el `<head>` de `CALCULOS`, `EXTRAS`, `GLOSARIO`, `NORMAS CNV T.O.`, `NORMATIVA` y `QUIZ`, después de `js/config.js`. Oculta la página hasta leer la sesión de `localStorage` (clave `sb-<id del proyecto>-auth-token`, la que guarda `supabase-js`); sin sesión redirige a `index.HTML?acceso=1`, y la portada abre el ingreso. No actúa abriendo los archivos directamente (`file://`) ni sin Supabase configurado.
 - **Portada:** el script de bloqueo de `index.HTML` marca como bloqueados el menú, las tarjetas y el pie que llevan a las secciones, detectándolas por el destino del enlace.
 - **Límite:** es un control del navegador. Frena el uso normal pero no protege el contenido, porque los archivos del sitio son públicos; la protección real de los datos de cada usuario es la seguridad por fila de Supabase (ver `SEGURIDAD.md`).
-- **Progreso en la nube** (`js/nube.js`): con sesión iniciada se sincronizan el historial del Quiz (de donde salen los errores a repasar) y el avance de estudio de Normativa, en la tabla `progreso` (ver `SUPABASE.md`).
+- **Progreso en la nube** (`js/nube.js`): con sesión iniciada se sincronizan el historial del Quiz (de donde salen los errores a repasar), el avance de estudio de Normativa y los términos del glosario que ya se saben, en la tabla `progreso` (ver `SUPABASE.md`).
 
 ---
 
@@ -168,7 +173,7 @@ Botón **AVISO LEGAL** en el pie (columna del logo) de las seis páginas. Abre u
 1. **Portada:** logo grande, etiqueta «República Argentina • CNV», título «Ecosistema del Mercado de Capitales» y bajada «Descubrí cómo se conectan…» (sin botones).
 2. **Mapa interactivo («Red Interconectada de Participantes»):** `canvas#networkCanvas` con seis nodos y partículas que representan flujos.
 3. **Simulador de operación en vivo:** cinco pasos animados y narrados.
-4. **Accesos («Explorá · Todo el material, en un solo lugar»):** cinco tarjetas (Normas CNV T.O., Normativa, Extras, Cálculos y Quiz), en el mismo orden que el menú y en una fila de cinco columnas (`m-grid--5`; una columna en celular). Sin sesión aparecen bloqueadas; la del Quiz se abre en pestaña nueva.
+4. **Accesos («Explorá · Todo el material, en un solo lugar»):** seis tarjetas (Normas CNV T.O., Normativa, Glosario, Extras, Cálculos y Quiz), en el mismo orden que el menú y en una rejilla de 3 × 2 (`m-grid--6`; 2 columnas en tablet y 1 en celular). Sin sesión aparecen bloqueadas; la del Quiz se abre en pestaña nueva.
 5. **Marco legal y respaldo institucional:** Ley 26.831, transparencia y control, protección del inversor.
 6. **Indicadores (al final):** 6 módulos de idoneidad · 22 títulos de las Normas CNV · más de 2.200 artículos · 560 preguntas de práctica (cifras escritas a mano en el HTML).
 
@@ -323,6 +328,21 @@ Las primeras 221 son el banco original. Otras 279 se agregaron el 13-11-2026 des
 
 **Ids principales:** `#config-screen`, `#quiz-screen`, `#results-screen`, `#question-count`, `#time-limit`, `#availability-note`, `#candlestick-canvas`, `#digital-timer`, `#options-container`, `#next-btn`, `#q-progress-bar`, `#result-ring-fg`, `#incorrect-list`. **Funciones:** `startQuiz(reviewKeys?)`, `nextQuestion`, `resetQuiz`, `updateAvailability`, `saveSession`/`loadSession`/`resumeQuiz`, `recordResult`, `renderHome`. Claves de `localStorage`: `mca_quiz_active_v1` (examen en curso) y `mca.quiz.history.v1` (historial; es la clave que se sincroniza con la cuenta). Cada intento guarda `t` (marca de tiempo), `date`, `score`, `total`, `pct`, `wrongIds`, `porModulo` (aciertos y total por módulo) y `repaso` (si fue un repaso de errores); se conservan 15. Hasta el 01-12-2026 el historial se guardaba como `mca_quiz_history_v1`, sin sincronizarse y sin detalle por módulo: se migra solo al abrir el Quiz.
 
+### 4.7 Glosario — `GLOSARIO.HTML`
+**Propósito:** vocabulario del mercado de capitales para estudiar. Reúne los **198 términos y siglas que la CNV define en el art. 2° del Título I de sus Normas** («Términos definidos»), con la definición textual, y permite repasarlos. Va en el menú después de Normativa y tiene el mismo formato que las demás secciones: cabecera y menú comunes (con `aria-current`), `js/acceso.js` (requiere sesión), `js/ui.js`, modo diurno/nocturno, aviso legal, pie con «Secciones» y «Referencias oficiales», etiquetas para compartir y la política de seguridad de las otras páginas.
+
+**Datos:** `data/glosario.js` (`window.GLOSARIO` y `window.GLOSARIO_META`) lo genera `HERRAMIENTAS/generar_glosario.py` leyendo el art. 2° de `data/normativa.js`. Cada término tiene `id`, `t` (término), `a` (alias, por ejemplo «V/N» → «VN»), `d` (definición; las listas numeradas quedan como párrafos) y `l` (letra). `GLOSARIO_META` guarda la fuente, la ruta del artículo en el árbol, la fecha de vigencia del texto y una **huella** del artículo: `verificar_sitio.py` falla si el artículo cambió y el glosario no se regeneró. Los términos que el texto define dos veces (IOSCO) se unen en uno solo.
+
+**Funciones (`js/glosario.js`)**
+- **Búsqueda** sin tildes, en el término, los alias y la definición; al buscar, los resultados se ordenan por relevancia (el término exacto primero). Atajo «/» para ir al buscador.
+- **Filtros** «Todos», «Para repasar» y «Sabidos», con contadores, e **índice de letras** (las letras sin resultados se apagan).
+- **Marcar como sabido** en cada término; **barra de avance** («Sabés N de 198») y «Reiniciar avance».
+- **Repasar con tarjetas:** mazo mezclado con los términos que faltan; se toca la tarjeta (o Enter / espacio) para ver la definición y se elige «Lo sé» o «Repasar de nuevo» (la tarjeta vuelve al final del mazo). Al terminar, resumen y opción de repasar todos igual.
+- Las definiciones largas (más de 380 caracteres) se muestran recortadas con «Ver más».
+- **Enlaces directos:** `GLOSARIO.HTML#t-<id>` lleva a un término y lo resalta; el enlace «art. 2° del Título I» abre ese artículo en las Normas (`NORMAS CNV T.O..HTML#p=0.1.1.0`, una función nueva de las Normas que acepta la ruta del árbol).
+
+**Guardado:** lo que se sabe se guarda en `localStorage` (`mca.glosario.sabidos.v1`, lista de ids) y, con sesión, se sincroniza con la cuenta mediante `js/nube.js` (mismo criterio que el avance de estudio). **Límite:** solo están los términos del art. 2°; no incluye términos de la guía de estudio ni de las leyes.
+
 ---
 
 ## 5. Mantenimiento
@@ -348,12 +368,13 @@ q("MOD1",
 - Actualizar `NORMATIVA_META` (`fecha`, `actualizacion`, `vigencias`) para que la portada muestre la fecha correcta.
 - Las cifras de la portada de `index.HTML` (22 títulos, 2.200+ artículos, 560 preguntas; hoy son 2.232 artículos) y la bajada de las normas son texto fijo: revisarlas si cambia la estructura o el banco.
 - Las resoluciones generales fuente están en `FUENTES/resoluciones-cnv/`.
+- Después de cambiar `normativa.js` hay que regenerar `data/novedades.js` y `data/glosario.js` (`HERRAMIENTAS/generar_novedades.py` y `generar_glosario.py`); el verificador avisa si alguno quedó viejo.
 
 ### 5.3 Agregar o cambiar un recurso en Extras
 Subir el archivo a Cloudinary y agregar (o editar) la tarjeta correspondiente en `EXTRAS.HTML` con la URL de Cloudinary (ver 4.4).
 
 ### 5.4 Cambiar el aspecto
-Modificar los tokens o componentes en `css/mca.css`; el cambio se aplica a las seis páginas. Los colores nuevos deben definirse como variable con su valor para modo oscuro (`:root`) y para modo claro (`:root[data-theme="light"]`); ver 3.6. Las páginas tienen además un bloque `<style>` propio con estilos específicos (quiz, normas, normativa, extras, mapa).
+Modificar los tokens o componentes en `css/mca.css`; el cambio se aplica a las siete páginas. Los colores nuevos deben definirse como variable con su valor para modo oscuro (`:root`) y para modo claro (`:root[data-theme="light"]`); ver 3.6. Las páginas tienen además un bloque `<style>` propio con estilos específicos (quiz, normas, normativa, extras, mapa).
 
 ### 5.5 Agregar o cambiar una calculadora
 En `CALCULOS.HTML`: agregar el botón (`.calc-tab`, con `data-cat` y `data-target`) en el menú lateral, el `<section id="calc-…" class="calc-panel hidden">` dentro de `.calc-main` y su función de cálculo en el script; actualizar los contadores del filtro («Todas (33)» y los rangos por categoría). Si se quiere usar en el quiz, agregar la pregunta con su fuente (ver 5.1).

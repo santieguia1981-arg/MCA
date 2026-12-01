@@ -307,7 +307,9 @@ a.m-card:hover::before, .m-card--hover:hover::before { opacity: 1; }
 .m-grid { display: grid; gap: 1.1rem; }
 .m-grid--cards { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .m-grid--4 { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
-.m-grid--5 { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); } /* 5 accesos: entran en una fila en escritorio */
+.m-grid--6 { grid-template-columns: repeat(3, 1fr); } /* 6 accesos de la portada: 3 x 2 en escritorio */
+@media (max-width: 900px) { .m-grid--6 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .m-grid--6 { grid-template-columns: 1fr; } }
 
 /* ------------------------------------------------------------------
    Botones y campos

@@ -129,6 +129,26 @@ def revisar_novedades():
     print(f"Novedades normativas: {len(nov)} resoluciones")
 
 
+def revisar_glosario():
+    """data/glosario.js (sección Glosario) debe corresponder al art. 2° del Título I que hay hoy en normativa.js."""
+    ruta = os.path.join(SITIO, "data", "glosario.js")
+    if not os.path.isfile(ruta):
+        problemas.append("falta data/glosario.js (generarlo con HERRAMIENTAS/generar_glosario.py)")
+        return
+    sys.dont_write_bytecode = True   # no dejar una carpeta __pycache__ en HERRAMIENTAS/
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import generar_glosario as gg
+    _, data = gg.cargar_normativa()
+    contenido = open(ruta, encoding="utf-8").read()
+    guardada = re.search(r'"huella":"([0-9a-f]+)"', contenido)
+    if not guardada or guardada.group(1) != gg.huella(gg.articulo_definiciones(data)[0]):
+        problemas.append("data/glosario.js está desactualizado: el art. 2° del Título I cambió en normativa.js "
+                         "(volver a ejecutar HERRAMIENTAS/generar_glosario.py)")
+        return
+    total = re.search(r'"total":(\d+)', contenido)
+    print(f"Glosario: {total.group(1) if total else '?'} términos")
+
+
 def main():
     if not os.path.isdir(SITIO):
         print("No se encontró la carpeta PÁGINA junto a HERRAMIENTAS.")
@@ -142,6 +162,7 @@ def main():
     if not os.path.isfile(os.path.join(SITIO, "data", "normativa.js")):
         problemas.append("falta data/normativa.js")
     revisar_novedades()
+    revisar_glosario()
     print()
     for a in avisos:
         print("AVISO   ", a)

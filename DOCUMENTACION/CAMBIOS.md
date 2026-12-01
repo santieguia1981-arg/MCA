@@ -33,6 +33,14 @@
 - `HERRAMIENTAS/supabase_setup.sql`: restricción `progreso_datos_tamano` (máximo 200 KB por usuario), ya ejecutada en Supabase.
 - Detalle y pendientes en `SEGURIDAD.md`.
 
+### Nueva sección: Glosario
+- **`GLOSARIO.HTML`**, después de Normativa en el menú, con el mismo formato que las demás secciones (cabecera y menú comunes, requiere sesión, modo diurno/nocturno, aviso legal, pie, etiquetas para compartir y política de seguridad). Está en el menú y el pie de las siete páginas y en la portada, que pasa de 5 a **6 tarjetas** (rejilla de 3 × 2; `m-grid--6` reemplaza a `m-grid--5`).
+- **198 términos oficiales:** los que la CNV define en el art. 2° del Título I de las Normas, con su definición textual. `data/glosario.js` lo genera `HERRAMIENTAS/generar_glosario.py`; el verificador falla si el artículo cambió y el glosario no se regeneró (compara una huella). Se separan los alias («V/N» o «VN»), se unen las listas numeradas a su definición y se corrigieron una comilla sobrante y dos errores de espaciado heredados del texto.
+- **Funciones:** búsqueda sin tildes con orden por relevancia, filtros «Todos / Para repasar / Sabidos», índice de letras, marcar como sabido, barra de avance, y **repaso con tarjetas** (mazo mezclado, «Lo sé» / «Repasar de nuevo»).
+- **Sincronización:** `nube.js` suma la clave `mca.glosario.sabidos.v1` (mismo criterio que el avance de estudio).
+- **Enlaces directos:** `GLOSARIO.HTML#t-<id>` lleva a un término; las Normas aceptan ahora `…T.O..HTML#p=<ruta>` para abrir un artículo (el glosario enlaza así al art. 2°).
+- **Menú:** `js/ui.js` centra la sección actual cuando el menú se desliza en pantallas angostas (ahora son siete secciones) y el atajo «/» también enfoca el buscador del glosario.
+
 ### Normas CNV T.O.: «Novedades normativas»
 - **Panel nuevo** sobre el buscador con las 61 resoluciones generales de la CNV incorporadas en 2026, de la más nueva a la más antigua: número, fecha, tema, descripción, vigencia y enlaces al texto oficial (CNV e InfoLeg). El panel está **cerrado por defecto** (una línea, para no empujar el buscador: pasó de 851 px a 54 px) y al abrirlo muestra solo las resoluciones desde el 1.º del último mes cerrado, contado desde la fecha de vigencia del texto (hoy, noviembre de 2026: 2 resoluciones); el resto queda detrás de «Ver las N resoluciones anteriores». En celular, el título queda arriba y la línea de la última resolución debajo. Las del Registro de Idóneos (por ejemplo, la RG 1173, «Modernización del examen de idoneidad») llevan la etiqueta resaltada.
 - **«Ver artículos afectados»:** muestra, agrupados por Título, los artículos y anexos que cita cada resolución; tocar uno abre el árbol hasta ese artículo y lo resalta. Se comprobó que la RG 1178 enlaza exactamente lo que dice su texto (arts. 58 y 159 del Título II, el Capítulo I del Título XVII y el art. 4 del Título XVIII).

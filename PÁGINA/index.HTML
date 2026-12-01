@@ -446,6 +446,7 @@
                 <a href="index.HTML" aria-current="page">Inicio</a>
                 <a href="NORMAS%20CNV%20T.O..HTML">Normas CNV T.O.</a>
                 <a href="NORMATIVA.HTML">Normativa</a>
+                <a href="GLOSARIO.HTML">Glosario</a>
                 <a href="EXTRAS.HTML">Extras</a>
                 <a href="CALCULOS.HTML">Cálculos</a>
                 <a href="QUIZ.HTML" target="_blank" rel="noopener">Quiz</a>
@@ -765,7 +766,7 @@
                         <h2>Todo el material, en un solo lugar</h2>
                     </div>
                 </div>
-                <div class="m-grid m-grid--5">
+                <div class="m-grid m-grid--6">
                     <a class="m-card mca-cta m-reveal" style="--i:0" href="NORMAS%20CNV%20T.O..HTML">
                         <span class="m-icon-tile"><i class="fa-solid fa-scale-balanced"></i></span>
                         <div>
@@ -782,7 +783,15 @@
                         </div>
                         <span class="go">Ver los módulos <i class="fa-solid fa-arrow-right"></i></span>
                     </a>
-                    <a class="m-card mca-cta m-reveal" style="--i:2" href="EXTRAS.HTML">
+                    <a class="m-card mca-cta m-reveal" style="--i:2" href="GLOSARIO.HTML">
+                        <span class="m-icon-tile"><i class="fa-solid fa-book"></i></span>
+                        <div>
+                            <h3>Glosario</h3>
+                            <p>Los términos definidos por la CNV, con buscador y tarjetas para repasar.</p>
+                        </div>
+                        <span class="go">Abrir el glosario <i class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+                    <a class="m-card mca-cta m-reveal" style="--i:3" href="EXTRAS.HTML">
                         <span class="m-icon-tile"><i class="fa-solid fa-star"></i></span>
                         <div>
                             <h3>Extras</h3>
@@ -790,7 +799,7 @@
                         </div>
                         <span class="go">Abrir recursos <i class="fa-solid fa-arrow-right"></i></span>
                     </a>
-                    <a class="m-card mca-cta m-reveal" style="--i:3" href="CALCULOS.HTML">
+                    <a class="m-card mca-cta m-reveal" style="--i:4" href="CALCULOS.HTML">
                         <span class="m-icon-tile"><i class="fa-solid fa-calculator"></i></span>
                         <div>
                             <h3>Cálculos</h3>
@@ -798,7 +807,7 @@
                         </div>
                         <span class="go">Abrir calculadoras <i class="fa-solid fa-arrow-right"></i></span>
                     </a>
-                    <a class="m-card mca-cta m-reveal" style="--i:4" href="QUIZ.HTML" target="_blank" rel="noopener">
+                    <a class="m-card mca-cta m-reveal" style="--i:5" href="QUIZ.HTML" target="_blank" rel="noopener">
                         <span class="m-icon-tile"><i class="fa-solid fa-graduation-cap"></i></span>
                         <div>
                             <h3>Quiz</h3>
@@ -882,6 +891,7 @@
                     <li><a href="index.HTML">Inicio</a></li>
                     <li><a href="NORMAS%20CNV%20T.O..HTML">Normas CNV T.O.</a></li>
                     <li><a href="NORMATIVA.HTML">Normativa</a></li>
+                    <li><a href="GLOSARIO.HTML">Glosario</a></li>
                     <li><a href="EXTRAS.HTML">Extras</a></li>
                     <li><a href="CALCULOS.HTML">Cálculos</a></li>
                     <li><a href="QUIZ.HTML" target="_blank" rel="noopener">Quiz</a></li>
@@ -1397,14 +1407,14 @@ function estaLogueado() {
 }
 function aplicarBloqueo() {
   const links = document.querySelectorAll('a, button');
-  const bloqueados = ['Normas CNV', 'Normativa', 'Extras', 'Cálculos', 'Quiz'];
+  const bloqueados = ['Normas CNV', 'Normativa', 'Glosario', 'Extras', 'Cálculos', 'Quiz'];
   links.forEach(el => {
     const txt = el.textContent.trim();
     // NO bloquear el logo / header
     if (txt.includes('MERCADO DE CAPITALES') || txt.includes('MCA •')) return;
     // También se detecta por destino del enlace: las tarjetas no siempre repiten el nombre (ej. la tarjeta "Quiz" -> QUIZ.HTML)
     const destino = (el.getAttribute('href') || '').toUpperCase();
-    const esProtegida = ['NORMAS', 'NORMATIVA', 'EXTRAS', 'CALCULOS', 'QUIZ'].some(r => destino.includes(r));
+    const esProtegida = ['NORMAS', 'NORMATIVA', 'GLOSARIO', 'EXTRAS', 'CALCULOS', 'QUIZ'].some(r => destino.includes(r));
     if (esProtegida || bloqueados.some(b => txt.includes(b))) {
       if (!estaLogueado()) {
         el.classList.add('nav-locked');

@@ -15,9 +15,10 @@ Plataforma educativa interactiva sobre el mercado de capitales argentino y la ac
 
 | Página | Archivo | Contenido |
 |---|---|---|
-| Inicio | `PÁGINA/index.HTML` | Mapa interactivo de actores con voz, simulador de operación en vivo, ingreso de usuarios y accesos a las cinco secciones |
+| Inicio | `PÁGINA/index.HTML` | Mapa interactivo de actores con voz, simulador de operación en vivo, ingreso de usuarios y accesos a las seis secciones |
 | Normas CNV T.O. | `PÁGINA/NORMAS CNV T.O..HTML` | Texto Ordenado completo (22 títulos, 2.232 artículos; vigente al 01-12-2026, última R.G. incorporada: 1178) con buscador y un panel de **novedades normativas** (las últimas resoluciones de la CNV y los artículos que cambiaron) |
 | Normativa | `PÁGINA/NORMATIVA.HTML` | Los 6 módulos de la guía de idoneidad, con temarios y bibliografía, **seguimiento de estudio** (marcar módulos como estudiados y ver el avance) y acceso al Quiz por módulo, con tu resultado en el Quiz y un «siguiente paso» sugerido |
+| Glosario | `PÁGINA/GLOSARIO.HTML` | Los 198 términos y siglas que la CNV define en sus Normas (art. 2° del Título I), con buscador, índice por letras, marcado de los que ya sabés y **repaso con tarjetas** |
 | Extras | `PÁGINA/EXTRAS.HTML` | 19 podcasts y 1 video (alojados en Cloudinary) y enlaces institucionales |
 | Cálculos | `PÁGINA/CALCULOS.HTML` | 33 calculadoras de matemática financiera (tasas, bonos, acciones, derivados, cartera y balances), con menú lateral |
 | Quiz | `PÁGINA/QUIZ.HTML` | Simulador de examen: 560 preguntas (61 de cálculo), progreso guardado y repaso de errores |
@@ -26,14 +27,14 @@ Plataforma educativa interactiva sobre el mercado de capitales argentino y la ac
 **En todas las páginas:**
 - **Modo diurno / nocturno:** botón sol-luna al final del menú; recuerda la elección del lector y parte del modo de su sistema.
 - **AVISO LEGAL:** botón en el pie que abre un modal (en modo diurno, fondo blanco con texto negro).
-- **Menú común:** Inicio · Normas CNV T.O. · Normativa · Extras · Cálculos · Quiz. **Todos los enlaces al Quiz se abren en una pestaña nueva** (salvo desde el propio Quiz), para que el lector conserve la pestaña en la que inició sesión.
+- **Menú común:** Inicio · Normas CNV T.O. · Normativa · Glosario · Extras · Cálculos · Quiz. **Todos los enlaces al Quiz se abren en una pestaña nueva** (salvo desde el propio Quiz), para que el lector conserve la pestaña en la que inició sesión.
 - **Ingresar:** botón con la ventana de ingreso y registro; solo está en `index.HTML`.
 
 ## Cuenta, acceso y progreso
 
-- **Las cinco secciones (Normas CNV T.O., Normativa, Extras, Cálculos y Quiz) requieren iniciar sesión.** Sin sesión, `js/acceso.js` lleva a la portada y abre el ingreso; en la portada, los accesos aparecen bloqueados. Es un control del navegador: frena el uso normal pero **no es seguridad real**, porque los archivos de un sitio estático son públicos (detalle en [`DOCUMENTACION/SEGURIDAD.md`](DOCUMENTACION/SEGURIDAD.md)).
+- **Las seis secciones (Normas CNV T.O., Normativa, Glosario, Extras, Cálculos y Quiz) requieren iniciar sesión.** Sin sesión, `js/acceso.js` lleva a la portada y abre el ingreso; en la portada, los accesos aparecen bloqueados. Es un control del navegador: frena el uso normal pero **no es seguridad real**, porque los archivos de un sitio estático son públicos (detalle en [`DOCUMENTACION/SEGURIDAD.md`](DOCUMENTACION/SEGURIDAD.md)).
 - **Ingreso y registro con correo y contraseña.** La contraseña debe tener **al menos 8 caracteres, con mayúsculas, minúsculas y números** (los mismos requisitos que configuró Supabase). La recuperación llega por correo a `reset-password.html`.
-- **Progreso en la nube:** quien inicia sesión sincroniza con su cuenta el historial del Quiz (de ahí salen los errores a repasar) y el **avance de estudio de Normativa**, y los recupera desde cualquier dispositivo (tabla `progreso`, con seguridad por fila: cada usuario solo accede a lo suyo). Si dos dispositivos cambian el avance a la vez, gana el cambio más reciente.
+- **Progreso en la nube:** quien inicia sesión sincroniza con su cuenta el historial del Quiz (de ahí salen los errores a repasar) el **avance de estudio de Normativa** y los **términos del glosario que ya sabés**, y los recupera desde cualquier dispositivo (tabla `progreso`, con seguridad por fila: cada usuario solo accede a lo suyo). Si dos dispositivos cambian el avance a la vez, gana el cambio más reciente.
 - **Quiz por módulo:** en cada módulo de Normativa, «Practicar con el Quiz» abre el Quiz con solo ese módulo marcado (`QUIZ.HTML?modulo=MOD1` … `MOD6`).
 
 ## Mapa de carpetas
@@ -41,7 +42,7 @@ Plataforma educativa interactiva sobre el mercado de capitales argentino y la ac
 ```
 MCA/
 ├── PÁGINA/          El sitio. Es lo único que se publica en el hosting (~4,5 MB)
-│   ├── *.HTML       Las seis páginas (la portada es index.HTML) y reset-password.html
+│   ├── *.HTML       Las siete páginas (la portada es index.HTML) y reset-password.html
 │   ├── css/ js/ data/ fonts/ vendor/ img/   Estilos, scripts, Texto Ordenado, tipografía, librerías y logo
 │   └── vercel.json  Cabeceras de seguridad para Vercel (_headers: las mismas para Netlify / Cloudflare)
 ├── FUENTES/         Leyes, Texto Ordenado, guía de estudio y resoluciones en que se basa el contenido
@@ -98,7 +99,8 @@ Detalle y advertencias en [`DOCUMENTACION/PUBLICACION.md`](DOCUMENTACION/PUBLICA
 7. Los plazos, montos y porcentajes de las normas cambian con frecuencia: contrastar siempre con el texto oficial vigente.
 8. **Requisitos de contraseña:** están repetidos en `js/login.js`, `reset-password.html` y en el panel de Supabase (*Authentication → Providers → Email*). Si se cambian en uno, cambiarlos en los tres.
 9. **Claves de Supabase:** en el sitio solo va la clave `anon` (pública por diseño); **nunca** la `service_role`. La protección real de los datos es la seguridad por fila: toda tabla nueva debe tener RLS activada y probarse con la clave pública y sin sesión.
-10. **Dominio en las etiquetas:** `og:url`, `og:image` y `canonical` (las seis páginas), `robots.txt` y `sitemap.xml` llevan escrita la dirección del sitio; si cambia el dominio hay que actualizarlas (ver `DOCUMENTACION/PUBLICACION.md`). Si cambia el logo, regenerar las imágenes con `HERRAMIENTAS/generar_imagenes.py`.
+10. **Dominio en las etiquetas:** `og:url`, `og:image` y `canonical` (las siete páginas), `robots.txt` y `sitemap.xml` llevan escrita la dirección del sitio; si cambia el dominio hay que actualizarlas (ver `DOCUMENTACION/PUBLICACION.md`). Si cambia el logo, regenerar las imágenes con `HERRAMIENTAS/generar_imagenes.py`.
+11. **Glosario:** `PÁGINA/data/glosario.js` se genera desde el art. 2° del Título I de `normativa.js`. Cada vez que una resolución toca ese artículo hay que regenerarlo con `python -X utf8 HERRAMIENTAS/generar_glosario.py`; el verificador falla si quedó desactualizado.
 
 ## Pendientes conocidos
 
@@ -109,4 +111,5 @@ Detalle y advertencias en [`DOCUMENTACION/PUBLICACION.md`](DOCUMENTACION/PUBLICA
 - **Revisión de preguntas:** las preguntas del quiz que provienen de la guía de estudio y las 61 de cálculo no fueron validadas por un especialista (ver `DOCUMENTACION/BANCO_DE_PREGUNTAS.md`).
 - **Revisión visual manual:** las pruebas de modo claro y de las páginas nuevas se hicieron con capturas y mediciones automáticas, no con una revisión a mano de cada calculadora y de cada título de las Normas.
 - **Ideas:** una CAPTCHA en el registro (se activa en Supabase y requiere sumar su dominio a la política de seguridad).
+- **Glosario:** solo tiene los términos del art. 2° del Título I (198). Se podrían sumar términos de la guía de estudio y de las leyes, siempre con su fuente. Algunas definiciones conservan errores de espaciado heredados del texto fuente (se corrigieron los dos detectados).
 - **Presentaciones PowerPoint:** ya no se usan (se convirtieron a audio); se conservan en `RECURSOS/EXTRAS/`.

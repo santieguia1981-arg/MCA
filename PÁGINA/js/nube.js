@@ -1,11 +1,11 @@
 /* Sesión de usuario y sincronización del progreso del quiz con Supabase.
    - Sin configurar (js/config.js vacío) o sin conexión: todo sigue funcionando en local.
-   - Se sincronizan el historial del Quiz (de ahí salen los errores a repasar) y el avance de estudio de Normativa (no el examen en curso).
+   - Se sincronizan el historial del Quiz (de ahí salen los errores a repasar), el avance de estudio de Normativa y los términos del glosario que ya se saben (no el examen en curso).
      Las claves «wrong» y «config» están previstas, pero hoy ninguna página las escribe. */
 (function () {
     'use strict';
     var cfg = window.MCA_CONFIG || {};
-    var KEYS = { history: 'mca.quiz.history.v1', wrong: 'mca.quiz.wrong.v1', config: 'mca.quiz.config.v1', estudiados: 'mca.normativa.estudiados.v1' };
+    var KEYS = { history: 'mca.quiz.history.v1', wrong: 'mca.quiz.wrong.v1', config: 'mca.quiz.config.v1', estudiados: 'mca.normativa.estudiados.v1', glosario: 'mca.glosario.sabidos.v1' };
     var STAMP = 'mca.quiz.stamp.v1';   // última modificación local
     var SYNCED = 'mca.quiz.synced.v1'; // este navegador ya se sincronizó alguna vez con la nube
 
@@ -22,6 +22,7 @@
             wrong: lsGet(KEYS.wrong) || [],
             config: lsGet(KEYS.config),
             estudiados: lsGet(KEYS.estudiados) || [],
+            glosario: lsGet(KEYS.glosario) || [],
             updated: lsGet(STAMP) || 0
         };
     }
@@ -30,6 +31,7 @@
         if (d.wrong && d.wrong.length) lsSetRaw(KEYS.wrong, d.wrong); else lsDelRaw(KEYS.wrong);
         if (d.config) lsSetRaw(KEYS.config, d.config); else lsDelRaw(KEYS.config);
         if (d.estudiados && d.estudiados.length) lsSetRaw(KEYS.estudiados, d.estudiados); else lsDelRaw(KEYS.estudiados);
+        if (d.glosario && d.glosario.length) lsSetRaw(KEYS.glosario, d.glosario); else lsDelRaw(KEYS.glosario);
         lsSetRaw(STAMP, d.updated || Date.now());
     }
     function unirHistorial(a, b) {
@@ -51,7 +53,7 @@
     async function empujar() {
         if (!client || !user) return;
         var l = leerLocal();
-        var datos = { history: l.history, wrong: l.wrong, config: l.config, estudiados: l.estudiados, updated: l.updated || Date.now() };
+        var datos = { history: l.history, wrong: l.wrong, config: l.config, estudiados: l.estudiados, glosario: l.glosario, updated: l.updated || Date.now() };
         var r = await client.from('progreso').upsert({ user_id: user.id, datos: datos, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
         if (r.error) console.warn('MCA: no se pudo guardar el progreso en la nube', r.error.message);
         else lsSetRaw(SYNCED, 1);
@@ -78,6 +80,10 @@ r.data = r.data && r.data[0] ? r.data[0] : null;
                 estudiados: nube.estudiados === undefined ? local.estudiados
                     : !yaSincronizado ? unirUnicos(local.estudiados, nube.estudiados)
                     : ((nube.updated || 0) > (local.updated || 0) ? nube.estudiados : local.estudiados),
+                // términos del glosario que ya se saben: mismo criterio que el avance de estudio
+                glosario: nube.glosario === undefined ? local.glosario
+                    : !yaSincronizado ? unirUnicos(local.glosario, nube.glosario)
+                    : ((nube.updated || 0) > (local.updated || 0) ? nube.glosario : local.glosario),
                 updated: Math.max(local.updated || 0, nube.updated || 0, Date.now())
             };
             escribirLocal(merged);

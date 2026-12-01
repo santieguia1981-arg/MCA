@@ -20,6 +20,8 @@ Todo el contenido normativo del sitio sale del material guardado en `FUENTES/`. 
 | `NORMATIVA PDF/` | Los mismos textos en PDF (versión original descargada) | Consulta |
 | `NORMATIVA.docx` | Lista de las normas de referencia del examen (leyes y decretos). Incluye normas que **no** están transcriptas en esta carpeta, como las Leyes 22.169, 24.467 y 25.246 y el Decreto 471/2018 | Consulta |
 
+El **Glosario** (`PÁGINA/data/glosario.js`) no tiene fuente propia: se genera desde el art. 2° del Título I de `PÁGINA/data/normativa.js` (ver `HERRAMIENTAS/generar_glosario.py`).
+
 Los `.md` son conversiones automáticas de los PDF: **pueden tener palabras pegadas o errores de extracción** (por ejemplo «laComisión»). Ante una duda, confirmar en el PDF.
 
 ## `FUENTES/resoluciones-cnv/`

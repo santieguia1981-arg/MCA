@@ -338,4 +338,11 @@
             }
         });
     })();
+
+    // ---- enlace directo a un artículo desde otra sección (por ejemplo, el Glosario): …T.O..HTML#p=0.1.1.0 ----
+    // La ruta son los índices del árbol (título.capítulo.sección.artículo); solo se aceptan dígitos y puntos.
+    (function irDesdeHash() {
+        var m = /^#p=(\d+(?:\.\d+){0,5})$/.exec(location.hash);
+        if (m) goTo(m[1]);
+    })();
 })();

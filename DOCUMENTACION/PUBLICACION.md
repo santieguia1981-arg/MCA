@@ -28,7 +28,7 @@
 - `data/normativa.js` pesa ~3 MB: la página de Normas puede tardar un instante. Si el hosting comprime (gzip/brotli) los `.js`, mejora mucho.
 - Desde un servidor de pruebas sencillo la descarga de `normativa.js` puede cortarse; ante una página de normas vacía, recargar.
 - La voz del mapa y del simulador depende de las voces en español instaladas en el equipo de cada visitante (en Edge sobre Windows 11 suele estar «Microsoft Elena Online (Natural) – Español (Argentina)»).
-- **Si cambia el dominio** (por ejemplo, al usar uno propio): actualizar `https://mercado-de-capitales-argentino.vercel.app` en `og:url`, `og:image` y `canonical` de las seis páginas, en `robots.txt` y en `sitemap.xml`, y en Supabase (*Site URL* y *Redirect URLs*). Las vistas previas de WhatsApp guardan la imagen en caché: para forzar la actualización se puede usar el depurador de enlaces de Facebook.
+- **Si cambia el dominio** (por ejemplo, al usar uno propio): actualizar `https://mercado-de-capitales-argentino.vercel.app` en `og:url`, `og:image` y `canonical` de las siete páginas, en `robots.txt` y en `sitemap.xml`, y en Supabase (*Site URL* y *Redirect URLs*). Las vistas previas de WhatsApp guardan la imagen en caché: para forzar la actualización se puede usar el depurador de enlaces de Facebook.
 - Para pruebas locales no hace falta servidor: `HERRAMIENTAS/abrir_sitio.bat` abre el sitio directamente. Abriendo los archivos así no se pide iniciar sesión (el control de acceso solo actúa en el sitio publicado).
 
 ## Actualizar el sitio publicado

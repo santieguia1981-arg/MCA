@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Seguridad: CSP (solo recursos propios, sin conexiones externas), sin referrer, forzar HTTPS fuera de localhost -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' 'unsafe-inline' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: file:; font-src 'self' data: file:; media-src 'self' file:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="description" content="Glosario del mercado de capitales: los términos y siglas que la CNV define en sus Normas, con buscador, índice por letras y tarjetas para repasar.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:title" content="Glosario – MCA • Mercado de Capitales Argentino">
+    <meta property="og:description" content="Glosario del mercado de capitales: los términos y siglas que la CNV define en sus Normas, con buscador, índice por letras y tarjetas para repasar.">
+    <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#060A12">
+    <meta property="og:site_name" content="MCA · Mercado de Capitales Argentino">
+    <meta property="og:url" content="https://mercado-de-capitales-argentino.vercel.app/GLOSARIO.HTML">
+    <meta property="og:image" content="https://mercado-de-capitales-argentino.vercel.app/img/og-mca.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="MCA – Mercado de Capitales Argentino">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="js/tema.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/acceso.js"></script>
+    <script src="js/ui.js" defer></script>
+    <script src="data/glosario.js" defer></script>
+    <script src="js/glosario.js" defer></script>
+    <script src="vendor/supabase/supabase.js" defer></script>
+    <script src="js/nube.js" defer></script>
+    <script>if (location.protocol === 'http:' && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) location.replace('https:' + location.href.substring(5));</script>
+    <title>Glosario – MCA • Mercado de Capitales Argentino</title>
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="css/mca.css">
+    <style>
+        body { display: flex; flex-direction: column; }
+        .hidden { display: none; }
+        .g-lead strong { color: var(--acc-2); }
+        .g-lead a { color: var(--acc-2); font-weight: 700; text-decoration: none; }
+        .g-lead a:hover { text-decoration: underline; }
+        #glos-stats { margin: 1.25rem 0 0; display: inline-flex; font-family: var(--mono); font-size: 0.78rem; color: var(--ink-2); padding: 0.55rem 0.9rem; border: 1px solid var(--line-2); border-radius: 12px; background: var(--card-b); }
+
+        /* Glosario (js/glosario.js + data/glosario.js) */
+        .g-avance { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin-top: 1.25rem; padding: 0.9rem 1.2rem; border-radius: var(--r-lg); border: 1px solid var(--line); background: linear-gradient(180deg, var(--card-a), var(--card-b)); }
+        .g-avance-txt { flex: 1 1 240px; min-width: 0; }
+        .g-avance-txt strong { display: block; font-size: 0.95rem; color: var(--ink-strong); }
+        .g-avance-txt span { font-size: 0.82rem; color: var(--muted); }
+        .g-barra { height: 8px; margin-top: 0.5rem; border-radius: 999px; background: var(--line-2); overflow: hidden; }
+        .g-barra > i { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--acc); transition: width 0.5s ease; }
+        .g-reset { padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 0.75rem; text-decoration: underline; cursor: pointer; }
+        .g-reset:hover { color: var(--ink-strong); }
+
+        .g-tools-wrap { position: sticky; top: calc(var(--nav-h) + 10px); z-index: 20; display: grid; gap: 0.7rem; margin: 1.25rem 0; padding: 0.85rem; border-radius: var(--r-lg); border: 1px solid var(--line-2); background: var(--card-b); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: var(--shadow); }
+        .g-tools { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        .g-tools input { flex: 1 1 260px; min-width: 0; }
+        .g-btn { padding: 0.8rem 1.1rem; border-radius: 12px; border: 1px solid var(--line-2); background: rgba(148, 163, 184, 0.07); color: var(--ink); font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease; }
+        .g-btn:hover { border-color: rgba(16, 185, 129, 0.55); color: var(--acc-2); background: rgba(16, 185, 129, 0.08); }
+        .g-btn--acc { background: var(--acc); border-color: var(--acc); color: #04130D; }
+        .g-btn--acc:hover { background: var(--acc-2); border-color: var(--acc-2); color: #04130D; }
+        .g-filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+        .g-pill { padding: 0.35rem 0.85rem; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--ink-2); font: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+        .g-pill:hover { border-color: var(--acc); }
+        .g-pill[aria-pressed="true"] { background: color-mix(in srgb, var(--acc) 18%, transparent); border-color: var(--acc); color: var(--ink-strong); }
+        .g-letras { display: flex; gap: 0.25rem; overflow-x: auto; padding-bottom: 0.15rem; }
+        .g-letra-link { flex: none; min-width: 1.9rem; padding: 0.25rem 0.4rem; text-align: center; border-radius: 8px; border: 1px solid transparent; color: var(--ink-2); font-size: 0.78rem; font-weight: 800; text-decoration: none; }
+        .g-letra-link:hover { border-color: var(--acc); color: var(--ink-strong); }
+        .g-letra-link.off { opacity: 0.3; pointer-events: none; }
+
+        .g-conteo { margin: 0 0 0.6rem 0.2rem; font-size: 0.8rem; color: var(--muted); }
+        .g-letra { margin: 1.4rem 0 0.6rem 0.2rem; font-size: 1.3rem; font-weight: 800; color: var(--acc-2); scroll-margin-top: 190px; }
+        .g-lista { display: grid; gap: 0.7rem; }
+        .g-term { padding: 0.95rem 1.15rem; border-radius: var(--r-md); border: 1px solid var(--line); background: linear-gradient(180deg, var(--card-a), var(--card-b)); scroll-margin-top: 190px; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+        .g-term.is-known { border-color: color-mix(in srgb, var(--acc) 45%, transparent); }
+        .g-term.g-flash { box-shadow: 0 0 0 2px var(--acc); }
+        .g-term-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; }
+        .g-term-head h3 { margin: 0; font-size: 1.02rem; font-weight: 800; color: var(--ink-strong); }
+        .g-alias { font-size: 0.78rem; color: var(--muted); }
+        .g-know { margin-left: auto; padding: 0.3rem 0.8rem; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--ink-2); font: inherit; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
+        .g-know:hover { border-color: var(--acc); color: var(--ink-strong); }
+        .g-know[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: #04130D; }
+        .g-def { margin-top: 0.5rem; font-size: 0.9rem; line-height: 1.65; color: var(--ink-2); }
+        .g-def p { margin: 0 0 0.45rem; }
+        .g-def p:last-child { margin-bottom: 0; }
+        .g-def--corto { position: relative; max-height: 7.4em; overflow: hidden; }
+        .g-def--corto::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2.4em; background: linear-gradient(transparent, var(--card-b)); }
+        .g-mas { margin-top: 0.4rem; padding: 0; border: 0; background: none; color: var(--acc-2); font: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+        .g-vacio { margin: 0; padding: 2rem 0; text-align: center; color: var(--muted); }
+
+        /* Repaso con tarjetas */
+        .g-repaso { margin: 1.25rem 0; padding: 1.25rem; border-radius: var(--r-lg); border: 1px solid var(--line-2); background: linear-gradient(180deg, var(--card-a), var(--card-b)); text-align: center; }
+        .g-repaso-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; font-size: 0.82rem; color: var(--muted); }
+        .g-tarjeta { display: grid; place-items: center; gap: 0.6rem; max-width: 640px; min-height: 190px; margin: 1rem auto; padding: 1.5rem 1.25rem; border-radius: var(--r-lg); border: 1px solid var(--line-2); background: var(--block-bg); cursor: pointer; text-align: center; }
+        .g-tarjeta:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+        .g-tarjeta h3 { margin: 0; font-size: 1.5rem; font-weight: 800; color: var(--ink-strong); }
+        .g-tarjeta .g-def { max-height: none; margin: 0; text-align: left; }
+        .g-pista { font-size: 0.8rem; color: var(--muted); }
+        .g-repaso-acc { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+        .g-fin h3 { margin: 0 0 0.4rem; font-size: 1.2rem; color: var(--ink-strong); }
+        .g-fin p { margin: 0 0 1rem; color: var(--ink-2); }
+        @media (max-width: 640px) {
+            .g-tools-wrap { position: static; }
+            .g-know { margin-left: 0; }
+            .g-avance { padding: 0.9rem 1rem; }
+            .g-tarjeta h3 { font-size: 1.25rem; }
+        }
+  /* Botón y Modal AVISO LEGAL (referencia index.HTML) */
+  .m-footer-brand .mt-6 { margin-top: 1.5rem; }
+  .m-footer-brand button[onclick*="openLegalModal"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background-color: rgba(15, 23, 42, 0.9);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.35), 0 4px 6px -4px rgba(0, 0, 0, 0.25);
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+  .m-footer-brand button[onclick*="openLegalModal"]:hover {
+    background-color: rgba(16, 185, 129, 0.15);
+    color: #6ee7b7;
+  }
+  #legal-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    pointer-events: auto;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background-color: rgba(2, 6, 23, 0.95);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  #legal-modal.hidden { display: none !important; }
+  #legal-modal.flex { display: flex !important; }
+  #legal-modal > div {
+    position: relative;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.01)), #0B1120;
+    border: 1px solid rgba(51, 65, 85, 0.8);
+    border-radius: 1rem;
+    max-width: 42rem;
+    width: 100%;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65), 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  }
+  #legal-modal > div::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.4), rgba(45, 212, 191, 0.1), rgba(255, 255, 255, 0.05));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  #legal-modal > div > div:first-child {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid rgba(30, 41, 59, 0.9);
+    background-color: rgba(2, 6, 23, 0.6);
+  }
+  #legal-modal > div > div:first-child > div:first-child {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  #legal-modal > div > div:first-child > div:first-child > div:first-child {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.75rem;
+    background-color: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #34d399;
+    flex-shrink: 0;
+  }
+  #legal-modal > div > div:first-child span {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #34d399;
+  }
+  #legal-modal-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.35;
+    margin: 0.125rem 0 0;
+  }
+  #legal-modal > div > div:nth-child(2) {
+    padding: 1.25rem 1.5rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    font-size: 0.875rem;
+    color: #cbd5e1;
+    line-height: 1.625;
+  }
+  #legal-modal > div > div:nth-child(2) > div {
+    background-color: rgba(2, 6, 23, 0.7);
+    padding: 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(30, 41, 59, 0.8);
+  }
+  #legal-modal > div > div:nth-child(2) h4 {
+    font-weight: 700;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.375rem;
+    font-size: 0.92rem;
+  }
+  #legal-modal > div > div:nth-child(2) h4 i { color: #34d399; font-size: 0.75rem; }
+  #legal-modal > div > div:nth-child(2) p { margin: 0; color: #cbd5e1; }
+  #legal-modal > div > div:last-child {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid rgba(30, 41, 59, 0.9);
+    background-color: rgba(2, 6, 23, 0.6);
+    display: flex;
+    justify-content: flex-end;
+  }
+  #legal-modal button[data-legal-accept="true"] {
+    background-color: #10b981;
+    color: #020617;
+    font-weight: 700;
+    font-size: 0.875rem;
+    padding: 0.625rem 1.5rem;
+    border-radius: 0.75rem;
+    border: 0;
+    transition: background-color 0.2s ease;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+    cursor: pointer;
+  }
+  #legal-modal button[data-legal-accept="true"]:hover {
+    background-color: #34d399;
+  }
+  body.legal-locked {
+    overflow: hidden !important;
+  }
+</style>
+</head>
+<body>
+
+    <header class="m-nav">
+        <div class="m-nav-inner">
+            <a class="m-brand" href="index.HTML" aria-label="Inicio · MCA">
+                <img class="m-brand-logo" src="img/logo-mca-sm.png?v=1" alt="MCA – Mercado de Capitales Argentino" draggable="false">
+                <span class="m-brand-text"><small>Mercado de Capitales</small><strong>MCA • Finanzas y Normativa</strong></span>
+            </a>
+            <nav class="m-links" aria-label="Navegación principal">
+            <a href="index.HTML">Inicio</a>
+            <a href="NORMAS%20CNV%20T.O..HTML">Normas CNV T.O.</a>
+            <a href="NORMATIVA.HTML">Normativa</a>
+            <a href="GLOSARIO.HTML" aria-current="page">Glosario</a>
+            <a href="EXTRAS.HTML">Extras</a>
+            <a href="CALCULOS.HTML">Cálculos</a>
+            <a href="QUIZ.HTML" target="_blank" rel="noopener">Quiz</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="m-main">
+        <div class="m-container m-container--narrow">
+
+            <section class="m-hero m-hero--left m-reveal">
+                <span class="m-eyebrow"><span class="dot"></span> Términos definidos · Normas CNV</span>
+                <h1>Glosario: <span class="grad">el vocabulario del mercado</span></h1>
+                <p class="lead g-lead">Los términos y siglas que la Comisión Nacional de Valores define en sus Normas (<a id="glos-fuente-link" href="NORMAS%20CNV%20T.O..HTML" target="_blank" rel="noopener">art. 2° del Título I</a>), con su definición textual. Buscalos, recorrelos por letra y repasalos con tarjetas: marcá los que ya sabés y seguí tu avance.</p>
+                <p id="glos-stats"></p>
+            </section>
+
+            <section id="glos-avance" class="g-avance" aria-live="polite" hidden></section>
+
+            <div id="glos-zona">
+                <div class="g-tools-wrap">
+                    <div class="g-tools">
+                        <input id="glos-buscar" class="m-input" type="search" autocomplete="off" placeholder="Buscar un término o una palabra de su definición (ej.: ALyC, inversor, rescatable)…" aria-label="Buscar en el glosario">
+                        <button type="button" id="glos-repasar" class="g-btn g-btn--acc">Repasar con tarjetas</button>
+                    </div>
+                    <div class="g-filtros" role="group" aria-label="Filtrar términos"></div>
+                    <nav class="g-letras" aria-label="Ir a una letra"></nav>
+                </div>
+
+                <p id="glos-conteo" class="g-conteo" aria-live="polite"></p>
+                <div id="glos-lista" class="g-lista"><p class="g-vacio" role="status">Cargando el glosario…</p></div>
+            </div>
+
+            <section id="glos-repaso" class="g-repaso" aria-label="Repaso con tarjetas" hidden></section>
+
+        </div>
+    </main>
+
+    <footer class="m-footer">
+        <div class="m-footer-grid">
+            <div class="m-footer-brand">
+                <img src="img/logo-mca-sm.png?v=1" alt="MCA – Mercado de Capitales Argentino" draggable="false">
+                <p>Plataforma educativa interactiva sobre el mercado de capitales argentino: normativa de la CNV, guía de idoneidad y práctica con el Quiz.</p>
+            
+                <div class="mt-6">
+                    <button type="button" onclick="openLegalModal()" class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl text-sm font-bold tracking-wider uppercase bg-slate-900/90 hover:bg-emerald-500/15 text-emerald-400 hover:text-emerald-300 border border-emerald-500/35 transition shadow-lg cursor-pointer">
+                        <i class="fa-solid fa-scale-balanced text-base"></i>
+                        <span>AVISO LEGAL</span>
+                    </button>
+                </div>
+        </div>
+            <div>
+                <h4>Secciones</h4>
+                <ul>
+                    <li><a href="index.HTML">Inicio</a></li>
+                    <li><a href="NORMAS%20CNV%20T.O..HTML">Normas CNV T.O.</a></li>
+                    <li><a href="NORMATIVA.HTML">Normativa</a></li>
+                    <li><a href="GLOSARIO.HTML">Glosario</a></li>
+                    <li><a href="EXTRAS.HTML">Extras</a></li>
+                    <li><a href="CALCULOS.HTML">Cálculos</a></li>
+                    <li><a href="QUIZ.HTML" target="_blank" rel="noopener">Quiz</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Referencias oficiales</h4>
+                <ul>
+                    <li><a href="https://www.argentina.gob.ar/cnv" target="_blank" rel="noopener noreferrer">Comisión Nacional de Valores</a></li>
+                    <li><a href="https://www.argentina.gob.ar/uif" target="_blank" rel="noopener noreferrer">Unidad de Información Financiera</a></li>
+                    <li><a href="https://www.bcra.gob.ar" target="_blank" rel="noopener noreferrer">Banco Central (BCRA)</a></li>
+                    <li><a href="https://www.argentina.gob.ar/superintendencia-de-seguros" target="_blank" rel="noopener noreferrer">Superintendencia de Seguros de la Nación</a></li>
+                    <li><a href="https://www.argentina.gob.ar/servicio/rendir-el-examen-de-idoneidad" target="_blank" rel="noopener noreferrer">Examen Idoneidad</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-footer-bottom">Definiciones reproducidas textualmente del artículo 2° del Título I de las Normas CNV (N.T. 2013 y mod.), según el Texto Ordenado incorporado a este sitio. Contenido informativo: consultá siempre el texto oficial vigente.</div>
+    </footer>
+
+    <!-- Modal Aviso Legal (Disponible desde el botón en el pie de página) -->
+    <div id="legal-modal" style="position: fixed; inset: 0; z-index: 2147483647;" class="hidden items-center justify-center p-4 bg-slate-950/95 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+        <div class="gradient-border glow-card bg-[#0B1120] border border-slate-700/80 rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
+
+            <!-- Cabecera del Modal -->
+            <div class="flex items-start justify-between gap-4 p-5 sm:p-6 border-b border-slate-800/90 bg-slate-950/60">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center text-emerald-400 shrink-0">
+                        <i class="fa-solid fa-file-contract text-base"></i>
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-400">Aviso Legal</span>
+                        <h3 id="legal-modal-title" class="text-base sm:text-lg font-extrabold text-white leading-snug mt-0.5">
+                            Limitación de Responsabilidad, Alcance Educativo y Origen de la Información
+                        </h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cuerpo con scroll interno -->
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <div class="bg-slate-950/70 p-4 rounded-xl border border-slate-800/80 space-y-1.5">
+                    <h4 class="font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-graduation-cap text-emerald-400 text-xs"></i>
+                        Carácter exclusivamente educativo
+                    </h4>
+                    <p class="text-slate-300">
+                        Todo el material, las guías, las síntesis y los recursos disponibles en este sitio web han sido elaborados únicamente con fines educativos, académicos y de divulgación general. Este portal no persigue fines de asesoramiento comercial ni constituye una oferta o invitación para operar en el mercado de capitales.
+                    </p>
+                </div>
+
+                <div class="bg-slate-950/70 p-4 rounded-xl border border-slate-800/80 space-y-1.5">
+                    <h4 class="font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-landmark text-emerald-400 text-xs"></i>
+                        Origen y fuentes públicas de la normativa
+                    </h4>
+                    <p class="text-slate-300">
+                        La totalidad de la información legal y reglamentaria referenciada en esta plataforma proviene exclusivamente de sitios web, boletines y registros oficiales de acceso público (tales como la Comisión Nacional de Valores [CNV], el Boletín Oficial de la República Argentina, y mercados o cámaras compensadoras autorizadas).
+                    </p>
+                </div>
+
+                <div class="bg-slate-950/70 p-4 rounded-xl border border-slate-800/80 space-y-1.5">
+                    <h4 class="font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-ban text-emerald-400 text-xs"></i>
+                        Ausencia de opinión profesional y juicios de valor
+                    </h4>
+                    <p class="text-slate-300">
+                        El contenido se expone de manera estrictamente objetiva y descriptiva. No incorpora juicios de valor, interpretaciones vinculantes ni constituye asesoramiento, recomendación de inversión, dictamen u opinión profesional de índole financiera, legal, contable o impositiva (en los términos de la Ley N° 26.831 y sus normas complementarias).
+                    </p>
+                </div>
+
+                <div class="bg-slate-950/70 p-4 rounded-xl border border-slate-800/80 space-y-1.5">
+                    <h4 class="font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-clock-rotate-left text-emerald-400 text-xs"></i>
+                        Vigencia normativa y responsabilidad del usuario
+                    </h4>
+                    <p class="text-slate-300">
+                        Debido a la dinámica propia de la regulación bursátil, el titular del sitio no garantiza la actualización en tiempo real ni la vigencia permanente de los textos compilados. Se recomienda a los usuarios verificar siempre la normativa directamente en los digesto y textos ordenados oficiales vigentes, así como consultar con un agente autorizado o profesional matriculado antes de tomar cualquier decisión patrimonial o jurídica.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Pie del Modal -->
+            <div class="p-4 sm:px-6 border-t border-slate-800/90 bg-slate-950/60 flex justify-end">
+                <button type="button" data-legal-accept="true" onclick="closeLegalModal(true)" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm px-6 py-2.5 rounded-xl transition shadow-md shadow-emerald-500/20 cursor-pointer">
+                    Entendido
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isLegalModalOpen = false;
+
+function openLegalModal() {
+            const modal = document.getElementById('legal-modal');
+            if (!modal) return;
+            isLegalModalOpen = true;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.classList.add('legal-locked');
+        }
+
+function closeLegalModal(confirmedByButton = false) {
+            if (confirmedByButton !== true) return;
+            const modal = document.getElementById('legal-modal');
+            if (!modal) return;
+            isLegalModalOpen = false;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.classList.remove('legal-locked');
+        }
+
+</script>
+</body>
+</html>

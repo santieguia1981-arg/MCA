@@ -1,4 +1,4 @@
-/* Mejoras de navegación compartidas: saltar al contenido, volver arriba y atajo "/" para buscar. */
+/* Mejoras de navegación compartidas: saltar al contenido, volver arriba, atajo "/" para buscar y menú centrado en la sección actual. */
 (function () {
     'use strict';
 
@@ -44,7 +44,7 @@
         onScroll();
 
         // 3) Atajo "/" para ir al buscador (si la página tiene uno)
-        var search = document.getElementById('norm-search');
+        var search = document.getElementById('norm-search') || document.getElementById('glos-buscar'); // Normas o Glosario
         if (search) {
             document.addEventListener('keydown', function (e) {
                 if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -54,6 +54,13 @@
                 search.focus();
                 search.select();
             });
+        }
+
+        // 4) En pantallas angostas el menú se desliza: se deja centrada la sección actual
+        var actual = document.querySelector('.m-links a[aria-current="page"]');
+        if (actual && actual.parentElement) {
+            var nav = actual.parentElement;
+            nav.scrollLeft = actual.getBoundingClientRect().left - nav.getBoundingClientRect().left + nav.scrollLeft - (nav.clientWidth - actual.offsetWidth) / 2;
         }
     }
 

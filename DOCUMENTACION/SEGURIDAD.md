@@ -2,7 +2,7 @@
 
 El sitio es estático y no tiene servidor propio. Las **cuentas de usuario y el progreso en la nube** los resuelve **Supabase** (ver [`SUPABASE.md`](SUPABASE.md)): ahí están el hasheo de contraseñas, los límites de intentos de ingreso y la **seguridad por fila (RLS)** de la tabla `progreso`, de modo que cada usuario solo accede a lo suyo. En el código del sitio solo hay una clave pública (`anon`), **nunca** la `service_role`. Las secciones piden sesión (`js/acceso.js`), pero es un control del navegador y no una protección real del contenido (ver «Limitaciones»). Mientras `PÁGINA/js/config.js` esté vacío, el sitio funciona sin usuarios ni conexiones.
 
-## Medidas aplicadas (en las seis páginas)
+## Medidas aplicadas (en las siete páginas)
 
 | Medida | Dónde | Detalle |
 |---|---|---|
