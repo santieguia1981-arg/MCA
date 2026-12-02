@@ -1,6 +1,6 @@
 # Login y progreso en la nube (Supabase)
 
-Las secciones del sitio requieren **iniciar sesión** (ver «Control de acceso»). Quien inicia sesión guarda en su cuenta el historial de intentos del Quiz (con el que se arma la lista de errores a repasar) el avance de estudio de Normativa y los términos del glosario que ya sabe, y los recupera desde cualquier dispositivo.
+Todo el sitio se puede navegar **con o sin sesión**. Quien inicia sesión guarda en su cuenta el historial de intentos del Quiz (con el que se arma la lista de errores a repasar) el avance de estudio de Normativa y los términos del glosario que ya sabe, y los recupera desde cualquier dispositivo.
 
 ## Cómo funciona
 - Acceso por **enlace mágico** al correo (sin contraseñas). Google y Apple figuran como "Próximamente".
@@ -18,12 +18,10 @@ Las secciones del sitio requieren **iniciar sesión** (ver «Control de acceso»
 5. **Authentication → Providers → Email**: dejar activo el acceso por correo (enlace mágico).
 6. Opcional: en **Authentication → SMTP Settings** configurar un correo propio; el envío por defecto de Supabase tiene límite de mensajes por hora.
 
-## Control de acceso
-- `js/acceso.js` se carga en el `<head>` de `CALCULOS`, `EXTRAS`, `GLOSARIO`, `NORMAS CNV T.O.`, `NORMATIVA` y `QUIZ` (después de `js/config.js`). Sin sesión iniciada, redirige a `index.HTML?acceso=1`, que abre el formulario de ingreso.
-- La portada (`index.HTML`) bloquea visualmente los accesos a esas secciones (menú, tarjetas y pie) detectándolas por el destino del enlace.
-- La sesión se lee de `localStorage` (clave `sb-<id-del-proyecto>-auth-token`, la que guarda `supabase-js`). Sin Supabase configurado, o abriendo los archivos directamente (`file://`), no se bloquea.
-- **Límite:** es un control del lado del navegador. Frena el acceso normal, pero no es seguridad real: los archivos del sitio son públicos y quien sepa leerlos puede saltarlo. Para proteger contenido de verdad hay que servirlo solo a usuarios autenticados (por ejemplo, desde Supabase). Hoy el contenido son normas públicas, por lo que el control sirve para captar registros.
-- `reset-password.html` no está bloqueada, para poder recuperar la contraseña. El alta de usuarios se hace desde la ventana «Ingresá» (botón «Registrate»); la página vieja `registro.html` se retiró el 01-12-2026.
+## Acceso
+- Desde el 02-12-2026 **no hay control de acceso**: las seis secciones y la portada se abren sin iniciar sesión (se retiró `js/acceso.js` y el bloqueo de la portada). Sin sesión, el progreso se guarda solo en el navegador (`localStorage`); con sesión se sincroniza con la nube.
+- La sesión la maneja `supabase-js` y se usa desde `nube.js` y `login.js`.
+- `reset-password.html` sirve para recuperar la contraseña. El alta de usuarios se hace desde la ventana «Ingresá» (botón «Registrate»).
 
 ## Seguridad
 - La clave `anon` es pública por diseño; la protección real son las políticas de fila de `supabase_setup.sql`. No desactivar RLS.

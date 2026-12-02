@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## 2 de diciembre de 2026 · Navegación libre con o sin sesión
+
+- **Todas las secciones se abren sin iniciar sesión.** Se retiró `js/acceso.js` (y su carga en las seis secciones) y el bloqueo de enlaces de la portada. Iniciar sesión sigue permitiendo guardar el progreso (Quiz, Normativa, Glosario) en la nube y recuperarlo en otros dispositivos; sin sesión queda solo en el navegador.
+
 ## 1 de diciembre de 2026 · Acceso con sesión, seguimiento de estudio, seguridad y revisión de la CNV
 
 ### Portada y navegación

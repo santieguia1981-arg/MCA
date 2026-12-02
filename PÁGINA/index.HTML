@@ -1393,49 +1393,5 @@ document.querySelector('[data-legal-accept="true"]')?.addEventListener('click', 
   document.getElementById('legal-modal').style.display = 'none';
 });
 </script>
-<style>
-  .nav-locked { opacity: .45; pointer-events: none; }
-</style>
-<script>
-function estaLogueado() {
-  try {
-    if (window.currentUser) return true;
-    if (window.MCA_CLOUD && window.MCA_CLOUD.usuario) return !!window.MCA_CLOUD.usuario();
-    if (window.MCA_CLOUD && window.MCA_CLOUD.currentUser) return !!window.MCA_CLOUD.currentUser;
-    return !!(localStorage.getItem('sb-access-token') || localStorage.getItem('supabase.auth.token'));
-  } catch(e) { return false; }
-}
-function aplicarBloqueo() {
-  const links = document.querySelectorAll('a, button');
-  const bloqueados = ['Normas CNV', 'Normativa', 'Glosario', 'Extras', 'Cálculos', 'Quiz'];
-  links.forEach(el => {
-    const txt = el.textContent.trim();
-    // NO bloquear el logo / header
-    if (txt.includes('MERCADO DE CAPITALES') || txt.includes('MCA •')) return;
-    // También se detecta por destino del enlace: las tarjetas no siempre repiten el nombre (ej. la tarjeta "Quiz" -> QUIZ.HTML)
-    const destino = (el.getAttribute('href') || '').toUpperCase();
-    const esProtegida = ['NORMAS', 'NORMATIVA', 'GLOSARIO', 'EXTRAS', 'CALCULOS', 'QUIZ'].some(r => destino.includes(r));
-    if (esProtegida || bloqueados.some(b => txt.includes(b))) {
-      if (!estaLogueado()) {
-        el.classList.add('nav-locked');
-        el.onclick = (e) => {
-          e.preventDefault();
-          alert('Necesitás registrarte para ver esta sección');
-          if (window.abrirLogin) window.abrirLogin();
-        };
-      } else {
-        el.classList.remove('nav-locked');
-        el.onclick = null;
-      }
-    }
-  });
-}
-document.addEventListener('DOMContentLoaded', aplicarBloqueo);
-// Llegada desde una sección protegida sin sesión (js/acceso.js): abrir el ingreso
-if (/[?&]acceso=1/.test(location.search)) {
-  window.addEventListener('load', () => setTimeout(() => document.getElementById('mca-login-btn')?.click(), 400));
-}
-setInterval(aplicarBloqueo, 3000);
-</script>
 </body>
 </html>

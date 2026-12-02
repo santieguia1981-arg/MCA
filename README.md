@@ -32,7 +32,7 @@ Plataforma educativa interactiva sobre el mercado de capitales argentino y la ac
 
 ## Cuenta, acceso y progreso
 
-- **Las seis secciones (Normas CNV T.O., Normativa, Glosario, Extras, Cálculos y Quiz) requieren iniciar sesión.** Sin sesión, `js/acceso.js` lleva a la portada y abre el ingreso; en la portada, los accesos aparecen bloqueados. Es un control del navegador: frena el uso normal pero **no es seguridad real**, porque los archivos de un sitio estático son públicos (detalle en [`DOCUMENTACION/SEGURIDAD.md`](DOCUMENTACION/SEGURIDAD.md)).
+- **Todas las secciones se pueden navegar sin iniciar sesión.** Quien ingresa además guarda su progreso (historial del Quiz, avance de Normativa y Glosario) en la nube y lo recupera desde cualquier dispositivo; sin sesión, el progreso queda solo en ese navegador. Hasta el 02-12-2026 las secciones requerían sesión (`js/acceso.js`, retirado).
 - **Ingreso y registro con correo y contraseña.** La contraseña debe tener **al menos 8 caracteres, con mayúsculas, minúsculas y números** (los mismos requisitos que configuró Supabase). La recuperación llega por correo a `reset-password.html`.
 - **Progreso en la nube:** quien inicia sesión sincroniza con su cuenta el historial del Quiz (de ahí salen los errores a repasar) el **avance de estudio de Normativa** y los **términos del glosario que ya sabés**, y los recupera desde cualquier dispositivo (tabla `progreso`, con seguridad por fila: cada usuario solo accede a lo suyo). Si dos dispositivos cambian el avance a la vez, gana el cambio más reciente.
 - **Quiz por módulo:** en cada módulo de Normativa, «Practicar con el Quiz» abre el Quiz con solo ese módulo marcado (`QUIZ.HTML?modulo=MOD1` … `MOD6`).
