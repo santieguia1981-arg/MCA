@@ -58,6 +58,22 @@
         .x-done i { color: #22c55e; font-size: 0.85rem; }
         .x-done:hover { background: rgba(34, 197, 94, 0.22); transform: scale(1.03); }
         .x-card.is-completed .x-done { display: inline-flex; }
+        .x-nuevo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.28rem 0.62rem;
+            border-radius: 999px;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--acc-ink);
+            background: var(--grad);
+            box-shadow: 0 6px 18px -8px rgba(16, 185, 129, 0.85);
+        }
+        .x-nuevo[hidden] { display: none; }
+        .x-nuevo i { font-size: 0.7rem; }
         .x-card h3 { margin: 0.25rem 0 0; }
         .x-card p { flex: 1; }
         .x-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 0.75rem; margin-top: 0.35rem; padding-top: 0.9rem; border-top: 1px solid var(--line); }
@@ -656,6 +672,102 @@
                         <audio controls preload="none" src="https://res.cloudinary.com/bbcp8n6k/video/upload/v1795526732/Como_funciona_el_mercado_de_capitales_argentino.m4a"></audio>
                     </div>
                 </article>
+
+                <article class="m-card x-card m-reveal" style="--i:20" data-resource-id="defender-inversiones-cnv">
+                    <div class="x-top">
+                        <span class="m-icon-tile"><i class="fa-solid fa-user-shield"></i></span>
+                        <div class="x-top-badges">
+                            <span class="x-nuevo" data-hasta="2026-12-23" hidden><i class="fa-solid fa-star" aria-hidden="true"></i> Nuevo</span>
+                            <span class="x-done" title="Podcast escuchado (clic para desmarcar)"><i class="fa-solid fa-circle-check"></i> Escuchado</span>
+                            <span class="m-chip m-chip--muted"><i class="fa-solid fa-headphones"></i> Podcast</span>
+                        </div>
+                    </div>
+                    <h3>Cómo defender tus inversiones ante la CNV</h3>
+                    <p>Qué puede hacer el inversor para hacer valer sus derechos frente a la CNV: vías de reclamo y herramientas de protección ante irregularidades en el mercado de capitales.</p>
+                    <div class="x-foot">
+                        <span class="m-chip">Protección al Inversor</span>
+                        <button type="button" class="x-action js-podcast-toggle" aria-expanded="false">Escuchar podcast <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                    <div class="x-player">
+                        <audio controls preload="none" src="https://res.cloudinary.com/bbcp8n6k/video/upload/v1797539530/Como_defender_tus_inversiones_ante_la_CNV.m4a"></audio>
+                    </div>
+                </article>
+                <article class="m-card x-card m-reveal" style="--i:21" data-resource-id="uif-rastrea-dinero-sucio">
+                    <div class="x-top">
+                        <span class="m-icon-tile"><i class="fa-solid fa-magnifying-glass-dollar"></i></span>
+                        <div class="x-top-badges">
+                            <span class="x-nuevo" data-hasta="2026-12-23" hidden><i class="fa-solid fa-star" aria-hidden="true"></i> Nuevo</span>
+                            <span class="x-done" title="Podcast escuchado (clic para desmarcar)"><i class="fa-solid fa-circle-check"></i> Escuchado</span>
+                            <span class="m-chip m-chip--muted"><i class="fa-solid fa-headphones"></i> Podcast</span>
+                        </div>
+                    </div>
+                    <h3>Así rastrea la UIF el dinero sucio</h3>
+                    <p>Cómo la Unidad de Información Financiera detecta y sigue el rastro de fondos de origen ilícito: análisis de operaciones, reportes y prevención del lavado de activos.</p>
+                    <div class="x-foot">
+                        <span class="m-chip">Cumplimiento Normativo</span>
+                        <button type="button" class="x-action js-podcast-toggle" aria-expanded="false">Escuchar podcast <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                    <div class="x-player">
+                        <audio controls preload="none" src="https://res.cloudinary.com/bbcp8n6k/video/upload/v1797539537/Asi_rastrea_la_UIF_el_dinero_sucio.m4a"></audio>
+                    </div>
+                </article>
+                <article class="m-card x-card m-reveal" style="--i:22" data-resource-id="wall-street-fija-precios">
+                    <div class="x-top">
+                        <span class="m-icon-tile"><i class="fa-solid fa-chart-line"></i></span>
+                        <div class="x-top-badges">
+                            <span class="x-nuevo" data-hasta="2026-12-23" hidden><i class="fa-solid fa-star" aria-hidden="true"></i> Nuevo</span>
+                            <span class="x-done" title="Podcast escuchado (clic para desmarcar)"><i class="fa-solid fa-circle-check"></i> Escuchado</span>
+                            <span class="m-chip m-chip--muted"><i class="fa-solid fa-headphones"></i> Podcast</span>
+                        </div>
+                    </div>
+                    <h3>Cómo Wall Street fija tus precios</h3>
+                    <p>De qué manera la formación de precios en los grandes mercados internacionales influye en las cotizaciones y en las decisiones de los inversores locales.</p>
+                    <div class="x-foot">
+                        <span class="m-chip">Mercado Bursátil</span>
+                        <button type="button" class="x-action js-podcast-toggle" aria-expanded="false">Escuchar podcast <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                    <div class="x-player">
+                        <audio controls preload="none" src="https://res.cloudinary.com/bbcp8n6k/video/upload/v1797539537/Como_Wall_Street_fija_tus_precios.m4a"></audio>
+                    </div>
+                </article>
+                <article class="m-card x-card m-reveal" style="--i:23" data-resource-id="blindaje-digital-cnv">
+                    <div class="x-top">
+                        <span class="m-icon-tile"><i class="fa-solid fa-shield-halved"></i></span>
+                        <div class="x-top-badges">
+                            <span class="x-nuevo" data-hasta="2026-12-23" hidden><i class="fa-solid fa-star" aria-hidden="true"></i> Nuevo</span>
+                            <span class="x-done" title="Podcast escuchado (clic para desmarcar)"><i class="fa-solid fa-circle-check"></i> Escuchado</span>
+                            <span class="m-chip m-chip--muted"><i class="fa-solid fa-headphones"></i> Podcast</span>
+                        </div>
+                    </div>
+                    <h3>El blindaje digital de la CNV</h3>
+                    <p>Las medidas de seguridad y supervisión digital con las que la CNV protege la información y las operaciones del mercado de capitales.</p>
+                    <div class="x-foot">
+                        <span class="m-chip">Supervisión CNV</span>
+                        <button type="button" class="x-action js-podcast-toggle" aria-expanded="false">Escuchar podcast <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                    <div class="x-player">
+                        <audio controls preload="none" src="https://res.cloudinary.com/bbcp8n6k/video/upload/v1797539538/El_blindaje_digital_de_la_CNV.m4a"></audio>
+                    </div>
+                </article>
+                <article class="m-card x-card m-reveal" style="--i:24" data-resource-id="economia-real-vs-financiera">
+                    <div class="x-top">
+                        <span class="m-icon-tile"><i class="fa-solid fa-arrows-left-right"></i></span>
+                        <div class="x-top-badges">
+                            <span class="x-nuevo" data-hasta="2026-12-23" hidden><i class="fa-solid fa-star" aria-hidden="true"></i> Nuevo</span>
+                            <span class="x-done" title="Podcast escuchado (clic para desmarcar)"><i class="fa-solid fa-circle-check"></i> Escuchado</span>
+                            <span class="m-chip m-chip--muted"><i class="fa-solid fa-headphones"></i> Podcast</span>
+                        </div>
+                    </div>
+                    <h3>El choque entre economía real y financiera</h3>
+                    <p>La tensión entre la economía real (producción, empleo y consumo) y la economía financiera (mercados, tasas y activos), y cómo se influyen entre sí.</p>
+                    <div class="x-foot">
+                        <span class="m-chip">Análisis Financiero</span>
+                        <button type="button" class="x-action js-podcast-toggle" aria-expanded="false">Escuchar podcast <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                    <div class="x-player">
+                        <audio controls preload="none" src="https://res.cloudinary.com/bbcp8n6k/video/upload/v1797539533/El_choque_entre_economia_real_y_financiera.m4a"></audio>
+                    </div>
+                </article>
                 </div>
             </section>
 
@@ -774,6 +886,13 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // Viñeta «Nuevo»: se muestra hasta la fecha data-hasta (inclusive) y después se elimina sola
+            const hoy = new Date();
+            const hoyTxt = hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0') + '-' + String(hoy.getDate()).padStart(2, '0');
+            document.querySelectorAll('.x-nuevo[data-hasta]').forEach((b) => {
+                if (hoyTxt <= b.dataset.hasta) b.hidden = false; else b.remove();
+            });
+
             const STORAGE_KEY = 'mca_extras_completed_v1';
             let completedMap = {};
 

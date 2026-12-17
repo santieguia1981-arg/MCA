@@ -1,5 +1,21 @@
 # Historial de cambios
 
+## 17 de diciembre de 2026 · Cinco podcasts nuevos en Extras
+
+Se agregaron a `PÁGINA/EXTRAS.HTML` cinco tarjetas de podcast (ahora son **24 podcasts y 1 video**), con el mismo formato que las anteriores: reproductor en la tarjeta, marca «Escuchado» y `preload="none"`. Los audios están en Cloudinary (`res.cloudinary.com/bbcp8n6k`), dominio ya autorizado en la política de seguridad.
+
+| Podcast | Etiqueta |
+|---|---|
+| Cómo defender tus inversiones ante la CNV | Protección al Inversor |
+| Así rastrea la UIF el dinero sucio | Cumplimiento Normativo |
+| Cómo Wall Street fija tus precios | Mercado Bursátil |
+| El blindaje digital de la CNV | Supervisión CNV |
+| El choque entre economía real y financiera | Análisis Financiero |
+
+**Viñeta «Nuevo»:** las cinco tarjetas llevan una viñeta verde «NUEVO» (estilo `.x-nuevo`, con las variables del sitio, por lo que se ve bien en modo diurno y nocturno). Se muestra **7 días contando el 17-12-2026, es decir hasta el 23-12-2026 inclusive**; desde el 24-12 desaparece sola (el script de `EXTRAS.HTML` la elimina según la fecha del lector, sin que haya que editar nada).
+
+Los títulos salen del nombre de cada archivo. **Las descripciones se redactaron a partir del título, sin escuchar los audios:** conviene revisarlas y ajustarlas si el contenido difiere.
+
 ## 2 de diciembre de 2026 · Navegación libre con o sin sesión
 
 - **Todas las secciones se abren sin iniciar sesión.** Se retiró `js/acceso.js` (y su carga en las seis secciones) y el bloqueo de enlaces de la portada. Iniciar sesión sigue permitiendo guardar el progreso (Quiz, Normativa, Glosario) en la nube y recuperarlo en otros dispositivos; sin sesión queda solo en el navegador.

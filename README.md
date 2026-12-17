@@ -19,7 +19,7 @@ Plataforma educativa interactiva sobre el mercado de capitales argentino y la ac
 | Normas CNV T.O. | `PÁGINA/NORMAS CNV T.O..HTML` | Texto Ordenado completo (22 títulos, 2.232 artículos; vigente al 01-12-2026, última R.G. incorporada: 1178) con buscador y un panel de **novedades normativas** (las últimas resoluciones de la CNV y los artículos que cambiaron) |
 | Normativa | `PÁGINA/NORMATIVA.HTML` | Los 6 módulos de la guía de idoneidad, con temarios y bibliografía, **seguimiento de estudio** (marcar módulos como estudiados y ver el avance) y acceso al Quiz por módulo, con tu resultado en el Quiz y un «siguiente paso» sugerido |
 | Glosario | `PÁGINA/GLOSARIO.HTML` | Los 198 términos y siglas que la CNV define en sus Normas (art. 2° del Título I), con buscador, índice por letras, marcado de los que ya sabés y **repaso con tarjetas** |
-| Extras | `PÁGINA/EXTRAS.HTML` | 19 podcasts y 1 video (alojados en Cloudinary) y enlaces institucionales |
+| Extras | `PÁGINA/EXTRAS.HTML` | 24 podcasts y 1 video (alojados en Cloudinary) y enlaces institucionales |
 | Cálculos | `PÁGINA/CALCULOS.HTML` | 33 calculadoras de matemática financiera (tasas, bonos, acciones, derivados, cartera y balances), con menú lateral |
 | Quiz | `PÁGINA/QUIZ.HTML` | Simulador de examen: 560 preguntas (61 de cálculo), progreso guardado y repaso de errores |
 | Nueva contraseña | `PÁGINA/reset-password.html` | Pantalla a la que llega el enlace del correo de recuperación (sin menú) |
