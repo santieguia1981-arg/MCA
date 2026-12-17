@@ -14,6 +14,8 @@ Se agregaron a `PÁGINA/EXTRAS.HTML` cinco tarjetas de podcast (ahora son **24 p
 
 **Viñeta «Nuevo»:** las cinco tarjetas llevan una viñeta verde «NUEVO» (estilo `.x-nuevo`, con las variables del sitio, por lo que se ve bien en modo diurno y nocturno). Se muestra **7 días contando el 17-12-2026, es decir hasta el 23-12-2026 inclusive**; desde el 24-12 desaparece sola (el script de `EXTRAS.HTML` la elimina según la fecha del lector, sin que haya que editar nada).
 
+**Orden de Extras:** las 25 tarjetas (24 podcasts y el video) pasan a estar agrupadas por afinidad de tema, sin títulos de grupo ni cambios de diseño: (1) mercado de capitales, regulación y CNV; (2) protección del inversor, OPA y control de empresas; (3) prevención del lavado de activos (UIF y PLAFT); (4) instrumentos y productos (renta fija, derivados, fondos y fideicomisos); (5) análisis financiero, precios y psicología del mercado. El orden es el de las tarjetas en `EXTRAS.HTML`; el progreso «Escuchado» de cada lector se guarda por identificador, por lo que no se pierde.
+
 Los títulos salen del nombre de cada archivo. **Las descripciones se redactaron a partir del título, sin escuchar los audios:** conviene revisarlas y ajustarlas si el contenido difiere.
 
 ## 2 de diciembre de 2026 · Navegación libre con o sin sesión
